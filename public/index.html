@@ -24,7 +24,7 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=202721" />
+  <link rel="stylesheet" href="/styles.css?v=202722" />
 </head>
 <body data-page="hub" data-course="all" class="theme-hub">
   <!-- Faixa editorial de plantão Baixinha News -->
@@ -67,7 +67,7 @@
       </button>
 
       <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
-        <a href="/" class="nav-link-active" aria-current="page">Hub Touros</a>
+        <a href="#home" data-hub-link="home" class="nav-link-active" aria-current="page">Hub Touros</a>
         <a href="/informatica">Informática</a>
         <a href="/gastronomia">Gastronomia</a>
         <a href="/quiz">Quiz Oráculos</a>
@@ -77,76 +77,166 @@
   </header>
 
   <main id="conteudo-principal" class="page-wrap">
-    <!-- BLOCO 1: HERO EDITORIAL BAIXINHA NEWS + CARD DA EDIÇÃO -->
-    <section class="hero-editorial" aria-labelledby="hero-title">
-      <div class="hero-main">
-        <span class="pixel-tag tag-magenta" id="hero-badge">
-          EDIÇÃO HISTÓRICA • 1ª TURMA PIONEIRA 2027.1 • IFRN CAMPUS TOUROS
-        </span>
+    <!-- TELA INICIAL CENTRALIZADA (HUB DESAFOGADO — PADRÃO INFOJC) -->
+    <div id="hub-home" class="hub-home">
+      <!-- BLOCO 1: HERO EDITORIAL BAIXINHA NEWS + CARD DA EDIÇÃO -->
+      <section class="hero-editorial" aria-labelledby="hero-title">
+        <div class="hero-main">
+          <span class="pixel-tag tag-magenta" id="hero-badge">
+            EDIÇÃO HISTÓRICA • 1ª TURMA PIONEIRA 2027.1 • IFRN CAMPUS TOUROS
+          </span>
 
-        <div class="hero-lockup">
-          <h1 class="hero-display" id="hero-title">BEM-VINDOS A TOUROS!</h1>
-          <p class="hero-script" id="hero-script">pioneiros 2027.1!</p>
-        </div>
-
-        <p class="hero-sub" id="hero-subtitle">
-          O <strong>Baixinha News</strong> celebra os <strong>53 aprovados</strong> que vão inaugurar o
-          <strong>IFRN Campus Touros</strong> — 30 em <strong>Informática para Internet</strong> e 23 em
-          <strong>Gastronomia</strong> (turno Matutino). Valide sua vaga, organize sua pré-matrícula online
-          e descubra seu arquétipo oficial!
-        </p>
-
-        <div class="hero-actions">
-          <a href="#consulta" class="btn btn-primary">CONFERIR MINHA APROVAÇÃO →</a>
-          <a href="/quiz" class="btn btn-ghost">FAZER QUIZ DOS ORÁCULOS</a>
-        </div>
-      </div>
-
-      <aside class="hero-edition-card" aria-label="Resumo oficial da edição 2027.1">
-        <div class="edition-card-head">
-          <img
-            src="/assets/logo-baixinha-x.png"
-            alt="Selo Baixinha News"
-            class="edition-mark-img"
-            width="52"
-            height="52"
-          />
-          <div>
-            <span class="mono-step">EDIÇÃO ESPECIAL • PORTARIA MEC Nº 267/2026</span>
-            <h2>1ª Geração Campus Touros</h2>
+          <div class="hero-lockup">
+            <h1 class="hero-display" id="hero-title">BEM-VINDOS A TOUROS!</h1>
+            <p class="hero-script" id="hero-script">pioneiros 2027.1!</p>
           </div>
-        </div>
 
-        <div class="edition-stats" aria-label="Números oficiais de aprovados">
-          <div class="edition-stat edition-stat-total">
-            <strong id="stat-total">53</strong>
-            <span>Aprovados Pioneiros</span>
-          </div>
-          <div class="edition-stat edition-stat-info">
-            <strong id="stat-info">30</strong>
-            <span>Informática</span>
-          </div>
-          <div class="edition-stat edition-stat-gastro">
-            <strong id="stat-gastro">23</strong>
-            <span>Gastronomia</span>
-          </div>
-        </div>
-
-        <div class="edition-calendar">
-          <span class="pixel-tag tag-outline">PRÉ-MATRÍCULA ONLINE</span>
-          <strong class="edition-dates">07 a 12/01/2027 • Gov.br</strong>
-          <p class="edition-note">
-            Correção de pendências: <strong>13/01/2027</strong> • Lista de espera a partir de <strong>14/01/2027</strong>.
+          <p class="hero-sub" id="hero-subtitle">
+            O <strong>Baixinha News</strong> celebra os <strong>53 aprovados</strong> que vão inaugurar o
+            <strong>IFRN Campus Touros</strong> — 30 em <strong>Informática para Internet</strong> e 23 em
+            <strong>Gastronomia</strong> (turno Matutino). Valide sua vaga, organize sua pré-matrícula online
+            e descubra seu arquétipo oficial!
           </p>
-          <p class="edition-address" id="campus-address-note">
-            Sede Provisória: Av. 27 de Março — Touros/RN (Matutino)
-          </p>
-        </div>
-      </aside>
-    </section>
 
-    <!-- BLOCO 1.5: VÍDEO OFICIAL DE BOAS-VINDAS (9:16) -->
-    <section id="boas-vindas" class="welcome-video-section" aria-labelledby="boas-vindas-title">
+          <div class="hero-actions">
+            <a href="#consulta" data-hub-link="consulta" class="btn btn-primary">CONFERIR MINHA APROVAÇÃO →</a>
+            <a href="/quiz" class="btn btn-ghost">FAZER QUIZ DOS ORÁCULOS</a>
+          </div>
+        </div>
+
+        <aside class="hero-edition-card" aria-label="Resumo oficial da edição 2027.1">
+          <div class="edition-card-head">
+            <img
+              src="/assets/logo-baixinha-x.png"
+              alt="Selo Baixinha News"
+              class="edition-mark-img"
+              width="52"
+              height="52"
+            />
+            <div>
+              <span class="mono-step">EDIÇÃO ESPECIAL • PORTARIA MEC Nº 267/2026</span>
+              <h2>1ª Geração Campus Touros</h2>
+            </div>
+          </div>
+
+          <div class="edition-stats" aria-label="Números oficiais de aprovados">
+            <div class="edition-stat edition-stat-total">
+              <strong id="stat-total">53</strong>
+              <span>Aprovados Pioneiros</span>
+            </div>
+            <div class="edition-stat edition-stat-info">
+              <strong id="stat-info">30</strong>
+              <span>Informática</span>
+            </div>
+            <div class="edition-stat edition-stat-gastro">
+              <strong id="stat-gastro">23</strong>
+              <span>Gastronomia</span>
+            </div>
+          </div>
+
+          <div class="edition-calendar">
+            <span class="pixel-tag tag-outline">PRÉ-MATRÍCULA ONLINE</span>
+            <strong class="edition-dates">07 a 12/01/2027 • Gov.br</strong>
+            <p class="edition-note">
+              Correção de pendências: <strong>13/01/2027</strong> • Lista de espera a partir de <strong>14/01/2027</strong>.
+            </p>
+            <p class="edition-address" id="campus-address-note">
+              Sede Provisória: Av. 27 de Março — Touros/RN (Matutino)
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- BLOCO 2: TELÃO ANIMADO DOS 53 APROVADOS -->
+      <section class="telao-panel" aria-label="Telão oficial dos aprovados 2027.1">
+        <div class="telao-header">
+          <span class="pixel-tag tag-gold-small">TELÃO OFICIAL • CAMPUS TOUROS 2027.1</span>
+          <span class="telao-status" id="telao-status">CARREGANDO 53 PIONEIROS...</span>
+        </div>
+        <div class="telao-viewport">
+          <div class="telao-track" id="telao-track"></div>
+        </div>
+      </section>
+
+      <!-- CENTRAL DE NAVEGAÇÃO DO PORTAL (SELECIONE A PARTE QUE DESEJA VER) -->
+      <section class="hub-menu-section" aria-label="Acessar seções do portal">
+        <div class="hub-menu-head">
+          <span class="pixel-tag tag-magenta">CENTRAL DO CALOURO • ACESSO RÁPIDO</span>
+          <h2>O QUE VOCÊ QUER ACESSAR AGORA?</h2>
+          <p>Escolha uma área abaixo para abrir separadamente, sem poluição visual na tela inicial.</p>
+        </div>
+
+        <div class="hub-grid">
+          <button type="button" class="hub-btn-card" data-hub-open="consulta">
+            <span class="hub-btn-icon" aria-hidden="true">★</span>
+            <strong>Aprovação &amp; Cotas</strong>
+            <span class="hub-btn-desc">Consulte seu nome e filtre os 53 aprovados por curso e modalidade.</span>
+            <span class="hub-btn-cta">Abrir consulta →</span>
+          </button>
+
+          <a href="/quiz" class="hub-btn-card hub-btn-highlight">
+            <span class="hub-btn-icon" aria-hidden="true">🔮</span>
+            <strong>Quiz dos Oráculos</strong>
+            <span class="hub-btn-desc">12 perguntas com Pythos ou Chef Brasa para revelar seu arquétipo.</span>
+            <span class="hub-btn-cta">Iniciar exame →</span>
+          </a>
+
+          <button type="button" class="hub-btn-card hub-btn-info" data-hub-open="cursos">
+            <span class="hub-btn-icon" aria-hidden="true">⌘</span>
+            <strong>Cursos Pioneiros</strong>
+            <span class="hub-btn-desc">Informática para Internet (30) e Gastronomia (23) • páginas exclusivas.</span>
+            <span class="hub-btn-cta">Explorar cursos →</span>
+          </button>
+
+          <button type="button" class="hub-btn-card hub-btn-gastro" data-hub-open="matricula">
+            <span class="hub-btn-icon" aria-hidden="true">✓</span>
+            <strong>Pré-Matrícula Gov.br</strong>
+            <span class="hub-btn-desc">Cronograma oficial (07 a 12/01) e checklist de documentos.</span>
+            <span class="hub-btn-cta">Ver checklist →</span>
+          </button>
+
+          <button type="button" class="hub-btn-card" data-hub-open="mural-turma">
+            <span class="hub-btn-icon" aria-hidden="true">✦</span>
+            <strong>Mural da Turma 2027.1</strong>
+            <span class="hub-btn-desc">Cards, arquétipos e recados dos calouros pioneiros de Touros.</span>
+            <span class="hub-btn-cta">Ver mural →</span>
+          </button>
+
+          <button type="button" class="hub-btn-card" data-hub-open="apoio">
+            <span class="hub-btn-icon" aria-hidden="true">⚑</span>
+            <strong>Rede de Apoio</strong>
+            <span class="hub-btn-desc">Baixinha News, DIMP/TOU e padrinhos voluntários da rede IFRN.</span>
+            <span class="hub-btn-cta">Ver equipe →</span>
+          </button>
+        </div>
+
+        <button type="button" class="hub-video-strip" data-hub-open="boas-vindas">
+          <div class="hub-video-strip-left">
+            <span class="hub-video-play" aria-hidden="true">▶</span>
+            <div>
+              <strong>Vídeo Oficial de Boas-Vindas (9:16 • 73s)</strong>
+              <span>Manifesto audiovisual da 1ª turma fundadora com X Falante, Pythos e Chef Brasa.</span>
+            </div>
+          </div>
+          <span class="hub-video-strip-cta">Assistir agora →</span>
+        </button>
+      </section>
+    </div>
+
+    <!-- BARRA DE RETORNO QUANDO UMA SEÇÃO ESTÁ ABERTA -->
+    <div id="hub-back-bar" class="hub-back-bar hidden">
+      <button type="button" id="hub-back-btn" class="btn btn-primary">← VOLTAR PARA A TELA INICIAL</button>
+      <span class="mono-mini" id="hub-active-label">SEÇÃO</span>
+    </div>
+
+    <!-- BLOCO SEÇÃO: VÍDEO OFICIAL DE BOAS-VINDAS (9:16) -->
+    <section
+      id="boas-vindas"
+      class="welcome-video-section hub-section hidden"
+      data-hub-section="boas-vindas"
+      data-hub-title="Vídeo de Boas-Vindas"
+      aria-labelledby="boas-vindas-title"
+    >
       <div class="welcome-video-card">
         <div class="welcome-video-frame">
           <video
@@ -183,26 +273,21 @@
             <a href="/assets/boas-vindas-touros-2027.mp4" download class="btn btn-magenta">
               Baixar Vídeo (MP4)
             </a>
-            <a href="/#courses-heading" class="btn btn-ghost">Ver Cursos</a>
+            <a href="#cursos" data-hub-link="cursos" class="btn btn-ghost">Ver Cursos</a>
             <a href="/quiz" class="btn btn-ghost">Quiz dos Oráculos</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BLOCO 2: TELÃO ANIMADO DOS 53 APROVADOS -->
-    <section class="telao-panel" aria-label="Telão oficial dos aprovados 2027.1">
-      <div class="telao-header">
-        <span class="pixel-tag tag-gold-small">TELÃO OFICIAL • CAMPUS TOUROS 2027.1</span>
-        <span class="telao-status" id="telao-status">CARREGANDO 53 PIONEIROS...</span>
-      </div>
-      <div class="telao-viewport">
-        <div class="telao-track" id="telao-track"></div>
-      </div>
-    </section>
-
-    <!-- BLOCO 3: VITRINE DOS 2 CURSOS PIONEIROS -->
-    <section class="courses-showcase" aria-labelledby="courses-heading">
+    <!-- BLOCO SEÇÃO: VITRINE DOS 2 CURSOS PIONEIROS -->
+    <section
+      id="cursos"
+      class="courses-showcase hub-section hidden"
+      data-hub-section="cursos"
+      data-hub-title="Cursos Pioneiros"
+      aria-labelledby="courses-heading"
+    >
       <div class="section-head">
         <span class="pixel-tag tag-magenta">TÉCNICO INTEGRADO • TURNO MATUTINO</span>
         <h2 id="courses-heading">CONHEÇA OS DOIS CURSOS PIONEIROS</h2>
@@ -301,8 +386,14 @@
       </div>
     </section>
 
-    <!-- BLOCO 4: CONSULTA UNIFICADA + MURAL OFICIAL DOS 53 APROVADOS -->
-    <section id="consulta" class="split-section" aria-labelledby="consulta-heading">
+    <!-- BLOCO SEÇÃO: CONSULTA UNIFICADA + MURAL OFICIAL DOS 53 APROVADOS -->
+    <section
+      id="consulta"
+      class="split-section hub-section hidden"
+      data-hub-section="consulta"
+      data-hub-title="Aprovação & Cotas"
+      aria-labelledby="consulta-heading"
+    >
       <div class="verify-panel" aria-live="polite">
         <div class="panel-header">
           <div>
@@ -404,8 +495,14 @@
       </div>
     </section>
 
-    <!-- BLOCO 5: CALENDÁRIO & CHECKLIST DE PRÉ-MATRÍCULA -->
-    <section id="matricula" class="card-section" aria-labelledby="matricula-heading">
+    <!-- BLOCO SEÇÃO: CALENDÁRIO & CHECKLIST DE PRÉ-MATRÍCULA -->
+    <section
+      id="matricula"
+      class="card-section hub-section hidden"
+      data-hub-section="matricula"
+      data-hub-title="Pré-Matrícula Gov.br"
+      aria-labelledby="matricula-heading"
+    >
       <div class="section-head">
         <span class="pixel-tag tag-magenta">GUIA OFICIAL • EDITAL Nº 42/2026-PROEN/IFRN</span>
         <h2 id="matricula-heading">PRÉ-MATRÍCULA ONLINE &amp; CHECKLIST 2027.1</h2>
@@ -441,8 +538,14 @@
       </div>
     </section>
 
-    <!-- BLOCO 6: REDE DE APOIO & APADRINHAMENTO -->
-    <section id="apoio" class="card-section" aria-labelledby="apoio-heading">
+    <!-- BLOCO SEÇÃO: REDE DE APOIO & APADRINHAMENTO -->
+    <section
+      id="apoio"
+      class="card-section hub-section hidden"
+      data-hub-section="apoio"
+      data-hub-title="Rede de Apoio & Apadrinhamento"
+      aria-labelledby="apoio-heading"
+    >
       <div class="commission-head">
         <div class="section-head">
           <span class="pixel-tag tag-magenta">1ª TURMA PIONEIRA • SEM VETERANOS NO CAMPUS</span>
@@ -462,8 +565,14 @@
       </div>
     </section>
 
-    <!-- BLOCO 7: MURAL UNIFICADO DA 1ª TURMA PIONEIRA -->
-    <section id="mural-turma" class="card-section" aria-labelledby="mural-turma-heading">
+    <!-- BLOCO SEÇÃO: MURAL UNIFICADO DA 1ª TURMA PIONEIRA -->
+    <section
+      id="mural-turma"
+      class="card-section hub-section hidden"
+      data-hub-section="mural-turma"
+      data-hub-title="Mural da Turma 2027.1"
+      aria-labelledby="mural-turma-heading"
+    >
       <div class="section-head">
         <span class="pixel-tag tag-magenta">COMUNIDADE PIONEIRA 2027.1</span>
         <h2 id="mural-turma-heading">MURAL DA 1ª TURMA PIONEIRA</h2>
@@ -514,6 +623,6 @@
 
   <script src="/pythos.js?v=202721"></script>
   <script src="/characters.js?v=202721"></script>
-  <script src="/app.js?v=202721"></script>
+  <script src="/app.js?v=202722"></script>
 </body>
 </html>

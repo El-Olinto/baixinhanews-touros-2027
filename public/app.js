@@ -1350,7 +1350,80 @@
     renderCommission(state.commission);
   });
 
+  // --- Navegação Centralizada (Hub na Tela Inicial — padrão INFOJC) ---
+  function resolveHubSectionId(rawId) {
+    if (!rawId) return 'home';
+    const clean = String(rawId).replace(/^#/, '').trim();
+    if (clean === 'courses-heading') return 'cursos';
+    return clean;
+  }
+
+  function openHubSection(sectionId) {
+    const hubHome = document.getElementById('hub-home');
+    const backBar = document.getElementById('hub-back-bar');
+    const backLabel = document.getElementById('hub-active-label');
+    const sections = document.querySelectorAll('[data-hub-section]');
+    if (!hubHome || !sections.length) return;
+
+    const id = resolveHubSectionId(sectionId);
+
+    if (!id || id === 'home') {
+      hubHome.classList.remove('hidden');
+      backBar?.classList.add('hidden');
+      sections.forEach((sec) => sec.classList.add('hidden'));
+      // Pausa o vídeo de boas-vindas ao voltar para o hub
+      document.querySelectorAll('#boas-vindas video').forEach((v) => {
+        try { v.pause(); } catch {}
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const target = Array.from(sections).find((sec) => sec.dataset.hubSection === id);
+    if (!target) return;
+
+    hubHome.classList.add('hidden');
+    sections.forEach((sec) => sec.classList.toggle('hidden', sec !== target));
+    if (backBar) backBar.classList.remove('hidden');
+    if (backLabel) backLabel.textContent = (target.dataset.hubTitle || id).toUpperCase();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('[data-hub-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.hubOpen;
+      history.replaceState(null, '', `#${id}`);
+      openHubSection(id);
+    });
+  });
+
+  document.querySelectorAll('[data-hub-link]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const id = link.dataset.hubLink;
+      if (document.getElementById('hub-home')) {
+        e.preventDefault();
+        const targetUrl = id === 'home' ? window.location.pathname : `#${id}`;
+        history.replaceState(null, '', targetUrl);
+        openHubSection(id);
+      }
+    });
+  });
+
+  document.getElementById('hub-back-btn')?.addEventListener('click', () => {
+    history.replaceState(null, '', window.location.pathname);
+    openHubSection('home');
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (!document.getElementById('hub-home')) return;
+    const h = window.location.hash.replace('#', '');
+    openHubSection(h || 'home');
+  });
+
   // --- Init ---
   renderChecklist(DEFAULT_CHECKLIST);
+  if (document.getElementById('hub-home') && window.location.hash) {
+    openHubSection(window.location.hash);
+  }
   loadSiteData().catch((err) => console.error('[BaixinhaNews]', err));
 })();
