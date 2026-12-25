@@ -4261,6 +4261,139 @@ div[id] {
 }
 
 /* ==========================================================================
+   SEÇÃO EDITORIAL: VÍDEO OFICIAL DE BOAS-VINDAS (#boas-vindas)
+   ========================================================================== */
+
+.welcome-video-section {
+  width: 100%;
+  margin: 0 auto 28px;
+}
+
+.welcome-video-card {
+  background:
+    radial-gradient(ellipse 65% 80% at 18% 20%, rgba(224, 0, 100, 0.14) 0%, transparent 70%),
+    linear-gradient(155deg, var(--bg-surface) 0%, #160c1b 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.welcome-video-frame {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-md);
+  border: 1px solid #3D2446;
+  background: #0A060D;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(6, 2, 8, 0.68), 0 0 0 1px rgba(224, 0, 100, 0.14);
+  flex-shrink: 0;
+}
+
+.welcome-video-frame video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background: #0A060D;
+}
+
+.welcome-video-copy {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.welcome-video-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.welcome-video-lead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.06rem, 1.8vw, 1.25rem);
+  line-height: 1.45;
+  color: var(--magenta-tint);
+}
+
+.welcome-video-text {
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 62ch;
+}
+
+.welcome-video-highlights {
+  list-style: none;
+  display: grid;
+  gap: 9px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 2px;
+}
+
+.welcome-video-highlights li {
+  position: relative;
+  padding: 10px 14px 10px 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--magenta);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.welcome-video-highlights li strong {
+  color: var(--ink-primary);
+}
+
+.welcome-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+@media (max-width: 520px) {
+  .welcome-video-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 860px) {
+  .welcome-video-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 32px 36px;
+    gap: 40px;
+  }
+
+  .welcome-video-frame {
+    max-width: 320px;
+  }
+
+  .welcome-video-copy {
+    flex: 1;
+  }
+}
+
+/* ==========================================================================
    ACESSIBILIDADE: REDUCED MOTION
    ========================================================================== */
 

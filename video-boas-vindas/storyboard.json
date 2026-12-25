@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "title": "Boas-Vindas — IFRN Campus Touros 2027.1 • Baixinha News",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "campus": "IFRN Campus Touros",
+    "edition": "2027.1 • Matutino",
+    "portal_url": "baixinha-touros.onrender.com",
+    "music": "Beethoven — Sinfonia nº 9 (Ode à Alegria) em Piano Clássico",
+    "palette": {
+      "primary": "#E00064",
+      "primary_bright": "#FF2A85",
+      "bg_dark": "#0A060D",
+      "bg_elevated": "#140918",
+      "white": "#FFFFFF",
+      "info": "#00D2FF",
+      "gastro": "#FF9F1C"
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "act": "ABERTURA",
+      "kicker": "PLANTÃO HISTÓRICO • 2027.1",
+      "headline": "BEM-VINDOS AO IFRN TOUROS!",
+      "subheadline": "53 aprovados na 1ª turma fundadora • Matutino",
+      "accent_color": "#E00064",
+      "host_mode": "x_hero",
+      "mood": "celebrate",
+      "cards": [
+        {
+          "badge": "53 APROVADOS",
+          "text": "1ª turma fundadora do IFRN Campus Touros"
+        },
+        {
+          "badge": "EDITAL 42/2026",
+          "text": "30 em Informática e 23 em Gastronomia"
+        },
+        {
+          "badge": "TURNO MATUTINO",
+          "text": "Ensino Médio Técnico Integrado • 2027.1"
+        }
+      ],
+      "transition": "flash_pink",
+      "narration": "Atenção, Touros! O Baixinha News celebra os 53 aprovados da primeira turma matutina do novo IFRN Campus Touros!"
+    },
+    {
+      "id": "scene_02",
+      "act": "PIONEIROS",
+      "kicker": "GERAÇÃO FUNDADORA • MEC 2026",
+      "headline": "ZERO VETERANOS. 100% HISTÓRIA!",
+      "subheadline": "Vocês inauguram a cultura do campus desde o dia um",
+      "accent_color": "#E00064",
+      "host_mode": "x_hero",
+      "mood": "proud",
+      "cards": [
+        {
+          "badge": "PORTARIA MEC",
+          "text": "Campus autorizado em 2026 (nº 267/2026)"
+        },
+        {
+          "badge": "ZERO VETERANOS",
+          "text": "Nenhuma turma anterior dentro do campus"
+        },
+        {
+          "badge": "LEGADO VIVO",
+          "text": "Vocês criam tradições, clubes e projetos"
+        }
+      ],
+      "transition": "slash_wipe",
+      "narration": "Autorizado pelo MEC em 2026, o campus estreia com zero veteranos. Vocês fundam a cultura e a história daqui."
+    },
+    {
+      "id": "scene_03",
+      "act": "REDE DE APOIO",
+      "kicker": "ACOLHIMENTO • BAIXINHA NEWS",
+      "headline": "NINGUÉM CAMINHA SOZINHO!",
+      "subheadline": "O Baixinha News chega junto desde o primeiro minuto",
+      "accent_color": "#E00064",
+      "host_mode": "x_hero",
+      "mood": "welcome",
+      "cards": [
+        {
+          "badge": "INFORMAÇÃO",
+          "text": "Datas, avisos oficiais e guia descomplicado"
+        },
+        {
+          "badge": "ACOLHIMENTO",
+          "text": "Suporte real na chegada ao Campus Touros"
+        },
+        {
+          "badge": "INTEGRAÇÃO",
+          "text": "Conexão entre Informática e Gastronomia"
+        }
+      ],
+      "transition": "zoom_pull",
+      "narration": "Sem veteranos no pátio, o Baixinha News entra desde já com acolhimento, informação e integração para ninguém caminhar sozinho."
+    },
+    {
+      "id": "scene_04",
+      "act": "INFORMÁTICA 1/2",
+      "kicker": "PYTHOS • 30 PIONEIROS • MATUTINO",
+      "headline": "INFORMÁTICA PARA INTERNET",
+      "subheadline": "3.995h em 4 anos • PPC Oficial IFRN • Base & Web",
+      "accent_color": "#00D2FF",
+      "host_mode": "x_with_pythos",
+      "mood": "tech",
+      "cards": [
+        {
+          "badge": "DESIGN & GRÁFICO",
+          "text": "Princípios de Design e Projeto Gráfico"
+        },
+        {
+          "badge": "LÓGICA",
+          "text": "Fundamentos de Lógica e Algoritmos"
+        },
+        {
+          "badge": "WEB & ARQUITETURA",
+          "text": "Design Web e Arquitetura da Informação"
+        },
+        {
+          "badge": "PROGRAMAÇÃO",
+          "text": "Programação Estruturada e Orientada a Objetos"
+        }
+      ],
+      "transition": "split_reveal",
+      "narration": "Com Pythos, os 30 pioneiros de Informática encaram 3.995 horas em quatro anos: design, lógica, web e programação."
+    },
+    {
+      "id": "scene_05",
+      "act": "INFORMÁTICA 2/2",
+      "kicker": "PYTHOS • SISTEMAS & PRÁTICA",
+      "headline": "DO CÓDIGO AO SERVIDOR NO AR!",
+      "subheadline": "Sistemas web, APIs, infraestrutura e 400h práticas",
+      "accent_color": "#00D2FF",
+      "host_mode": "x_with_pythos",
+      "mood": "tech_hype",
+      "cards": [
+        {
+          "badge": "BANCO DE DADOS",
+          "text": "SQL e Programação de Sistemas para Internet"
+        },
+        {
+          "badge": "INTERFACES",
+          "text": "Projeto de Interface do Usuário (UX/UI)"
+        },
+        {
+          "badge": "SERVIDORES",
+          "text": "Instalação e Configuração de Servidores"
+        },
+        {
+          "badge": "SERVIÇOS & APIs",
+          "text": "Programação Orientada a Serviços (APIs)"
+        },
+        {
+          "badge": "400H PRÁTICAS",
+          "text": "Projeto Integrador e Prática Profissional"
+        }
+      ],
+      "transition": "slash_wipe",
+      "narration": "Na trilha técnica: banco de dados, sistemas para internet, UX, servidores, APIs e 400 horas de projeto integrador."
+    },
+    {
+      "id": "scene_06",
+      "act": "GASTRONOMIA 1/2",
+      "kicker": "CHEF BRASA • 23 PIONEIROS",
+      "headline": "GASTRONOMIA: CIÊNCIA & ARTE",
+      "subheadline": "Matutino • Matriz Integrada Rede Federal / IFRN",
+      "accent_color": "#FF9F1C",
+      "host_mode": "x_with_chef_brasa",
+      "mood": "culinary",
+      "cards": [
+        {
+          "badge": "CULTURA",
+          "text": "História da Alimentação"
+        },
+        {
+          "badge": "HIGIENE",
+          "text": "Higiene e Manipulação dos Alimentos"
+        },
+        {
+          "badge": "SEGURANÇA",
+          "text": "Segurança do Trabalho: Serviços de Alimentação"
+        },
+        {
+          "badge": "COZINHA BASE",
+          "text": "Habilidades e Técnicas Culinárias"
+        }
+      ],
+      "transition": "split_reveal",
+      "narration": "Já com Chef Brasa, os 23 pioneiros de Gastronomia unem história, higiene, segurança do trabalho e técnicas culinárias."
+    },
+    {
+      "id": "scene_07",
+      "act": "GASTRONOMIA 2/2",
+      "kicker": "CHEF BRASA • SABOR & GESTÃO",
+      "headline": "SABORES DE TOUROS AO MUNDO!",
+      "subheadline": "Cozinha potiguar, confeitaria e gestão turística",
+      "accent_color": "#FF9F1C",
+      "host_mode": "x_with_chef_brasa",
+      "mood": "culinary_hype",
+      "cards": [
+        {
+          "badge": "COZINHAS",
+          "text": "Cozinha Brasileira, Potiguar e Internacional"
+        },
+        {
+          "badge": "CONFEITARIA",
+          "text": "Panificação e Confeitaria"
+        },
+        {
+          "badge": "ATENDIMENTO",
+          "text": "Serviços de Alimentos e Bebidas"
+        },
+        {
+          "badge": "CARDÁPIO & CUSTOS",
+          "text": "Planejamento, Custos e Empreendedorismo"
+        },
+        {
+          "badge": "POLO TURÍSTICO",
+          "text": "Talento conectado a Touros e Litoral Norte"
+        }
+      ],
+      "transition": "slash_wipe",
+      "narration": "Vem aí cozinha brasileira, potiguar e internacional, confeitaria, bebidas e empreendedorismo ligados ao turismo do Litoral Norte."
+    },
+    {
+      "id": "scene_08",
+      "act": "PRÉ-MATRÍCULA",
+      "kicker": "PLANTÃO OFICIAL • GOV.BR",
+      "headline": "GARANTA SUA VAGA EM JANEIRO!",
+      "subheadline": "Pré-matrícula online • 7 a 12 de janeiro de 2027",
+      "accent_color": "#E00064",
+      "host_mode": "x_hero",
+      "mood": "alert",
+      "cards": [
+        {
+          "badge": "7 A 12 JAN 2027",
+          "text": "Envio online pela plataforma Gov.br"
+        },
+        {
+          "badge": "13 DE JANEIRO",
+          "text": "Prazo oficial para ajuste documental"
+        },
+        {
+          "badge": "DOCS PESSOAIS",
+          "text": "RG, foto 3×4, histórico escolar e cotas"
+        },
+        {
+          "badge": "CERTIFICADO",
+          "text": "Conclusão do fundamental e vacinação"
+        }
+      ],
+      "transition": "flash_pink",
+      "narration": "Separe RG, histórico e vacinação: pré-matrícula no Gov.br de 7 a 12 de janeiro de 2027, ajuste dia 13."
+    },
+    {
+      "id": "scene_09",
+      "act": "PORTAL OFICIAL",
+      "kicker": "ENTROSAMENTO • TURMA 2027.1",
+      "headline": "ENTRE NO PORTAL DOS PIONEIROS!",
+      "subheadline": "baixinha-touros.onrender.com",
+      "accent_color": "#E00064",
+      "host_mode": "x_hero",
+      "mood": "invite",
+      "cards": [
+        {
+          "badge": "MURAL DOS 53",
+          "text": "Confira seu nome na lista oficial da turma"
+        },
+        {
+          "badge": "ORÁCULOS 8-BIT",
+          "text": "Encare Pythos e Chef Brasa no quiz oficial"
+        },
+        {
+          "badge": "CARD STORIES",
+          "text": "Baixe seu card oficial e poste nos Stories"
+        }
+      ],
+      "transition": "zoom_pull",
+      "narration": "Acesse baixinha-touros.onrender.com, ache seu nome no mural, desafie os oráculos e baixe o card dos Stories."
+    },
+    {
+      "id": "scene_10",
+      "act": "GRAND FINALE",
+      "kicker": "CLÍMAX • 1ª TURMA 2027.1",
+      "headline": "SEMPRE JUNTO COM VOCÊS!",
+      "subheadline": "Baixinha News • IFRN Campus Touros 2027.1",
+      "accent_color": "#E00064",
+      "host_mode": "x_trio",
+      "mood": "finale",
+      "cards": [
+        {
+          "badge": "X FALANTE",
+          "text": "A voz editorial do Baixinha News"
+        },
+        {
+          "badge": "PYTHOS",
+          "text": "Oráculo dos 30 pioneiros de Informática"
+        },
+        {
+          "badge": "CHEF BRASA",
+          "text": "Oráculo dos 23 pioneiros de Gastronomia"
+        }
+      ],
+      "transition": "flash_pink",
+      "narration": "Viva a primeira turma do IFRN Campus Touros! Baixinha News: sempre junto com vocês!"
+    }
+  ]
+}

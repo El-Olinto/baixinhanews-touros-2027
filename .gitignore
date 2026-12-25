@@ -3,3 +3,6 @@ data/
 __pycache__/
 *.pyc
 .DS_Store
+video-boas-vindas/build/
+video-boas-vindas/keyframes/
+video-boas-vindas/output/*.mp4
