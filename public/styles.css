@@ -1069,11 +1069,12 @@ div[id] {
 }
 
 .course-emblem {
-  width: 64px;
-  height: 64px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
 }
 
 .course-oracle-thumb {
@@ -3879,10 +3880,11 @@ div[id] {
 }
 
 .course-hero-emblem {
-  width: 78px;
-  height: 78px;
+  width: 96px;
+  height: 96px;
   object-fit: contain;
   flex-shrink: 0;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
 }
 
 .course-hero-tags {
@@ -3946,10 +3948,11 @@ div[id] {
 }
 
 .other-course-emblem {
-  width: 64px;
-  height: 64px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
   flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
 }
 
 .other-course-actions {
