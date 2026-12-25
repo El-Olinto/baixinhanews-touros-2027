@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: baixinhanews-touros-2027
+    name: baixinha-touros
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
@@ -16,9 +16,9 @@ services:
         generateValue: true
       - key: DATABASE_URL
         fromDatabase:
-          name: baixinhanews-touros-db
+          name: baixinha-touros-db
           property: connectionString
 
 databases:
-  - name: baixinhanews-touros-db
+  - name: baixinha-touros-db
     plan: free
