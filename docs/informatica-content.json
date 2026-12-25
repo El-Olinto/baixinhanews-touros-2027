@@ -1,0 +1,1106 @@
+{
+  "oracle": {
+    "id": "pythos",
+    "name": "Pythos, o Oráculo",
+    "badge": "PYTHOS • O ORÁCULO",
+    "subtitle": "Cobra Naja Oracular 8-Bit (96x96) • Identidade Azul Blueprint, Ciano & Dourado",
+    "sprite_anim": "/assets/avatars/info/pythos_anim.gif",
+    "sprite_static": "/assets/avatars/info/pythos.png",
+    "moods": [
+      "asking",
+      "thinking",
+      "reveal"
+    ],
+    "intro": "Saudações, pioneiro(a) de Informática para Internet do IFRN Campus Touros! Sente-se diante da minha bola de cristal. Eu sou Pythos — vim pela rede do IFRN para fazer 12 perguntas, ler sua Luz e sua Sombra e revelar qual arquétipo vai inaugurar a história da Turma 2027.1!",
+    "cta_badge": "PÁGINA EXCLUSIVA DO QUIZ • 12 PERGUNTAS",
+    "cta_title": "Encare a Bola de Cristal do Pythos",
+    "cta_desc": "Responda às 12 perguntas psicológicas e terapêuticas do Pythos para revelar seu arquétipo na 1ª turma histórica de Informática para Internet do IFRN Campus Touros, ver seu raio-x em 6 dimensões e exportar seu card em PNG ou PDF para o mural dos pioneiros.",
+    "thinking_speech": "Conectando aos servidores da bola de cristal... estou cruzando seus sinais de código, lógica e personalidade para revelar seu papel na 1ª turma de Informática para Internet de Touros!",
+    "reveal_speech": "Veredito compilado! Conheça o arquétipo que vai marcar sua jornada como pioneiro(a) no IFRN Campus Touros 2027.1:"
+  },
+  "personalities": {
+    "criativo_madrugada": {
+      "title": "O(a) Criativo(a) da Madrugada",
+      "short": "Criativo da Madrugada",
+      "code": "ARQUÉTIPO 01 • MENTE NOTURNA",
+      "tagline": "Transforma o caos em arte, mas briga com o próprio relógio.",
+      "luz": "Sua imaginação enxerga beleza e soluções originais onde todo mundo só vê obrigação. Quando a inspiração bate, você produz algo único.",
+      "sombra": "Procrastina esperando a 'vontade certa', começa 10 ideias com empolgação e abandona metade no caminho, além de bagunçar o próprio sono e rotina.",
+      "conselho": "Não espere inspiração perfeita para agir: comece feio, mas comece cedo. Criatividade sem constância vira frustração.",
+      "study": "Luz: enxerga soluções originais onde outros só veem obrigação. Sombra: procrastina esperando inspiração e acumula projetos inacabados.",
+      "traits": [
+        "Visão estética",
+        "Originalidade",
+        "Risco de procrastinação"
+      ],
+      "accent": "#F8D872"
+    },
+    "resolvedor_bo": {
+      "title": "O(a) Resolvedor(a) de B.O.",
+      "short": "Resolvedor de B.O.",
+      "code": "ARQUÉTIPO 02 • SANGUE FRIO",
+      "tagline": "Brilha no incêndio, mas às vezes espera pegar fogo para agir.",
+      "luz": "Quando todo mundo entra em pânico, sua mente esfria e encontra saída prática. Você transmite segurança nos piores momentos.",
+      "sombra": "Vicia na adrenalina da última hora, deixa pendências acumularem porque confia demais no improviso e esconde quando está exausto(a).",
+      "conselho": "Você não precisa estar em crise para mostrar valor. Resolver problemas antes que eles explodam também é força.",
+      "study": "Luz: mantém a calma e encontra saída quando tudo trava. Sombra: confia demais no improviso, deixa acumular e esconde o próprio cansaço.",
+      "traits": [
+        "Sangue frio",
+        "Desenrolado(a)",
+        "Refém da urgência"
+      ],
+      "accent": "#60A5FA"
+    },
+    "estrategista": {
+      "title": "O(a) Estrategista do Grupo",
+      "short": "Estrategista",
+      "code": "ARQUÉTIPO 03 • ARQUITETO DE PLANOS",
+      "tagline": "Prevê três passos à frente, mas sofre quando perde o controle.",
+      "luz": "Transforma bagunça em plano claro, cumpre o que promete e dá direção para qualquer equipe não se perder.",
+      "sombra": "Pode ser controlador(a) e ansioso(a) quando algo sai do roteiro, ficando impaciente ou duro(a) com quem tem ritmo diferente do seu.",
+      "conselho": "Solte um pouco as rédeas: nem tudo que sai do seu plano dá errado, e pessoas não são peças de xadrez.",
+      "study": "Luz: transforma caos em direção e cumpre prazos. Sombra: tendência ao controle, ansiedade com imprevistos e impaciência com o ritmo alheio.",
+      "traits": [
+        "Visão tática",
+        "Disciplina",
+        "Apego ao controle"
+      ],
+      "accent": "#34D399"
+    },
+    "curioso_sem_freio": {
+      "title": "O(a) Curioso(a) Sem Freio",
+      "short": "Curioso Sem Freio",
+      "code": "ARQUÉTIPO 04 • EXPLORADOR NATO",
+      "tagline": "Aprende rápido qualquer novidade, mas enjoa quando vira rotina.",
+      "luz": "Tem sede genuína de descobrir o mundo, testa sem medo de errar e traz energia nova para qualquer conversa ou projeto.",
+      "sombra": "Dispersão crônica: perde o foco fácil, abandona o que ficou chato ou trabalhoso no meio e troca profundidade por estímulo novo.",
+      "conselho": "Explorar é incrível, mas o resultado real mora em terminar pelo menos uma coisa antes de abrir a próxima aba.",
+      "study": "Luz: aprende rápido e testa sem medo. Sombra: dispersa fácil, abandona tarefas no meio quando ficam difíceis ou rotineiras.",
+      "traits": [
+        "Mente inquieta",
+        "Aprende testando",
+        "Dispersão fácil"
+      ],
+      "accent": "#FB923C"
+    },
+    "mente_analitica": {
+      "title": "O(a) Mente Analítica",
+      "short": "Mente Analítica",
+      "code": "ARQUÉTIPO 05 • LÓGICA CIRÚRGICA",
+      "tagline": "Enxerga a verdade oculta, mas às vezes se isola dentro da própria cabeça.",
+      "luz": "Percebe falhas que ninguém notou, pensa com clareza impressionante e não se deixa levar por conversa rasa ou manipulação.",
+      "sombra": "Sofre com overthinking (pensa tanto até paralisar), se distancia emocionalmente e pode soar frio(a), seco(a) ou crítico(a) sem perceber.",
+      "conselho": "Nem tudo na vida se resolve com lógica pura — sentir e se abrir também exigem coragem.",
+      "study": "Luz: enxerga detalhes e falhas ocultas com precisão. Sombra: overthinking paralisante, distanciamento emocional e tom crítico.",
+      "traits": [
+        "Observação aguda",
+        "Lógica pura",
+        "Risco de frieza"
+      ],
+      "accent": "#A78BFA"
+    },
+    "comunicador": {
+      "title": "O(a) Comunicador(a) da Turma",
+      "short": "Comunicador",
+      "code": "ARQUÉTIPO 06 • ENERGIA SOCIAL",
+      "tagline": "Conecta todo mundo com carisma, mas teme o silêncio e a rejeição.",
+      "luz": "Quebra o gelo em segundos, expressa ideias com naturalidade e faz as pessoas se sentirem vistas e incluídas.",
+      "sombra": "Às vezes fala antes de refletir, busca aprovação do grupo para se sentir suficiente e fica inquieto(a) quando está sozinho(a) consigo.",
+      "conselho": "Seu valor não depende de quantas pessoas estão aplaudindo hoje. Aprender a gostar do seu próprio silêncio te torna livre.",
+      "study": "Luz: carisma natural e conexão instantânea. Sombra: busca validação externa constante e evita ficar a sós com os próprios pensamentos.",
+      "traits": [
+        "Carisma vivo",
+        "Oratória fácil",
+        "Busca validação"
+      ],
+      "accent": "#F472B6"
+    },
+    "cafe_e_foco": {
+      "title": "O(a) Competitivo(a) do Café & Foco",
+      "short": "Café & Foco",
+      "code": "ARQUÉTIPO 07 • OBSTINAÇÃO",
+      "tagline": "Entrega tudo com garra, mas transforma descanso em culpa.",
+      "luz": "Tem força de vontade rara: quando coloca uma meta na cabeça, supera obstáculos que fariam a maioria desistir.",
+      "sombra": "Mede o próprio valor só pelo desempenho, cobra-se de forma pesada, sente culpa ao descansar e flerta com esgotamento mental.",
+      "conselho": "Descansar não é preguiça, é manutenção. Você não é uma máquina de bater metas.",
+      "study": "Luz: determinação rara e foco em metas. Sombra: autocobrança pesada, culpa ao descansar e tendência ao esgotamento.",
+      "traits": [
+        "Determinação",
+        "Alta entrega",
+        "Culpa ao parar"
+      ],
+      "accent": "#FBBF24"
+    },
+    "guardiao_empatico": {
+      "title": "O(a) Guardião(ã) Empático(a)",
+      "short": "Guardião Empático",
+      "code": "ARQUÉTIPO 08 • ESCUTA PROFUNDA",
+      "tagline": "Cuida de todo mundo ao redor, mas esquece de colocar limites.",
+      "luz": "Sente o clima emocional da sala antes de qualquer palavra, acolhe com sinceridade e é o porto seguro de quem confia em você.",
+      "sombra": "Absorve problemas que não são seus, engole sapo para evitar conflito e se anula tentando salvar ou agradar quem não pediu.",
+      "conselho": "Dizer 'não' não te torna egoísta. Quem cuida de todos sem cuidar de si acaba quebrando em silêncio.",
+      "study": "Luz: acolhimento genuíno e escuta rara. Sombra: absorve dores alheias, evita conflitos a qualquer custo e esquece os próprios limites.",
+      "traits": [
+        "Empatia real",
+        "Porto seguro",
+        "Dificuldade em dizer não"
+      ],
+      "accent": "#34D399"
+    },
+    "espirito_livre": {
+      "title": "O(a) Espírito Livre",
+      "short": "Espírito Livre",
+      "code": "ARQUÉTIPO 09 • AUTONOMIA LEVE",
+      "tagline": "Traz leveza onde chega, mas foge quando a responsabilidade aperta.",
+      "luz": "Adapta-se a qualquer ambiente sem drama, não se prende a rótulos e lembra as pessoas de que a vida também precisa ser vivida.",
+      "sombra": "Detesta compromissos rígidos, pode sumir ou desconectar quando algo fica pesado demais e evita encarar consequências de frente.",
+      "conselho": "Liberdade de verdade não é fugir de tudo que prende — é escolher o que vale a pena sustentar.",
+      "study": "Luz: leveza, humor e adaptação rápida. Sombra: foge de compromissos rígidos e evita encarar pressões duradouras.",
+      "traits": [
+        "Adaptável",
+        "Zero rótulos",
+        "Foge de cobranças"
+      ],
+      "accent": "#38BDF8"
+    },
+    "perfeccionista": {
+      "title": "O(a) Perfeccionista Silencioso(a)",
+      "short": "Perfeccionista",
+      "code": "ARQUÉTIPO 10 • RIGOR INTERNO",
+      "tagline": "Tem padrão altíssimo, mas trava por medo de não ficar perfeito.",
+      "luz": "Possui capricho, senso crítico refinado e respeito pelo que faz — quando entrega algo, dá para confiar na qualidade.",
+      "sombra": "Autocrítica cruel: sofre por erros pequenos, adia entregas por medo de julgamento e nunca acha que o próprio esforço foi suficiente.",
+      "conselho": "O perfeito que nunca sai do papel perde para o bom que foi entregue. Erros são dados, não sentença.",
+      "study": "Luz: capricho e padrão elevado de qualidade. Sombra: autocrítica severa e paralisia por medo de errar ou ser julgado(a).",
+      "traits": [
+        "Alto padrão",
+        "Olhar detalhista",
+        "Autocrítica severa"
+      ],
+      "accent": "#E6B641"
+    },
+    "visionario": {
+      "title": "O(a) Visionário(a) Idealista",
+      "short": "Visionário",
+      "code": "ARQUÉTIPO 11 • HORIZONTE AMPLO",
+      "tagline": "Enxerga o futuro possível, mas se frustra com a lentidão do presente.",
+      "luz": "Pensa grande, questiona o 'sempre foi assim' e tem ideias com propósito que inspiram as pessoas a irem além do básico.",
+      "sombra": "Impaciente com tarefas operacionais e lentas, idealiza demais cenários e pessoas, e se desmotiva quando a realidade parece medíocre.",
+      "conselho": "Grandes visões precisam de pés no chão. Construir o extraordinário começa aceitando os passos simples de hoje.",
+      "study": "Luz: pensamento amplo e propósito inspirador. Sombra: frustração com a realidade lenta e impaciência com detalhes práticos.",
+      "traits": [
+        "Mente de futuro",
+        "Propósito forte",
+        "Frustração fácil"
+      ],
+      "accent": "#67E8F9"
+    },
+    "diplomata": {
+      "title": "O(a) Diplomata / Ponte",
+      "short": "Diplomata",
+      "code": "ARQUÉTIPO 12 • EQUILÍBRIO SOCIAL",
+      "tagline": "Une mundos opostos, mas às vezes se esconde atrás da neutralidade.",
+      "luz": "Tem inteligência emocional para transitar entre grupos diferentes, traduzir conflitos e manter o respeito sem perder a classe.",
+      "sombra": "Fica em cima do muro para não desagradar ninguém, adia posicionamentos firmes e guarda mágoas calado(a) até explodir ou se afastar.",
+      "conselho": "Paz sem verdade é só silêncio desconfortável. Você pode ser gentil e, ao mesmo tempo, firme no que pensa.",
+      "study": "Luz: mediação madura e trânsito entre grupos. Sombra: evita posicionamentos duros para agradar e guarda incômodos em silêncio.",
+      "traits": [
+        "Mediação",
+        "Jogo de cintura",
+        "Evita confronto"
+      ],
+      "accent": "#2DD4BF"
+    }
+  },
+  "archetype_vectors": {
+    "criativo_madrugada": {
+      "abertura": 96,
+      "conscienciosidade": 28,
+      "extroversao": 30,
+      "amabilidade": 62,
+      "resiliencia": 44,
+      "analise": 50
+    },
+    "resolvedor_bo": {
+      "abertura": 64,
+      "conscienciosidade": 42,
+      "extroversao": 62,
+      "amabilidade": 54,
+      "resiliencia": 98,
+      "analise": 78
+    },
+    "estrategista": {
+      "abertura": 36,
+      "conscienciosidade": 98,
+      "extroversao": 62,
+      "amabilidade": 26,
+      "resiliencia": 98,
+      "analise": 78
+    },
+    "curioso_sem_freio": {
+      "abertura": 95,
+      "conscienciosidade": 24,
+      "extroversao": 78,
+      "amabilidade": 66,
+      "resiliencia": 58,
+      "analise": 60
+    },
+    "mente_analitica": {
+      "abertura": 66,
+      "conscienciosidade": 68,
+      "extroversao": 20,
+      "amabilidade": 34,
+      "resiliencia": 82,
+      "analise": 99
+    },
+    "comunicador": {
+      "abertura": 60,
+      "conscienciosidade": 22,
+      "extroversao": 99,
+      "amabilidade": 90,
+      "resiliencia": 72,
+      "analise": 38
+    },
+    "cafe_e_foco": {
+      "abertura": 46,
+      "conscienciosidade": 94,
+      "extroversao": 30,
+      "amabilidade": 36,
+      "resiliencia": 68,
+      "analise": 86
+    },
+    "guardiao_empatico": {
+      "abertura": 48,
+      "conscienciosidade": 62,
+      "extroversao": 64,
+      "amabilidade": 99,
+      "resiliencia": 20,
+      "analise": 54
+    },
+    "espirito_livre": {
+      "abertura": 90,
+      "conscienciosidade": 18,
+      "extroversao": 84,
+      "amabilidade": 66,
+      "resiliencia": 80,
+      "analise": 36
+    },
+    "perfeccionista": {
+      "abertura": 52,
+      "conscienciosidade": 98,
+      "extroversao": 24,
+      "amabilidade": 40,
+      "resiliencia": 32,
+      "analise": 90
+    },
+    "visionario": {
+      "abertura": 98,
+      "conscienciosidade": 58,
+      "extroversao": 46,
+      "amabilidade": 36,
+      "resiliencia": 58,
+      "analise": 96
+    },
+    "diplomata": {
+      "abertura": 58,
+      "conscienciosidade": 46,
+      "extroversao": 84,
+      "amabilidade": 98,
+      "resiliencia": 88,
+      "analise": 54
+    }
+  },
+  "psych_questions": [
+    {
+      "id": "q1",
+      "facet": "Diante do Desconhecido",
+      "oracle_intro": "Vou começar lendo como sua mente reage quando ninguém te dá um mapa...",
+      "prompt": "Você cai em uma situação totalmente nova, sem regras claras e sem ninguém mandando. O que acontece dentro de você nos primeiros minutos?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Sinto um frio na barriga bom: minha cabeça já começa a inventar um jeito diferente de fazer aquilo.",
+          "weights": {
+            "abertura": 20,
+            "conscienciosidade": -6,
+            "extroversao": 4
+          }
+        },
+        {
+          "id": "b",
+          "label": "Fico desconfortável até conseguir organizar prioridades, entender as regras e montar um plano.",
+          "weights": {
+            "conscienciosidade": 22,
+            "analise": 8,
+            "resiliencia": -4
+          }
+        },
+        {
+          "id": "c",
+          "label": "Observo em silêncio o ambiente e as pessoas antes de me expor ou dar qualquer passo.",
+          "weights": {
+            "analise": 20,
+            "extroversao": -14,
+            "resiliencia": 6
+          }
+        },
+        {
+          "id": "d",
+          "label": "Puxo assunto com alguém por perto — descobrir juntos é muito mais leve do que ficar só.",
+          "weights": {
+            "extroversao": 22,
+            "amabilidade": 12
+          }
+        },
+        {
+          "id": "e",
+          "label": "Não me abalo: vou testando na prática e ajustando conforme o que der certo ou errado.",
+          "weights": {
+            "resiliencia": 18,
+            "abertura": 12,
+            "conscienciosidade": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "facet": "A Raiz da Procrastinação",
+      "oracle_intro": "Agora seja brutalmente sincero(a) comigo... ninguém aqui está te julgando.",
+      "prompt": "Quando você adia uma tarefa importante até quase não dar mais tempo, qual costuma ser o verdadeiro motivo?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Medo silencioso de começar e não ficar tão bom ou perfeito quanto eu exijo de mim.",
+          "weights": {
+            "conscienciosidade": 14,
+            "analise": 12,
+            "resiliencia": -16
+          }
+        },
+        {
+          "id": "b",
+          "label": "Fico esperando 'o clima' ou a inspiração bater, e quando vejo já perdi horas em outra coisa.",
+          "weights": {
+            "abertura": 16,
+            "conscienciosidade": -18
+          }
+        },
+        {
+          "id": "c",
+          "label": "Confio demais que na pressão da última hora eu dou um jeito — e acabo só funcionando no caos.",
+          "weights": {
+            "resiliencia": 16,
+            "conscienciosidade": -14,
+            "extroversao": 4
+          }
+        },
+        {
+          "id": "d",
+          "label": "Me distraio com 50 coisas novas mais interessantes e esqueço da obrigação chata.",
+          "weights": {
+            "abertura": 18,
+            "extroversao": 8,
+            "conscienciosidade": -18
+          }
+        },
+        {
+          "id": "e",
+          "label": "Raramente adio: fico tão ansioso(a) com pendências que prefiro resolver logo para ter paz.",
+          "weights": {
+            "conscienciosidade": 22,
+            "resiliencia": 6,
+            "abertura": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "facet": "Conflito & Atrito",
+      "oracle_intro": "Interessante... agora quero ver como você se comporta quando o clima pesa.",
+      "prompt": "Alguém próximo (ou do seu grupo) faz algo injusto ou que te irrita profundamente. Qual é a sua reação real?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Engulo seco e tento apaziguar para não gerar briga, mas fico remoendo aquilo depois.",
+          "weights": {
+            "amabilidade": 22,
+            "resiliencia": -12,
+            "extroversao": -6
+          }
+        },
+        {
+          "id": "b",
+          "label": "Falo de forma direta e racional o que está errado, mesmo que o clima fique meio frio ou tenso.",
+          "weights": {
+            "analise": 18,
+            "resiliencia": 10,
+            "amabilidade": -14
+          }
+        },
+        {
+          "id": "c",
+          "label": "Tento ouvir os dois lados e traduzir a conversa para ninguém sair machucado, mesmo evitando tomar lado duro.",
+          "weights": {
+            "amabilidade": 20,
+            "extroversao": 12,
+            "resiliencia": 10
+          }
+        },
+        {
+          "id": "d",
+          "label": "Chamo para conversar na hora e resolver olho no olho, não suporto clima estranho no ar.",
+          "weights": {
+            "extroversao": 20,
+            "resiliencia": 10,
+            "amabilidade": 6
+          }
+        },
+        {
+          "id": "e",
+          "label": "Me afasto em silêncio e corto o vínculo emocional por dentro, sem fazer escândalo.",
+          "weights": {
+            "extroversao": -16,
+            "analise": 12,
+            "amabilidade": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "facet": "Voz Interna & Autocrítica",
+      "oracle_intro": "Minha bola de cristal captou um padrão... me diga qual dessas frases sua mente repete quando você erra:",
+      "prompt": "Quando você comete uma falha visível na frente de outras pessoas, o que ecoa na sua cabeça?",
+      "options": [
+        {
+          "id": "a",
+          "label": "'Como eu deixei passar isso? Eu devia ter revisado mais, que vergonha.'",
+          "weights": {
+            "conscienciosidade": 14,
+            "analise": 14,
+            "resiliencia": -18
+          }
+        },
+        {
+          "id": "b",
+          "label": "'Será que agora vão me achar incapaz ou chato(a)?' (me preocupo muito com o que pensaram).",
+          "weights": {
+            "extroversao": 10,
+            "amabilidade": 12,
+            "resiliencia": -14
+          }
+        },
+        {
+          "id": "c",
+          "label": "'Ok, deu ruim. O que eu preciso mudar agora para consertar isso rápido?'",
+          "weights": {
+            "resiliencia": 22,
+            "analise": 10
+          }
+        },
+        {
+          "id": "d",
+          "label": "'Faz parte, ninguém é perfeito' — dou uma risada interna e sigo em frente sem carregar peso.",
+          "weights": {
+            "resiliencia": 18,
+            "abertura": 8,
+            "conscienciosidade": -10
+          }
+        },
+        {
+          "id": "e",
+          "label": "Fico analisando cada segundo do erro em loop por horas tentando entender a lógica da falha.",
+          "weights": {
+            "analise": 22,
+            "resiliencia": -10,
+            "extroversao": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "facet": "Bateria Social & Solidão",
+      "oracle_intro": "Sinto sua energia oscilando... vamos medir como você recarrega de verdade.",
+      "prompt": "Fim de semana inteiro sem ninguém te chamar, sem mensagens e sem compromissos. Como você se sente no domingo à noite?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Renovado(a) e em paz! Silêncio e espaço próprio são o meu oxigênio.",
+          "weights": {
+            "extroversao": -20,
+            "analise": 10,
+            "abertura": 8
+          }
+        },
+        {
+          "id": "b",
+          "label": "Inquieto(a) ou meio vazio(a) — preciso de gente, conversa e movimento para me sentir vivo(a).",
+          "weights": {
+            "extroversao": 24,
+            "amabilidade": 8,
+            "resiliencia": -6
+          }
+        },
+        {
+          "id": "c",
+          "label": "Depende: se consegui criar, aprender ou avançar num projeto meu, valeu demais; senão, sinto culpa.",
+          "weights": {
+            "conscienciosidade": 16,
+            "abertura": 10,
+            "extroversao": -6
+          }
+        },
+        {
+          "id": "d",
+          "label": "Super tranquilo(a) — aproveito para viajar nas minhas ideias, ouvir música e não dever satisfação a ninguém.",
+          "weights": {
+            "abertura": 18,
+            "conscienciosidade": -10,
+            "resiliencia": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "facet": "Controle vs. Liberdade",
+      "oracle_intro": "Estou quase enxergando sua sombra e sua luz... responda sem pensar muito:",
+      "prompt": "O que te tira do sério mais rápido no convívio com outras pessoas?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Gente enrolada, sem compromisso, que atrasa tudo e faz de qualquer jeito.",
+          "weights": {
+            "conscienciosidade": 22,
+            "amabilidade": -12,
+            "analise": 8
+          }
+        },
+        {
+          "id": "b",
+          "label": "Gente rígida demais, cheia de regras e cobranças, que sufoca qualquer espontaneidade.",
+          "weights": {
+            "abertura": 18,
+            "conscienciosidade": -18,
+            "resiliencia": 6
+          }
+        },
+        {
+          "id": "c",
+          "label": "Gente fria, grosseira ou que humilha os outros só para parecer superior.",
+          "weights": {
+            "amabilidade": 24,
+            "resiliencia": -4
+          }
+        },
+        {
+          "id": "d",
+          "label": "Conversa rasa, drama sem lógica ou gente que fala muito e não resolve nada.",
+          "weights": {
+            "analise": 20,
+            "resiliencia": 10,
+            "amabilidade": -12
+          }
+        },
+        {
+          "id": "e",
+          "label": "Clima fechado, gente antipática ou grupos que excluem quem acabou de chegar.",
+          "weights": {
+            "extroversao": 18,
+            "amabilidade": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "facet": "Tomada de Risco & Ambição",
+      "oracle_intro": "Interessante... sua aura mudou de cor agora. Me diga:",
+      "prompt": "Entre essas duas escolhas de vida, qual te atrai mais — mesmo sabendo do preço?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Segurança e previsibilidade: saber exatamente onde estou pisando e ter tudo sob controle.",
+          "weights": {
+            "conscienciosidade": 20,
+            "resiliencia": 8,
+            "abertura": -14
+          }
+        },
+        {
+          "id": "b",
+          "label": "Impacto e visão grande: arriscar algo ambicioso que mude o jogo, mesmo que muitos achem loucura.",
+          "weights": {
+            "abertura": 22,
+            "analise": 10,
+            "extroversao": 6
+          }
+        },
+        {
+          "id": "c",
+          "label": "Liberdade total: poder mudar de rota quando eu quiser, sem ficar preso(a) a um caminho só.",
+          "weights": {
+            "abertura": 18,
+            "conscienciosidade": -18,
+            "resiliencia": 10
+          }
+        },
+        {
+          "id": "d",
+          "label": "Excelência e maestria: ser referência no que faço por mérito, esforço e disciplina extrema.",
+          "weights": {
+            "conscienciosidade": 20,
+            "analise": 14,
+            "amabilidade": -8
+          }
+        },
+        {
+          "id": "e",
+          "label": "Conexão e pertencimento: construir laços fortes e fazer diferença real na vida das pessoas próximas.",
+          "weights": {
+            "amabilidade": 22,
+            "extroversao": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "facet": "Quando Tudo Sai do Controle",
+      "oracle_intro": "Vou testar sua resistência emocional agora...",
+      "prompt": "Um plano que você dedicou semanas desmorona por culpa de terceiros. Qual é sua reação mais verdadeira?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Fico frustrado(a) por dentro, mas assumo a bronca, improviso um plano B e salvo o que dá.",
+          "weights": {
+            "resiliencia": 24,
+            "analise": 8
+          }
+        },
+        {
+          "id": "b",
+          "label": "Sinto raiva silenciosa da irresponsabilidade alheia e acabo querendo fazer tudo sozinho(a) da próxima vez.",
+          "weights": {
+            "conscienciosidade": 18,
+            "amabilidade": -14,
+            "extroversao": -8
+          }
+        },
+        {
+          "id": "c",
+          "label": "Fico muito mal emocionalmente, mas ainda tento consolar quem errou para não piorar o clima.",
+          "weights": {
+            "amabilidade": 22,
+            "resiliencia": -14
+          }
+        },
+        {
+          "id": "d",
+          "label": "Dou de ombros depois de respirar — se não deu certo assim, talvez seja sinal para tentar outro caminho.",
+          "weights": {
+            "abertura": 16,
+            "resiliencia": 14,
+            "conscienciosidade": -10
+          }
+        },
+        {
+          "id": "e",
+          "label": "Analiso friamente onde o sistema falhou para nunca mais depender de um ponto frágil igual.",
+          "weights": {
+            "analise": 22,
+            "conscienciosidade": 10,
+            "amabilidade": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "facet": "Seu Maior Ponto Cego",
+      "oracle_intro": "Estamos chegando fundo na sua mente. Escolha a frase que mais dói admitir — porque tem um fundo de verdade:",
+      "prompt": "Qual dessas críticas, se alguém próximo te dissesse hoje, você saberia lá no fundo que tem razão?",
+      "options": [
+        {
+          "id": "a",
+          "label": "'Você pensa demais, complica tudo na sua cabeça e às vezes parece distante ou frio(a).'",
+          "weights": {
+            "analise": 22,
+            "extroversao": -12,
+            "amabilidade": -10
+          }
+        },
+        {
+          "id": "b",
+          "label": "'Você começa mil coisas com fogo, mas falta disciplina para terminar o que não te empolga mais.'",
+          "weights": {
+            "abertura": 20,
+            "conscienciosidade": -20
+          }
+        },
+        {
+          "id": "c",
+          "label": "'Você quer controlar tudo do seu jeito e fica insuportável quando as coisas saem da sua régua.'",
+          "weights": {
+            "conscienciosidade": 22,
+            "amabilidade": -12,
+            "resiliencia": -6
+          }
+        },
+        {
+          "id": "d",
+          "label": "'Você absorve problema dos outros, evita se posicionar e esquece de se proteger.'",
+          "weights": {
+            "amabilidade": 24,
+            "resiliencia": -12
+          }
+        },
+        {
+          "id": "e",
+          "label": "'Você precisa de movimento e atenção o tempo todo e foge de encarar seus silêncios.'",
+          "weights": {
+            "extroversao": 22,
+            "resiliencia": -8,
+            "analise": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "facet": "Estilo de Trabalho & Criatividade",
+      "oracle_intro": "Quase lá... estou conectando os pontos do seu arquétipo.",
+      "prompt": "Quando você precisa produzir algo do zero e ninguém está olhando, como seu cérebro funciona melhor?",
+      "options": [
+        {
+          "id": "a",
+          "label": "No silêncio da noite ou madrugada, mergulhado(a) em música e ideias sem hora para parar.",
+          "weights": {
+            "abertura": 20,
+            "extroversao": -10,
+            "conscienciosidade": -8
+          }
+        },
+        {
+          "id": "b",
+          "label": "Com checklist aberto, tempo cronometrado e foco obsessivo até zerar cada meta.",
+          "weights": {
+            "conscienciosidade": 22,
+            "resiliencia": 8,
+            "amabilidade": -4
+          }
+        },
+        {
+          "id": "c",
+          "label": "Debatendo e construindo junto com outras pessoas — minha mente acende na troca.",
+          "weights": {
+            "extroversao": 20,
+            "amabilidade": 12
+          }
+        },
+        {
+          "id": "d",
+          "label": "Pesquisando a fundo os porquês e testando hipóteses antes de escrever ou montar qualquer coisa.",
+          "weights": {
+            "analise": 22,
+            "abertura": 8
+          }
+        },
+        {
+          "id": "e",
+          "label": "Sem roteiro fixo: vou seguindo a intuição e mudando o rumo no meio se achar algo mais genial.",
+          "weights": {
+            "abertura": 18,
+            "conscienciosidade": -14,
+            "resiliencia": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "facet": "Relação com Sucesso & Descanso",
+      "oracle_intro": "Penúltima pergunta... essa revela como você trata a si mesmo(a).",
+      "prompt": "Num dia em que você não produziu nada 'útil' (só descansou ou rolou o feed), como você vai dormir?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Com peso na consciência, sentindo que perdi tempo e que estou ficando para trás.",
+          "weights": {
+            "conscienciosidade": 18,
+            "resiliencia": -16,
+            "analise": 6
+          }
+        },
+        {
+          "id": "b",
+          "label": "Normal, amanhã eu resolvo — descanso também faz parte e eu não vou me torturar por isso.",
+          "weights": {
+            "resiliencia": 18,
+            "conscienciosidade": -8
+          }
+        },
+        {
+          "id": "c",
+          "label": "Frustrado(a) por ter tido ideias boas na cabeça e não ter tirado nenhuma do papel.",
+          "weights": {
+            "abertura": 16,
+            "resiliencia": -8
+          }
+        },
+        {
+          "id": "d",
+          "label": "Só fico mal se deixei alguém na mão; se estava tudo em paz com as pessoas, durmo bem.",
+          "weights": {
+            "amabilidade": 18,
+            "extroversao": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "facet": "A Essência Final",
+      "oracle_intro": "Última pergunta! Olhe dentro da bola de cristal e escolha a verdade que mais te define:",
+      "prompt": "Se alguém fosse resumir o seu papel natural em qualquer grupo da vida (amigos, família ou turma), qual seria?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Quem traz as ideias diferentes, o olhar criativo ou a visão de futuro que ninguém tinha pensado.",
+          "weights": {
+            "abertura": 22,
+            "analise": 6
+          }
+        },
+        {
+          "id": "b",
+          "label": "Quem organiza a bagunça, cobra o rumo e garante que as coisas realmente aconteçam.",
+          "weights": {
+            "conscienciosidade": 22,
+            "resiliencia": 8
+          }
+        },
+        {
+          "id": "c",
+          "label": "Quem acolhe, escuta sem julgar e mantém todo mundo unido quando o clima pesa.",
+          "weights": {
+            "amabilidade": 24,
+            "extroversao": 8
+          }
+        },
+        {
+          "id": "d",
+          "label": "Quem resolve o impossível na hora H ou enxerga a falha oculta que salvou todo mundo.",
+          "weights": {
+            "resiliencia": 18,
+            "analise": 16
+          }
+        },
+        {
+          "id": "e",
+          "label": "Quem anima o ambiente, puxa conversa e faz todo mundo se sentir parte da mesma história.",
+          "weights": {
+            "extroversao": 24,
+            "amabilidade": 10
+          }
+        }
+      ]
+    }
+  ],
+  "areas_interesse": [
+    {
+      "value": "Front-end & UX/UI",
+      "label": "Sites modernos, interfaces & design (UX/UI)"
+    },
+    {
+      "value": "Back-end & APIs",
+      "label": "Programação de servidores, lógica & APIs"
+    },
+    {
+      "value": "Apps Mobile & Web",
+      "label": "Aplicativos móveis & sistemas web completos"
+    },
+    {
+      "value": "Banco de Dados & Cloud",
+      "label": "Bancos de dados, nuvem & hospedagem"
+    },
+    {
+      "value": "Segurança Web & Redes",
+      "label": "Segurança digital, redes & proteção web"
+    },
+    {
+      "value": "IA & Automação Web",
+      "label": "Inteligência Artificial, bots & automação"
+    },
+    {
+      "value": "Startups & Produtos Digitais",
+      "label": "Empreendedorismo digital, e-commerce & gestão"
+    },
+    {
+      "value": "Comunicação & Comunidade Tech",
+      "label": "Conteúdo digital, apresentações & eventos"
+    }
+  ],
+  "course_years": {
+    "1": {
+      "title": "1º Ano — Fundamentos da Web, Lógica & Design Inicial",
+      "desc": "Você começa do zero absoluto! Aprende lógica de programação, fundamentos de informática e constrói suas primeiras páginas web responsivas com HTML5, CSS3 e noções de UX/UI.",
+      "subjects": [
+        "Algoritmos e Lógica de Programação",
+        "Fundamentos de Informática",
+        "Web Design (HTML5 & CSS3)",
+        "Introdução a UX/UI & Design Digital",
+        "Ensino Médio Integrado"
+      ]
+    },
+    "2": {
+      "title": "2º Ano — JavaScript, Banco de Dados & Sistemas Web",
+      "desc": "Suas telas ganham vida e interatividade! Hora de mergulhar em JavaScript, programação orientada a objetos, modelagem de bancos de dados e interfaces dinâmicas.",
+      "subjects": [
+        "JavaScript & Front-end Interativo",
+        "Programação Orientada a Objetos",
+        "Banco de Dados (Modelagem & SQL)",
+        "UX/UI & Interfaces Responsivas",
+        "Desenvolvimento Web Dinâmico"
+      ]
+    },
+    "3": {
+      "title": "3º Ano — Back-end, APIs, Mobile, Cloud & Segurança Web",
+      "desc": "Nível full-stack! Você cria APIs robustas, integra aplicativos mobile, publica projetos na nuvem, aplica segurança web e lidera entregas em equipe no Projeto Integrador.",
+      "subjects": [
+        "Desenvolvimento Back-end & APIs",
+        "Desenvolvimento Mobile & PWA",
+        "Cloud Computing & Deploy Web",
+        "Segurança Web & Redes de Computadores",
+        "Projeto Integrador"
+      ]
+    },
+    "4": {
+      "title": "4º Ano — TCC, Estágio & Carreira em Tecnologia",
+      "desc": "Reta final da 1ª turma histórica do Campus Touros! Você aplica tudo em soluções reais para Touros, Litoral Norte e Mato Grande, conclui TCC ou estágio e sai Técnico(a) em Informática para Internet.",
+      "subjects": [
+        "Trabalho de Conclusão de Curso (TCC)",
+        "Estágio / Prática Profissional",
+        "Empreendedorismo & Gestão de Produtos Web",
+        "Portfólio Full-Stack, ENEM & Mercado de TI"
+      ]
+    }
+  },
+  "faq": [
+    {
+      "question": "Qual o horário das aulas de Informática para Internet no turno Matutino?",
+      "answer": "As aulas da 1ª turma de Informática para Internet no IFRN Campus Touros acontecem no turno Matutino (tradicionalmente das 7h às 12h10/12h30, com grade detalhada confirmada pela Coordenação Acadêmica após a matrícula). O campus iniciará suas atividades na sede provisória localizada na Av. 27 de Março - Touros, CEP 59584-000.",
+      "sort_order": 1
+    },
+    {
+      "question": "Como é ser a 1ª turma pioneira do Campus Touros sem veteranos no campus?",
+      "answer": "Vocês estão fazendo história! Autorizado pela Portaria MEC nº 267/2026, o IFRN Campus Touros abre suas portas em 2027.1 com vocês como a 1ª geração — por isso ainda não existem veteranos estudando no campus. Mas vocês não estão sozinhos: o Baixinha News, a DIMP/TOU e uma rede de padrinhos de tecnologia voluntários da rede IFRN estão apadrinhando a turma para orientar cada passo!",
+      "sort_order": 2
+    },
+    {
+      "question": "Como e quando faço a pré-matrícula online (Edital nº 42/2026)?",
+      "answer": "A pré-matrícula é 100% online via conta Gov.br (em nome do próprio estudante) entre os dias 07 e 12/01/2027 (até 23h59). Se houver qualquer pendência nos arquivos, o prazo oficial de correção será em 13/01/2027. Quem estiver na lista de espera deve ficar atento às convocações de vagas remanescentes a partir de 14/01/2027.",
+      "sort_order": 3
+    },
+    {
+      "question": "Preciso já saber programar ou criar sites antes do primeiro dia de aula?",
+      "answer": "De jeito nenhum! O Curso Técnico Integrado em Informática para Internet começa do zero no 1º ano com Lógica de Programação, HTML/CSS e fundamentos de computação. Seja você alguém que nunca abriu um código ou quem já fuça tudo no PC, os professores constroem a base passo a passo com toda a turma.",
+      "sort_order": 4
+    },
+    {
+      "question": "O que é o SUAP e como funcionam os auxílios estudantis no IFRN?",
+      "answer": "O SUAP (Sistema Unificado de Administração Pública) é a central do estudante no IFRN: lá você acompanha horários, notas, frequência, boletim e declarações assim que sua matrícula é efetivada. Já a Assistência Estudantil (auxílios de permanência, alimentação, transporte e apoio didático) é divulgada em editais oficiais no início do ano letivo.",
+      "sort_order": 5
+    },
+    {
+      "question": "Onde tiro dúvidas oficiais sobre matrícula, cotas e o IFRN Campus Touros?",
+      "answer": "Para atendimento oficial da Diretoria de Implantação do Campus Touros (DIMP/TOU), escreva para gabin.tou@ifrn.edu.br. Acompanhe também todas as publicações no Portal Oficial do IFRN (portal.ifrn.edu.br), sua Área do Candidato na FUNCERN (inscricoes.funcern.org) e os plantões de atualização no Baixinha News.",
+      "sort_order": 6
+    }
+  ],
+  "hub_settings": {
+    "hero_badge": "EDIÇÃO HISTÓRICA • 1ª TURMA PIONEIRA 2027.1 • IFRN CAMPUS TOUROS",
+    "hero_title": "BEM-VINDOS A TOUROS!",
+    "hero_script": "pioneiros 2027.1!",
+    "hero_subtitle": "O Baixinha News celebra os 53 aprovados que vão inaugurar o IFRN Campus Touros — 30 em Informática para Internet e 23 em Gastronomia (turno Matutino). Valide sua vaga, organize sua pré-matrícula (07 a 12/01/2027) e descubra seu arquétipo oficial!",
+    "notice_banner": "PLANTÃO PRÉ-MATRÍCULA 2027: Envio online via Gov.br de 07 a 12/01/2027 (até 23h59) • Correção de pendências em 13/01/2027 • Vagas remanescentes a partir de 14/01/2027 (Edital nº 42/2026-PROEN/IFRN).",
+    "instagram_url": "https://instagram.com/baixinhanews",
+    "ifrn_portal_url": "https://portal.ifrn.edu.br",
+    "funcern_url": "https://inscricoes.funcern.org",
+    "govbr_matricula_url": "https://www.gov.br/pt-br/orgaos/instituto-federal-de-educacao-ciencia-e-tecnologia-do-rio-grande-do-norte",
+    "campus_email": "gabin.tou@ifrn.edu.br",
+    "campus_address": "Av. 27 de Março - Touros/RN, CEP 59584-000 (Sede Provisória • DIMP/TOU)"
+  },
+  "checklist_matricula": [
+    "Criar ou conferir o acesso à conta Gov.br em nome do próprio estudante aprovado antes da abertura da pré-matrícula",
+    "Separar os documentos básicos obrigatórios: foto 3x4 recente, RG, certidão de nascimento ou casamento, certificado de conclusão do Ensino Fundamental (frente e verso) e carteira de vacinação atualizada",
+    "Para aprovados em cotas de escola pública: separar o histórico escolar completo (frente e verso) e conferir convocações oficiais de renda/heteroidentificação",
+    "Para estudantes menores de 18 anos: preencher e assinar o Termo de Responsabilidade de Matrícula (Anexo XIV do Edital nº 42/2026) acompanhado do RG do responsável legal",
+    "Digitalizar todos os documentos com boa leitura (PDF, JPG ou PNG), respeitando o tamanho máximo de 5 MB por arquivo",
+    "Enviar toda a pré-matrícula online pelo portal Gov.br dentro do prazo oficial: de 07 a 12/01/2027 (até 23h59)",
+    "Acompanhar o resultado da análise documental no Gov.br e no Portal IFRN e corrigir eventuais pendências até 13/01/2027"
+  ],
+  "timeline_matricula": [
+    {
+      "date": "22/12/2026",
+      "title": "Resultado Final Oficial",
+      "desc": "Divulgação oficial dos 53 pioneiros aprovados no IFRN Campus Touros (30 em Informática para Internet e 23 em Gastronomia — Matutino) pelo Edital nº 42/2026-PROEN/IFRN."
+    },
+    {
+      "date": "07 a 12/01/2027",
+      "title": "Pré-Matrícula Online (Gov.br)",
+      "desc": "Janela oficial para envio de todos os documentos digitalizados (até 5 MB por arquivo) pela conta Gov.br do(a) estudante, até as 23h59 de 12/01/2027."
+    },
+    {
+      "date": "13/01/2027",
+      "title": "Correção de Documentação Pendente",
+      "desc": "Prazo dedicado para reenviar ou ajustar qualquer documento sinalizado como pendente pela equipe de matrículas do IFRN Campus Touros."
+    },
+    {
+      "date": "A partir de 14/01/2027",
+      "title": "Convocação de Vagas Remanescentes",
+      "desc": "Início das chamadas da lista de espera para preenchimento de eventuais vagas não confirmadas na primeira chamada."
+    }
+  ],
+  "rede_apoio": [
+    {
+      "nome": "Baixinha News",
+      "cargo": "Portal Oficial & Rede de Acolhimento dos Pioneiros 2027.1",
+      "photo_url": "",
+      "sort_order": 1
+    },
+    {
+      "nome": "Diretoria de Implantação (DIMP/TOU)",
+      "cargo": "Gestão Oficial • IFRN Campus Touros (gabin.tou@ifrn.edu.br)",
+      "photo_url": "",
+      "sort_order": 2
+    },
+    {
+      "nome": "Coordenação Acadêmica (COAC/TOU)",
+      "cargo": "Orientação Pedagógica, Grade Curricular & Horários Matutinos",
+      "photo_url": "",
+      "sort_order": 3
+    },
+    {
+      "nome": "Padrinhos de Tecnologia • Rede IFRN",
+      "cargo": "Veteranos Mentores voluntários da Rede IFRN apadrinhando a 1ª Turma de Info Touros",
+      "photo_url": "",
+      "sort_order": 4
+    },
+    {
+      "nome": "Secretaria Acadêmica & Matrículas",
+      "cargo": "Suporte à Pré-Matrícula Gov.br, Documentação & Acesso ao SUAP",
+      "photo_url": "",
+      "sort_order": 5
+    },
+    {
+      "nome": "Núcleo de Acolhimento Calouros 2027.1",
+      "cargo": "Integração entre Informática para Internet e Gastronomia no Litoral Norte",
+      "photo_url": "",
+      "sort_order": 6
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Emblema Gastronomia — IFRN Touros">
+  <title>Gastronomia — IFRN Campus Touros</title>
+  <defs>
+    <linearGradient id="gastro-ring" x1="8" y1="8" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9F1C"/>
+      <stop offset="55%" stop-color="#FF4D5A"/>
+      <stop offset="100%" stop-color="#E00064"/>
+    </linearGradient>
+    <radialGradient id="gastro-glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#FF9F1C" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#E00064" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#120914" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gastro-flame" x1="48" y1="58" x2="48" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFCA3A"/>
+      <stop offset="52%" stop-color="#FF9F1C"/>
+      <stop offset="100%" stop-color="#E00064"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Editorial squircle badge base (unified family with Informática) -->
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="#160B1A"/>
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#gastro-glow)"/>
+  <rect x="5.25" y="5.25" width="85.5" height="85.5" rx="22.75" fill="none" stroke="url(#gastro-ring)" stroke-width="2.5"/>
+
+  <!-- Subtle warm orbital accent -->
+  <circle cx="48" cy="48" r="29" fill="none" stroke="#FF9F1C" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Chef toque crown in crisp pure white -->
+  <path
+    d="M32 51 V44.5 C26.2 43.8 22.5 39 22.5 33.4 C22.5 27.6 27.2 23 33 23 C34.5 23 35.9 23.3 37.2 23.9 C39.4 19.8 43.4 17.5 48 17.5 C52.6 17.5 56.6 19.8 58.8 23.9 C60.1 23.3 61.5 23 63 23 C68.8 23 73.5 27.6 73.5 33.4 C73.5 39 69.8 43.8 64 44.5 V51 Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Minimalist pleat lines inside the toque -->
+  <path d="M40 31.5 V43 M48 29 V43 M56 31.5 V43" fill="none" stroke="#160B1A" stroke-opacity="0.22" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Signature Baixinha News magenta toque band -->
+  <rect x="31" y="51" width="34" height="7.5" rx="3.2" fill="#E00064"/>
+
+  <!-- Stylized culinary flame (ember amber -> magenta) -->
+  <path
+    d="M48 61.5 C52.2 66.2 55.5 70.1 55.5 74.2 C55.5 78.4 52.1 81.5 48 81.5 C43.9 81.5 40.5 78.4 40.5 74.2 C40.5 70.1 43.8 66.2 48 61.5 Z"
+    fill="url(#gastro-flame)"
+  />
+  <!-- Inner bright flame core -->
+  <path
+    d="M48 69 C49.9 71.4 51.2 73.2 51.2 75.2 C51.2 77.1 49.8 78.6 48 78.6 C46.2 78.6 44.8 77.1 44.8 75.2 C44.8 73.2 46.1 71.4 48 69 Z"
+    fill="#FFFFFF"
+    fill-opacity="0.92"
+  />
+
+  <!-- Botanical leaf accent (regional coastal cuisine) -->
+  <path d="M61 73.5 C64.8 67.8 71.2 66 74.5 67.2 C74 71.6 70.2 76.2 64 76.5 C62.7 76.6 61.6 75.2 61 73.5 Z" fill="#FF9F1C"/>
+  <path d="M62.5 74.5 L71 69.2" fill="none" stroke="#160B1A" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Left culinary spark accent -->
+  <path d="M27.5 65.5 L29.1 69.4 L33 71 L29.1 72.6 L27.5 76.5 L25.9 72.6 L22 71 L25.9 69.4 Z" fill="#FF9F1C"/>
+
+  <!-- Top-right editorial pulse dot -->
+  <circle cx="77" cy="19" r="3" fill="#E00064"/>
+</svg>

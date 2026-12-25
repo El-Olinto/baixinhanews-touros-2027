@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#E00064" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel Admin • Baixinha News | IFRN Campus Touros 2027.1</title>
+  <meta
+    name="description"
+    content="Painel administrativo multi-curso do Portal dos Calouros IFRN Campus Touros 2027.1 (Baixinha News)."
+  />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css?v=202720" />
+</head>
+<body data-page="admin" class="theme-admin">
+  <!-- Faixa editorial Baixinha News -->
+  <div class="bn-breaking-bar" role="region" aria-label="Faixa administrativa">
+    <div class="bn-breaking-inner">
+      <span class="breaking-pill">
+        <span class="breaking-dot" aria-hidden="true"></span>
+        REDAÇÃO • PAINEL MULTI-CURSO
+      </span>
+      <p class="breaking-text">
+        Gerenciamento editorial do Portal dos Calouros IFRN Campus Touros 2027.1 • Informática para Internet &amp; Gastronomia.
+      </p>
+    </div>
+  </div>
+
+  <!-- Navegação Principal Baixinha News -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand" aria-label="Baixinha News — Voltar ao Hub Touros 2027.1">
+        <img
+          src="/assets/logo-baixinha-news.png"
+          alt="Baixinha News"
+          class="brand-logo-img"
+          width="156"
+          height="39"
+        />
+        <span class="brand-edition">ADMIN <strong>TOUROS 2027.1</strong></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-links"
+        aria-label="Abrir menu de navegação"
+      >
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegação administrativa">
+        <a href="/">Hub Touros</a>
+        <a href="/informatica">Informática</a>
+        <a href="/gastronomia">Gastronomia</a>
+        <a href="/quiz">Quiz Oráculos</a>
+        <a href="/admin" class="nav-admin nav-link-active" aria-current="page">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="admin-wrap">
+    <div class="admin-top">
+      <div>
+        <span class="pixel-tag tag-magenta">PAINEL ADMINISTRATIVO • BAIXINHA NEWS</span>
+        <h1>Gerenciar Portal Touros 2027.1</h1>
+      </div>
+      <div class="admin-top-actions">
+        <a href="/" class="btn btn-ghost-sm">← Voltar ao Portal</a>
+        <button type="button" id="logout-btn" class="btn btn-danger hidden">Sair</button>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <section id="login-section" class="light-card admin-login-card" aria-labelledby="login-heading">
+      <span class="mono-step">[ ACESSO RESTRITO • REDAÇÃO ]</span>
+      <h2 id="login-heading">Entrar como Administrador</h2>
+      <p class="muted-small">Use suas credenciais da equipe editorial para gerenciar aprovados, mural, rede de apoio e FAQ.</p>
+
+      <form id="login-form" class="admin-form-stack">
+        <div class="field-group">
+          <label for="login-user">Usuário</label>
+          <input
+            type="text"
+            id="login-user"
+            required
+            autocomplete="username"
+            placeholder="baixinhanews"
+          />
+        </div>
+        <div class="field-group">
+          <label for="login-pass">Senha</label>
+          <input
+            type="password"
+            id="login-pass"
+            required
+            autocomplete="current-password"
+            placeholder="Digite sua senha de acesso"
+          />
+        </div>
+        <div id="login-error" class="alert-error hidden" role="alert"></div>
+        <button type="submit" class="btn btn-primary">ENTRAR NO PAINEL</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD MULTI-CURSO -->
+    <section id="dash-section" class="admin-grid hidden" aria-label="Painel de gerenciamento multi-curso">
+      <!-- Abas do Painel -->
+      <div class="admin-tabs" role="tablist" aria-label="Áreas do painel administrativo">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-admin-tab="settings">
+          Textos do Portal
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="students">
+          Aprovados por Curso (<span id="admin-tab-students-count">53</span>)
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="profiles">
+          Mural de Calouros (<span id="admin-tab-profiles-count">0</span>)
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="commission">
+          Rede de Apoio (<span id="admin-tab-commission-count">0</span>)
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="faq">
+          FAQ (<span id="admin-tab-faq-count">0</span>)
+        </button>
+      </div>
+
+      <!-- ABA 1: TEXTOS DO PORTAL & LINKS OFICIAIS -->
+      <div class="admin-card" data-admin-panel="settings" role="tabpanel" aria-label="Textos do Portal">
+        <h2>1. Textos do Portal &amp; Links Oficiais</h2>
+        <form id="settings-form" class="admin-form-stack">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="set-hero_title">Manchete Principal do Hub</label>
+              <input type="text" id="set-hero_title" placeholder="Ex.: BEM-VINDOS A TOUROS!" />
+            </div>
+            <div class="field-group">
+              <label for="set-hero_script">Linha Editorial / Assinatura</label>
+              <input type="text" id="set-hero_script" placeholder="Ex.: pioneiros 2027.1!" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="set-hero_badge">Selo do Topo (Kicker)</label>
+            <input type="text" id="set-hero_badge" />
+          </div>
+
+          <div class="field-group">
+            <label for="set-hero_subtitle">Subtítulo de Boas-Vindas</label>
+            <textarea id="set-hero_subtitle" rows="2"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="set-notice_banner">Faixa de Plantão (Breaking Bar)</label>
+            <input type="text" id="set-notice_banner" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="set-ifrn_portal_url">Link Portal IFRN</label>
+              <input type="url" id="set-ifrn_portal_url" />
+            </div>
+            <div class="field-group">
+              <label for="set-funcern_url">Link FUNCERN</label>
+              <input type="url" id="set-funcern_url" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="set-govbr_matricula_url">Link Pré-Matrícula Gov.br</label>
+              <input type="url" id="set-govbr_matricula_url" />
+            </div>
+            <div class="field-group">
+              <label for="set-instagram_url">Link Instagram (@baixinhanews)</label>
+              <input type="url" id="set-instagram_url" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="set-campus_email">E-mail Oficial Campus Touros (DIMP/TOU)</label>
+              <input type="email" id="set-campus_email" placeholder="gabin.tou@ifrn.edu.br" />
+            </div>
+            <div class="field-group">
+              <label for="set-campus_address">Endereço da Sede Provisória</label>
+              <input type="text" id="set-campus_address" placeholder="Av. 27 de Março - Touros/RN, CEP 59584-000" />
+            </div>
+          </div>
+
+          <div id="settings-msg" class="hidden" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">SALVAR TEXTOS E LINKS</button>
+        </form>
+      </div>
+
+      <!-- ABA 2: APROVADOS POR CURSO -->
+      <div class="admin-card hidden" data-admin-panel="students" role="tabpanel" aria-label="Aprovados por Curso">
+        <div class="admin-card-head">
+          <h2>2. Lista Oficial de Aprovados por Curso (<span id="admin-students-count">0</span>)</h2>
+          <div class="field-group admin-inline-filter">
+            <label for="admin-students-filter">Filtrar curso</label>
+            <select id="admin-students-filter">
+              <option value="all">Todos os cursos</option>
+              <option value="informatica">Informática para Internet</option>
+              <option value="gastronomia">Gastronomia</option>
+            </select>
+          </div>
+        </div>
+
+        <form id="student-form" class="form-row-2" style="align-items:end;">
+          <div class="field-group">
+            <label for="stu-curso">Curso <span class="req">*</span></label>
+            <select id="stu-curso" required>
+              <option value="informatica">Informática para Internet (Matutino)</option>
+              <option value="gastronomia">Gastronomia (Matutino)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="stu-nome">Nome completo <span class="req">*</span></label>
+            <input type="text" id="stu-nome" required placeholder="Ex.: FULANO DE TAL DA SILVA" />
+          </div>
+          <div class="field-group">
+            <label for="stu-insc">Nº inscrição (opcional)</label>
+            <input type="text" id="stu-insc" placeholder="Ex.: 1316561-3" />
+          </div>
+          <div class="field-group">
+            <label for="stu-cota">Modalidade / Cota</label>
+            <select id="stu-cota">
+              <option value="AC">AC — Ampla Concorrência</option>
+              <option value="AC_PCD">AC_PCD — Ampla Concorrência (PcD)</option>
+              <option value="LI_EP">LI_EP — Escola Pública (Indep. Renda)</option>
+              <option value="LI_PPI">LI_PPI — Escola Pública PPI (Indep. Renda)</option>
+              <option value="LI_PCD">LI_PCD — Escola Pública PcD (Indep. Renda)</option>
+              <option value="LB_EP">LB_EP — Escola Pública (Baixa Renda)</option>
+              <option value="LB_PPI">LB_PPI — Escola Pública PPI (Baixa Renda)</option>
+              <option value="LB_PCD">LB_PCD — Escola Pública PcD (Baixa Renda)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="stu-pos">Colocação (opcional)</label>
+            <input type="text" id="stu-pos" placeholder="Ex.: 1º" />
+          </div>
+          <div class="field-group">
+            <label for="stu-escore">Escore / Nota final (opcional)</label>
+            <input type="text" id="stu-escore" placeholder="Ex.: 84,50" />
+          </div>
+          <button type="submit" class="btn btn-primary">ADICIONAR APROVADO</button>
+        </form>
+
+        <div class="admin-list" id="admin-students-list"></div>
+      </div>
+
+      <!-- ABA 3: MODERAÇÃO DO MURAL DE CALOUROS -->
+      <div class="admin-card hidden" data-admin-panel="profiles" role="tabpanel" aria-label="Mural de Calouros">
+        <div class="admin-card-head">
+          <h2>3. Moderar Mural dos Calouros (<span id="admin-profiles-count">0</span>)</h2>
+          <div class="field-group admin-inline-filter">
+            <label for="admin-profiles-filter">Filtrar curso</label>
+            <select id="admin-profiles-filter">
+              <option value="all">Todos os cursos</option>
+              <option value="informatica">Informática para Internet</option>
+              <option value="gastronomia">Gastronomia</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-list" id="admin-profiles-list"></div>
+      </div>
+
+      <!-- ABA 4: REDE DE APOIO & APADRINHAMENTO -->
+      <div class="admin-card hidden" data-admin-panel="commission" role="tabpanel" aria-label="Rede de Apoio">
+        <h2>4. Rede de Apoio &amp; Apadrinhamento (<span id="admin-commission-count">0</span>)</h2>
+        <p class="muted-small">
+          Gerencie os representantes da Redação Baixinha News, Diretoria de Implantação (DIMP/TOU) e Padrinhos.
+          Você pode enviar e enquadrar a foto 1:1 de cada integrante diretamente abaixo.
+        </p>
+
+        <form id="commission-form" class="form-row-2" style="align-items:end;">
+          <div class="field-group">
+            <label for="comm-nome">Nome / Núcleo <span class="req">*</span></label>
+            <input type="text" id="comm-nome" required placeholder="Ex.: Diretoria de Implantação (DIMP/TOU)" />
+          </div>
+          <div class="field-group">
+            <label for="comm-cargo">Cargo / Papel no Acolhimento <span class="req">*</span></label>
+            <input type="text" id="comm-cargo" required placeholder="Ex.: Orientação de Pré-Matrícula &amp; Boas-Vindas" />
+          </div>
+          <div class="field-group">
+            <label for="comm-curso">Escopo</label>
+            <select id="comm-curso">
+              <option value="geral">Geral (Portal Touros)</option>
+              <option value="informatica">Informática para Internet</option>
+              <option value="gastronomia">Gastronomia</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">ADICIONAR À REDE DE APOIO</button>
+        </form>
+
+        <div class="admin-list" id="admin-commission-list"></div>
+      </div>
+
+      <!-- ABA 5: FAQ MULTI-CURSO -->
+      <div class="admin-card hidden" data-admin-panel="faq" role="tabpanel" aria-label="FAQ">
+        <h2>5. Gerenciar FAQ do Campus Touros (<span id="admin-faq-count">0</span>)</h2>
+        <form id="faq-form" class="admin-form-stack">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="faq-curso">Curso / Escopo</label>
+              <select id="faq-curso">
+                <option value="geral">Geral (Aparece em todos os cursos)</option>
+                <option value="informatica">Informática para Internet</option>
+                <option value="gastronomia">Gastronomia</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="faq-q">Nova Pergunta <span class="req">*</span></label>
+              <input type="text" id="faq-q" required placeholder="Ex.: Como funciona o transporte até a sede provisória?" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="faq-a">Resposta <span class="req">*</span></label>
+            <textarea id="faq-a" rows="2" required placeholder="Explique de forma clara e acolhedora para os calouros..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">ADICIONAR AO FAQ</button>
+        </form>
+
+        <div class="admin-list" id="admin-faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL AJUSTAR FOTO NA MOLDURA (PRESERVADO) -->
+  <div id="photo-crop-modal" class="crop-modal hidden" role="dialog" aria-modal="true" aria-labelledby="crop-modal-title">
+    <div class="crop-modal-card">
+      <div class="crop-modal-head">
+        <div>
+          <span class="pixel-tag tag-gold-small">AJUSTE DE MOLDURA 1:1</span>
+          <h3 id="crop-modal-title">Ajustar Foto de <span id="crop-member-name">Integrante</span></h3>
+        </div>
+        <button type="button" id="crop-close-btn" class="btn btn-ghost-sm" aria-label="Fechar modal">✕</button>
+      </div>
+
+      <p class="muted-small" style="margin:0;">
+        Arraste a foto para centralizar na moldura e use o controle abaixo para aplicar zoom ou encaixar sem corte.
+      </p>
+
+      <div class="crop-stage-wrap">
+        <div class="crop-stage" id="crop-stage">
+          <canvas id="crop-canvas" width="400" height="400"></canvas>
+          <div class="crop-guides" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="crop-controls">
+        <div class="crop-zoom-row">
+          <button type="button" id="crop-zoom-out" class="btn btn-ghost-sm" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+          <label for="crop-zoom-range" class="crop-zoom-label">
+            <span>Zoom</span>
+            <strong id="crop-zoom-value">100%</strong>
+          </label>
+          <input type="range" id="crop-zoom-range" min="0.4" max="3" step="0.02" value="1" />
+          <button type="button" id="crop-zoom-in" class="btn btn-ghost-sm" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+        </div>
+
+        <div class="crop-quick-btns">
+          <button type="button" id="crop-fit-cover" class="btn btn-ghost-sm">Preencher Moldura</button>
+          <button type="button" id="crop-fit-contain" class="btn btn-ghost-sm">Sem Zoom (Inteira)</button>
+          <button type="button" id="crop-center-btn" class="btn btn-ghost-sm">Centralizar</button>
+        </div>
+      </div>
+
+      <div class="crop-actions">
+        <button type="button" id="crop-cancel-btn" class="btn btn-ghost-sm">Cancelar</button>
+        <button type="button" id="crop-save-btn" class="btn btn-primary">SALVAR FOTO AJUSTADA</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin.js?v=202720"></script>
+</body>
+</html>

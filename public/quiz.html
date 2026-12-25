@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#E00064" />
+  <title>Quiz dos Oráculos • Pythos &amp; Chef Brasa | Baixinha News Touros 2027.1</title>
+  <meta
+    name="description"
+    content="Faça o exame psicológico oficial da 1ª turma do IFRN Campus Touros 2027.1! Escolha Informática para Internet (Oráculo Pythos) ou Gastronomia (Oráculo Chef Brasa), revele sua Luz e sua Sombra e exporte seu card 8-bit em PNG ou PDF."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Quiz dos Oráculos • Pythos &amp; Chef Brasa | IFRN Campus Touros 2027.1" />
+  <meta
+    property="og:description"
+    content="12 perguntas psicológicas e terapêuticas com Pythos (Informática) ou Chef Brasa (Gastronomia). Descubra seu arquétipo 8-bit e publique seu card no mural da 1ª turma!"
+  />
+  <meta property="og:image" content="/assets/logo-baixinha-news.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css?v=202720" />
+</head>
+<body data-page="quiz" data-course="informatica" class="theme-quiz theme-info">
+  <!-- Faixa editorial de plantão Baixinha News -->
+  <div class="bn-breaking-bar" role="region" aria-label="Plantão Quiz dos Oráculos 2027.1">
+    <div class="bn-breaking-inner">
+      <span class="breaking-pill">
+        <span class="breaking-dot" aria-hidden="true"></span>
+        EXAME DOS ORÁCULOS • 2027.1
+      </span>
+      <p class="breaking-text" id="notice-banner">
+        ESCOLHA SEU CURSO ABAIXO: Oráculo Pythos (Informática para Internet) ou Oráculo Chef Brasa (Gastronomia) • Exporte seu card em PNG ou PDF!
+      </p>
+    </div>
+  </div>
+
+  <!-- Navegação Principal Baixinha News -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand" aria-label="Baixinha News — Portal dos Calouros IFRN Campus Touros 2027.1">
+        <img
+          src="/assets/logo-baixinha-news.png"
+          alt="Baixinha News"
+          class="brand-logo-img"
+          width="156"
+          height="39"
+        />
+        <span class="brand-edition">IFRN TOUROS <strong>2027.1</strong></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-links"
+        aria-label="Abrir menu de navegação"
+      >
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+        <a href="/">Hub Touros</a>
+        <a href="/informatica">Informática</a>
+        <a href="/gastronomia">Gastronomia</a>
+        <a href="/quiz" class="nav-link-active" aria-current="page">Quiz Oráculos</a>
+        <a href="/admin" class="nav-admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="page-wrap quiz-page-wrap">
+    <section class="card-section quiz-shell" aria-labelledby="quiz-heading">
+      <!-- Seletor Multi-Curso do Quiz -->
+      <div class="quiz-course-switcher" role="group" aria-label="Selecionar curso e oráculo do quiz">
+        <button
+          type="button"
+          class="course-switch-btn active"
+          id="switch-course-info"
+          data-select-course="informatica"
+          aria-pressed="true"
+        >
+          <img
+            src="/assets/avatars/info/pythos_anim.gif"
+            alt=""
+            class="switch-oracle-thumb"
+            width="44"
+            height="44"
+            aria-hidden="true"
+          />
+          <span class="switch-btn-copy">
+            <strong>Informática para Internet • Pythos</strong>
+            <span>12 arquétipos tech • Bola de cristal</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="course-switch-btn"
+          id="switch-course-gastro"
+          data-select-course="gastronomia"
+          aria-pressed="false"
+        >
+          <img
+            src="/assets/avatars/gastro/chef_brasa_anim.gif"
+            alt=""
+            class="switch-oracle-thumb"
+            width="44"
+            height="44"
+            aria-hidden="true"
+          />
+          <span class="switch-btn-copy">
+            <strong>Gastronomia • Chef Brasa</strong>
+            <span>12 arquétipos culinários • Caldeirão cristalino</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <span class="pixel-tag tag-gold" id="quiz-badge">EXAME PSICOLÓGICO &amp; TERAPÊUTICO • 12 ARQUÉTIPOS</span>
+        <h1 id="quiz-heading">ORÁCULO PYTHOS: DESCUBRA SUA LUZ E SUA SOMBRA</h1>
+        <p id="quiz-subheading">
+          Responda às 12 perguntas com sinceridade diante do Pythos para revelar seu arquétipo real na 1ª turma
+          de Informática para Internet do IFRN Campus Touros, ver seu raio-x em 6 dimensões e exportar seu card para o mural!
+        </p>
+      </div>
+
+      <form id="profile-form" class="light-card" novalidate>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="prof-nome">Nome completo (ou como prefere ser chamado) <span class="req">*</span></label>
+            <input type="text" id="prof-nome" required maxlength="80" placeholder="Ex.: Maria Clara Silva" />
+          </div>
+          <div class="field-group">
+            <label for="prof-apelido">Apelido ou @insta</label>
+            <input type="text" id="prof-apelido" maxlength="40" placeholder="Ex.: @mariaclara" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="prof-cidade">Cidade / Bairro</label>
+            <input
+              type="text"
+              id="prof-cidade"
+              maxlength="60"
+              placeholder="Ex.: Touros / São Miguel do Gostoso / Pureza"
+            />
+          </div>
+          <div class="field-group">
+            <label for="prof-area">O que mais te empolga no curso?</label>
+            <select id="prof-area">
+              <option value="Front-end & UX/UI">Sites modernos, interfaces &amp; design (UX/UI)</option>
+              <option value="Back-end & APIs">Programação de servidores, lógica &amp; APIs</option>
+              <option value="Apps Mobile & Web">Aplicativos móveis &amp; sistemas web completos</option>
+              <option value="Banco de Dados & Cloud">Bancos de dados, nuvem &amp; hospedagem</option>
+              <option value="Segurança Web & Redes">Segurança digital, redes &amp; proteção web</option>
+              <option value="IA & Automação Web">Inteligência Artificial, bots &amp; automação</option>
+              <option value="Startups & Produtos Digitais">Empreendedorismo digital, e-commerce &amp; gestão</option>
+              <option value="Comunicação & Comunidade Tech">Conteúdo digital, apresentações &amp; eventos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="psych-section">
+          <div class="pythos-stage">
+            <div class="pythos-mascot-wrap" id="pythos-mascot-wrap" aria-hidden="true"></div>
+            <div class="pythos-speech">
+              <div class="pythos-speech-top">
+                <span class="pixel-tag tag-gold-small" id="oracle-badge-name">PYTHOS • O ORÁCULO</span>
+                <span class="mono-mini" id="psych-progress-text">0/12 respondidas</span>
+              </div>
+              <p class="pythos-intro" id="pythos-intro">
+                Saudações, pioneiro(a) do IFRN Campus Touros! Sente-se diante da minha bola de cristal. Vou fazer 12 perguntas para ler sua Luz e sua Sombra...
+              </p>
+              <div class="psych-progress-bar" aria-hidden="true">
+                <div class="psych-progress-fill" id="psych-progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="psych-questions-list" id="psych-quiz-container"></div>
+
+          <div class="psych-nav-row" id="psych-nav-row">
+            <button type="button" id="psych-prev-btn" class="btn btn-ghost-sm" disabled>← Anterior</button>
+            <span class="mono-mini" id="psych-step-indicator">Pergunta 1 de 12</span>
+            <button type="button" id="psych-next-btn" class="btn btn-ghost-sm" disabled>Próxima →</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="prof-expectativa">Sua maior expectativa no IFRN Campus Touros</label>
+          <input
+            type="text"
+            id="prof-expectativa"
+            maxlength="160"
+            placeholder="Ex.: Fazer amizades, aprender na prática e marcar a história da 1ª turma!"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="prof-recado">Recado para a turma pioneira 2027.1</label>
+          <textarea
+            id="prof-recado"
+            rows="2"
+            maxlength="240"
+            placeholder="Mande um salve para os futuros colegas do Campus Touros..."
+          ></textarea>
+        </div>
+
+        <div id="profile-feedback" class="hidden" role="status" aria-live="polite"></div>
+
+        <!-- CARD RESULTADO GERADO -->
+        <div id="personality-result" class="personality-box hidden" aria-live="polite">
+          <div class="pers-header">
+            <div class="pers-avatar-wrap" id="pers-avatar"></div>
+            <div class="pers-meta">
+              <div class="pers-badges-row">
+                <span class="pixel-tag tag-gold" id="pers-code">ESTUDO OFICIAL</span>
+                <span class="pixel-tag tag-gold-small hidden" id="pers-affinity"></span>
+              </div>
+              <div class="pers-student-name" id="pers-student-name"></div>
+              <h3 id="pers-title"></h3>
+              <p class="pers-tagline" id="pers-tagline"></p>
+              <p class="pers-secondary hidden" id="pers-secondary"></p>
+            </div>
+          </div>
+
+          <div class="pers-luz-sombra">
+            <div class="pers-ls-card pers-luz-card" id="pers-luz-wrap">
+              <span class="pers-ls-badge">✦ SUA LUZ</span>
+              <p id="pers-luz"></p>
+            </div>
+            <div class="pers-ls-card pers-sombra-card" id="pers-sombra-wrap">
+              <span class="pers-ls-badge">⚑ SUA SOMBRA (PONTO CEGO)</span>
+              <p id="pers-sombra"></p>
+            </div>
+            <div class="pers-ls-card pers-conselho-card" id="pers-conselho-wrap">
+              <span class="pers-ls-badge" id="pers-conselho-badge">◈ CONSELHO DO PYTHOS</span>
+              <p id="pers-conselho"></p>
+            </div>
+          </div>
+
+          <p class="pers-study hidden" id="pers-study"></p>
+          <div class="pers-dimensions hidden" id="pers-dimensions"></div>
+          <div class="pers-traits" id="pers-traits"></div>
+
+          <div class="export-actions">
+            <button type="button" id="download-png-btn" class="btn btn-gold">⬇ BAIXAR CARD PNG</button>
+            <button type="button" id="download-pdf-btn" class="btn btn-primary-sm">⬇ BAIXAR CARD PDF</button>
+            <button type="button" id="copy-pers-btn" class="btn btn-ghost-sm">COPIAR TEXTO PRO GRUPO</button>
+            <a href="/informatica#personalidades" id="result-mural-link" class="btn btn-ghost-sm">VER NO MURAL DA TURMA →</a>
+          </div>
+        </div>
+
+        <button type="submit" id="profile-submit-btn" class="btn btn-primary">
+          REVELAR MEU ARQUÉTIPO &amp; PUBLICAR NO MURAL
+        </button>
+      </form>
+    </section>
+
+    <!-- RODAPÉ BAIXINHA NEWS -->
+    <footer class="footer-bar">
+      <div class="footer-left">
+        <img
+          src="/assets/logo-baixinha-x.png"
+          alt="Baixinha News"
+          class="footer-mark-img"
+          width="32"
+          height="32"
+          loading="lazy"
+        />
+        <div>
+          <strong>BAIXINHA NEWS • QUIZ DOS ORÁCULOS • IFRN TOUROS 2027.1</strong>
+          <span class="footer-sub">Informática para Internet (Pythos) &amp; Gastronomia (Chef Brasa)</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a id="link-ifrn" href="https://portal.ifrn.edu.br" target="_blank" rel="noopener noreferrer">Portal IFRN</a>
+        <a id="link-funcern" href="https://inscricoes.funcern.org" target="_blank" rel="noopener noreferrer">FUNCERN</a>
+        <a id="link-insta" href="https://instagram.com/baixinhanews" target="_blank" rel="noopener noreferrer">@baixinhanews</a>
+        <a id="link-campus-email" href="mailto:gabin.tou@ifrn.edu.br">gabin.tou@ifrn.edu.br</a>
+        <a href="/admin">Painel Admin</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/pythos.js?v=202720"></script>
+  <script src="/characters.js?v=202720"></script>
+  <script src="/app.js?v=202720"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Emblema Informática para Internet — IFRN Touros">
+  <title>Informática para Internet — IFRN Campus Touros</title>
+  <defs>
+    <linearGradient id="info-ring" x1="8" y1="8" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D2FF"/>
+      <stop offset="55%" stop-color="#6B5BFF"/>
+      <stop offset="100%" stop-color="#E00064"/>
+    </linearGradient>
+    <radialGradient id="info-glow" cx="50%" cy="44%" r="52%">
+      <stop offset="0%" stop-color="#00D2FF" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#E00064" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#120914" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="info-slash" x1="54" y1="28" x2="42" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3B8D"/>
+      <stop offset="100%" stop-color="#E00064"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Editorial squircle badge base -->
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="#160B1A"/>
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#info-glow)"/>
+  <rect x="5.25" y="5.25" width="85.5" height="85.5" rx="22.75" fill="none" stroke="url(#info-ring)" stroke-width="2.5"/>
+
+  <!-- Network / Internet orbital geometry -->
+  <circle cx="48" cy="48" r="29" fill="none" stroke="#00D2FF" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M23 34 A29 29 0 0 1 68 26" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M73 62 A29 29 0 0 1 28 70" fill="none" stroke="#E00064" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Connection nodes -->
+  <circle cx="68" cy="26" r="3.6" fill="#00D2FF"/>
+  <circle cx="23" cy="34" r="2.8" fill="#00D2FF" fill-opacity="0.75"/>
+  <circle cx="28" cy="70" r="3.6" fill="#E00064"/>
+  <circle cx="73" cy="62" r="2.8" fill="#FFFFFF" fill-opacity="0.85"/>
+
+  <!-- Crisp code chevrons < > in pure white -->
+  <path d="M36 37 L24 48 L36 59" fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 37 L72 48 L60 59" fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Signature Baixinha News magenta slash / -->
+  <line x1="53.5" y1="31" x2="42.5" y2="65" stroke="url(#info-slash)" stroke-width="5.2" stroke-linecap="round"/>
+
+  <!-- Top-right editorial pulse dot -->
+  <circle cx="77" cy="19" r="3" fill="#E00064"/>
+</svg>

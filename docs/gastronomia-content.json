@@ -1,0 +1,1063 @@
+{
+  "oracle": {
+    "name": "Chef Brasa",
+    "title": "Chef Brasa • O Oráculo do Fogo & Sabor",
+    "subtitle": "Guardião do Caldeirão Cristalino • Gastronomia IFRN Campus Touros 2027.1",
+    "avatar_key": "chef_brasa",
+    "intro_default": "Chegue mais perto do caldeirão cristalino, calouro(a). Antes de você acender o primeiro fogão em Touros, vou fazer 12 perguntas sinceras para ler o tempero da sua alma — sua Luz, sua Sombra e seu papel na nossa 1ª turma histórica.",
+    "moods": {
+      "asking": "O vapor subiu claro aqui no caldeirão... responda sem máscara, do jeito que você realmente funciona.",
+      "thinking": "Hmm... mexendo as brasas e sentindo as notas do seu tempero no vapor...",
+      "reveal": "O caldo reduziu até a essência! Enxerguei sua Luz e sua Sombra com nitidez. Preencha seu nome acima e clique abaixo para revelar seu arquétipo gastronômico 8-bit!"
+    },
+    "sprite_idea": "Mascote pixel art 8-bit (96x96) estilo retrô carismático: uma chama viva estilizada em degradê de amarelo-dourado (#F8D872), laranja-brasa (#FF6B35) e magenta-pitaya (#E00064) nas pontas, usando um chapéu toque de chef branco engomado levemente inclinado com fita magenta (#E00064), sobrancelhas expressivas de faísca e olhos brilhantes acolhedores. Com uma mão segura uma colher de pau encantada e com a outra paira sobre um pequeno caldeirão cristalino translúcido de onde sobe vapor cintilante com partículas de estrelinhas e especiarias."
+  },
+  "personalities": {
+    "gastro_alquimista": {
+      "title": "O(a) Alquimista da Cozinha",
+      "short": "Alquimista da Cozinha",
+      "code": "ARQUÉTIPO 01 • ALQUIMIA SENSORIAL",
+      "tagline": "Transforma sobras e improviso em obra de arte, mas briga com a ficha técnica e o relógio.",
+      "luz": "Você enxerga combinações que ninguém mais imagina — um toque de caju no molho, uma textura inesperada, um empratamento que faz a mesa inteira parar. Quando entra em estado de fluxo criativo, sua cozinha tem assinatura própria.",
+      "sombra": "Adia o preparo básico esperando 'a inspiração bater', começa quatro experimentos ao mesmo tempo, deixa a bancada virar um laboratório caótico e perde o interesse na hora chata da limpeza e da rotina.",
+      "conselho": "Alquimia sem base vira bagunça. Domine o feijão com arroz e comece o preparo cedo — sua criatividade fica dez vezes mais poderosa quando tem chão firme.",
+      "study": "Luz: cria combinações originais e sensoriais onde outros só veem receita comum. Sombra: espera inspiração perfeita, acumula experimentos inacabados e sofre com rotina e prazo.",
+      "traits": [
+        "Criatividade autoral",
+        "Olhar estético",
+        "Briga com a rotina"
+      ],
+      "accent": "#FF6B9D",
+      "sprite_idea": "Chef 8-bit de olhos sonhadores com chapéu toque inclinado e pin de estrelinha dourada, avental vinho-magenta respingado de especiarias coloridas, segurando um frasco de vidro brilhante com elixir de caju e fumaça cintilante rosa-dourada."
+    },
+    "gastro_salva_servico": {
+      "title": "O(a) Salva-Serviço da Pressão",
+      "short": "Salva-Serviço",
+      "code": "ARQUÉTIPO 02 • FOGO NA PRAÇA",
+      "tagline": "Brilha quando o molho talha e a comanda lota, mas às vezes espera o caos para se mexer.",
+      "luz": "Quando todo mundo trava diante de um imprevisto — faltou ingrediente, atrasou o forno, alguém errou o ponto — sua mente esfria e encontra uma saída prática em segundos. A brigada respira aliviada quando você está por perto.",
+      "sombra": "Fica dependente da adrenalina da última hora, pula etapas de planejamento porque confia demais no próprio improviso e engole o cansaço até estar no limite sem pedir ajuda.",
+      "conselho": "Você não precisa de um incêndio na cozinha para provar seu valor. Prevenir o problema antes do serviço abrir também é coragem — e preserva sua saúde.",
+      "study": "Luz: sangue frio e improviso cirúrgico sob pressão intensa. Sombra: vicia na adrenalina do último minuto, subestima o preparo prévio e esconde o próprio esgotamento.",
+      "traits": [
+        "Sangue frio na praça",
+        "Improviso rápido",
+        "Refém da urgência"
+      ],
+      "accent": "#FF5E3A",
+      "sprite_idea": "Chef 8-bit com bandana vermelho-brasa amarrada na testa sob o toque baixo, mangas da dólmã dobradas, expressão confiante e determinada, segurando uma frigideira wok com labareda pixelada em chamas laranja e douradas."
+    },
+    "gastro_chef_brigada": {
+      "title": "O(a) Chef de Brigada",
+      "short": "Chef de Brigada",
+      "code": "ARQUÉTIPO 03 • COMANDO & MISE EN PLACE",
+      "tagline": "Transforma qualquer bancada caótica em relógio suíço, mas sofre quando perde o controle.",
+      "luz": "Você enxerga o serviço inteiro três passos à frente: organiza funções, cuida do tempo de cada panela e garante que o prato saia quente, bonito e no prazo. Com você no comando, o grupo não se perde.",
+      "sombra": "Pode virar controlador(a) e ansioso(a) quando algo sai do roteiro, perdendo a paciência ou endurecendo o tom com colegas que aprendem num ritmo diferente do seu.",
+      "conselho": "Liderar brigada não é mandar em robôs, é reger pessoas reais. Respire quando o plano mudar: a cozinha mais forte é a que aprende sem medo de você.",
+      "study": "Luz: visão estratégica, organização impecável e entrega confiável em equipe. Sombra: apego ao controle, ansiedade com imprevistos e dureza com ritmos alheios.",
+      "traits": [
+        "Mise en place exemplar",
+        "Liderança clara",
+        "Apego ao controle"
+      ],
+      "accent": "#E00064",
+      "sprite_idea": "Chef 8-bit de postura ereta usando chapéu toque alto tradicional com faixa magenta (#E00064), dólmã branca impecável de botões duplos e prancheta de comandas numa mão e colher de degustação na outra."
+    },
+    "gastro_explorador_temperos": {
+      "title": "O(a) Explorador(a) de Temperos",
+      "short": "Explorador de Temperos",
+      "code": "ARQUÉTIPO 04 • PALADAR SEM FRONTEIRAS",
+      "tagline": "Aprende técnicas novas numa velocidade absurda, mas enjoa assim que o preparo vira repetição.",
+      "luz": "Sua curiosidade é contagiante: quer cheirar cada erva da feira, testar fermentações, provar pratos de outras culturas e descobrir por que a comida de cada lugar tem aquela alma. Você renova a energia de qualquer aula prática.",
+      "sombra": "Dispersão crônica: abre cinco frentes novas por empolgação e abandona o exercício no meio quando chega a parte repetitiva de treinar o mesmo corte ou técnica até ficar bom.",
+      "conselho": "Explorar o mundo dos sabores é seu dom, mas o chef de verdade também sustenta o tédio da prática. Termine uma receita até o fim antes de abrir o próximo pote de tempero.",
+      "study": "Luz: curiosidade genuína, aprendizado veloz e energia inovadora na bancada. Sombra: dispersa fácil e abandona o que exige repetição ou paciência longa.",
+      "traits": [
+        "Curiosidade voraz",
+        "Aprende testando",
+        "Dispersão rápida"
+      ],
+      "accent": "#FF9F1C",
+      "sprite_idea": "Chef 8-bit aventureiro com chapéu gorro de cozinha cor açafrão, mochila/cinto de potinhos de especiarias coloridas, sorriso curioso e um pilão de madeira com pimentas, ervas verdes e anis-estrelado."
+    },
+    "gastro_paladar_analitico": {
+      "title": "O(a) Paladar Analítico",
+      "short": "Paladar Analítico",
+      "code": "ARQUÉTIPO 05 • CIÊNCIA DO SABOR",
+      "tagline": "Identifica na hora o que faltou de acidez ou ponto, mas às vezes se isola dentro da própria cabeça.",
+      "luz": "Enquanto outros cozinham no chute, você entende o porquê de cada transformação: temperatura, emulsão, equilíbrio entre sal, gordura e acidez. Seu olhar crítico detecta falhas sutis que salvam o resultado final.",
+      "sombra": "Fica preso(a) em overthinking (analisa tanto que demora para agir), se afasta emocionalmente da turma e pode soar seco(a) ou duro(a) demais na hora de dar opinião sobre o prato dos outros.",
+      "conselho": "Gastronomia é ciência, mas também é encontro e afeto. Nem toda conversa na cozinha precisa de diagnóstico técnico — permita-se sentir e rir junto sem analisar tudo.",
+      "study": "Luz: leitura técnica afiada e percepção precisa de detalhes e falhas. Sombra: paralisia por análise excessiva, distância emocional e tom excessivamente crítico.",
+      "traits": [
+        "Paladar cirúrgico",
+        "Mente científica",
+        "Risco de frieza"
+      ],
+      "accent": "#9B5DE5",
+      "sprite_idea": "Chef 8-bit com óculos redondos pixelados de brilho violeta, chapéu de chef clássico, avental roxo-açaí e segurando um termômetro culinário digital numa mão e uma lupa observando um prato minimalista na outra."
+    },
+    "gastro_anfitriao": {
+      "title": "O(a) Anfitrião(ã) do Salão",
+      "short": "Anfitrião do Salão",
+      "code": "ARQUÉTIPO 06 • CALOR DE MESA CHEIA",
+      "tagline": "Transforma qualquer lanche em celebração inesquecível, mas teme o silêncio e a rejeição.",
+      "luz": "Você tem o dom raro da hospitalidade potiguar: quebra o gelo em segundos, apresenta um prato com brilho nos olhos e faz quem acabou de chegar se sentir em casa na mesa da turma.",
+      "sombra": "Às vezes fala antes de conferir o passo a passo, depende demais da aprovação e dos elogios da galera para se sentir capaz e fica inquieto(a) quando precisa encarar tarefas solitárias em silêncio.",
+      "conselho": "Seu carisma abre portas incríveis, mas seu valor não depende de quantos aplausos você recebe hoje. Aprender a gostar do seu próprio silêncio vai te dar liberdade de verdade.",
+      "study": "Luz: carisma natural, hospitalidade calorosa e facilidade para conectar a turma. Sombra: busca validação constante e sente desconforto quando está só consigo.",
+      "traits": [
+        "Hospitalidade nata",
+        "Oratória viva",
+        "Busca validação"
+      ],
+      "accent": "#F72585",
+      "sprite_idea": "Chef 8-bit sorridente com gravata-borboleta rosa-pitanga, avental de maître elegante com detalhe dourado, segurando uma bandeja prateada com cloche reluzente e notinhas musicais/estrelas de acolhimento ao redor."
+    },
+    "gastro_fogo_alto": {
+      "title": "O(a) Fogo Alto & Foco",
+      "short": "Fogo Alto & Foco",
+      "code": "ARQUÉTIPO 07 • CHAMA OBSTINADA",
+      "tagline": "Entrega cada prato com garra rara, mas transforma descanso em culpa.",
+      "luz": "Quando você decide dominar uma técnica ou vencer um desafio, nada te para: treina cortes, estuda receitas, encara fogão quente e supera obstáculos que fariam metade da sala desistir.",
+      "sombra": "Mede o próprio valor apenas pela produtividade e pelas notas, se cobra com dureza pesada, sente culpa ao parar para respirar e flerta com esgotamento físico e mental.",
+      "conselho": "Até a brasa mais forte vira cinza se não tiver respiro. Descansar não é preguiça — é descanso da massa para crescer melhor no dia seguinte.",
+      "study": "Luz: determinação admirável, disciplina e entrega consistente sob esforço. Sombra: autocobrança pesada, culpa ao descansar e tendência ao esgotamento.",
+      "traits": [
+        "Garra admirável",
+        "Foco intenso",
+        "Culpa ao descansar"
+      ],
+      "accent": "#F59E0B",
+      "sprite_idea": "Chef 8-bit de olhar focado com faixa dourada-caramelo na testa, dólmã escura estilosa com detalhes âmbar, segurando uma faca do chef pixelada limpa em posição de precisão e uma xícara de café fumegante ao lado."
+    },
+    "gastro_guardiao_sabor": {
+      "title": "O(a) Guardião(ã) do Sabor Afetivo",
+      "short": "Guardião do Sabor",
+      "code": "ARQUÉTIPO 08 • MEMÓRIA DE PANELAS",
+      "tagline": "Cozinha para abraçar todo mundo, mas esquece de guardar um pedaço para si.",
+      "luz": "Você entende que comida é memória, raiz e cuidado — sente o clima da sala antes de qualquer palavra, acolhe quem está inseguro e faz qualquer pessoa se sentir cuidada através do que você prepara.",
+      "sombra": "Absorve a ansiedade dos colegas, acaba lavando a louça e resolvendo a tarefa dos outros para evitar conflito e se anula dizendo 'sim' quando por dentro está exausto(a).",
+      "conselho": "Cuidar dos outros é lindo, mas dizer 'não' também é um ato de respeito. Quem serve todo mundo de prato cheio e fica com fome acaba quebrando em silêncio.",
+      "study": "Luz: empatia profunda, cozinha afetiva e presença acolhedora na equipe. Sombra: absorve dores e tarefas alheias, evita conflitos e negligencia os próprios limites.",
+      "traits": [
+        "Empatia de raiz",
+        "Cozinha afetiva",
+        "Difícil dizer não"
+      ],
+      "accent": "#FB7185",
+      "sprite_idea": "Chef 8-bit de expressão serena e calorosa, lenço rosa-goiabada estampado no cabelo/pescoço, avental creme bordado com coração pixelado e segurando uma panela de barro fumegante com aroma em formato de coração."
+    },
+    "gastro_nomade_gourmet": {
+      "title": "O(a) Nômade Gourmet",
+      "short": "Nômade Gourmet",
+      "code": "ARQUÉTIPO 09 • COZINHA LIVRE",
+      "tagline": "Traz brisa leve de litoral para qualquer bancada, mas foge quando o compromisso aperta.",
+      "luz": "Você se adapta a qualquer cozinha sem drama: seja numa bancada profissional ou improvisando com o que tem na despensa, mantém bom humor, criatividade leve e lembra o grupo de que cozinhar também é prazer.",
+      "sombra": "Detesta regras rígidas e cobranças longas; quando um projeto fica pesado ou exige disciplina contínua, dá vontade de sumir, desligar ou deixar para depois.",
+      "conselho": "Liberdade de verdade não é escapar de tudo que exige constância — é escolher os compromissos que valem a pena honrar até o fim.",
+      "study": "Luz: leveza, humor, jogo de cintura e adaptação rápida a qualquer cenário. Sombra: resistência a compromissos rígidos e tendência a escapar quando a cobrança pesa.",
+      "traits": [
+        "Leveza contagiante",
+        "Adaptação natural",
+        "Foge de cobranças"
+      ],
+      "accent": "#06B6D4",
+      "sprite_idea": "Chef 8-bit despojado com viseira/boné turquesa-litoral virado para trás, avental leve azul-mar com listras claras, segurando um espetinho/taco colorido e uma folha de coqueiro estilizada como detalhe tropical."
+    },
+    "gastro_patissier": {
+      "title": "O(a) Pâtissier de Precisão",
+      "short": "Pâtissier de Precisão",
+      "code": "ARQUÉTIPO 10 • GRAMATURA EXATA",
+      "tagline": "Tem capricho de vitrine, mas trava com medo de o ponto não sair perfeito.",
+      "luz": "Você pesa cada grama com respeito, cuida do acabamento, da temperatura e da limpeza com zelo raro. Quando você finalmente entrega um prato ou doce, todo mundo confia de olhos fechados na qualidade.",
+      "sombra": "Autocrítica impiedosa: sofre por um detalhe que ninguém mais viu, demora demais para finalizar por medo de julgamento e quase nunca consegue celebrar o próprio acerto.",
+      "conselho": "Um bolo lindo que nunca sai do forno perde para o bolo sincero que chegou à mesa. Erro na cozinha é temperatura de aprendizado, não sentença sobre quem você é.",
+      "study": "Luz: rigor técnico, acabamento impecável e respeito profundo pelo ofício. Sombra: autocrítica severa e paralisia por medo de errar ou ser julgado(a).",
+      "traits": [
+        "Capricho cirúrgico",
+        "Alto padrão",
+        "Autocrítica severa"
+      ],
+      "accent": "#EAB308",
+      "sprite_idea": "Chef 8-bit elegante de chapéu pâtissier branco com laço dourado-baunilha, avental amarelo-manteiga impecável, segurando um bico de confeitar com glacê brilhante e um cupcake/entremets milimetricamente decorado."
+    },
+    "gastro_visionario_potiguar": {
+      "title": "O(a) Visionário(a) da Cozinha Potiguar",
+      "short": "Visionário Potiguar",
+      "code": "ARQUÉTIPO 11 • HORIZONTE DO LITORAL",
+      "tagline": "Sonha em colocar Touros no mapa da alta gastronomia, mas se frustra com a lentidão do básico.",
+      "luz": "Você pensa grande e com propósito: enxerga potência no peixe do litoral, no queijo de coalho, na macaxeira, no mel e na cultura do Mato Grande. Suas ideias inspiram a turma a não se contentar com o medíocre.",
+      "sombra": "Fica impaciente com tarefas operacionais lentas (descascar, pesar, lavar, repetir), idealiza demais projetos e pessoas e desanima rápido quando o presente parece pequeno demais para sua visão.",
+      "conselho": "Toda revolução gastronômica começa numa cebola bem picada e numa bancada limpa. Honre os passos pequenos de hoje para construir o futuro grande que você enxerga.",
+      "study": "Luz: visão de futuro, propósito cultural forte e ideias transformadoras. Sombra: impaciência com o trabalho operacional lento e frustração quando a realidade não acompanha o ideal.",
+      "traits": [
+        "Visão de futuro",
+        "Orgulho potiguar",
+        "Impaciência prática"
+      ],
+      "accent": "#10B981",
+      "sprite_idea": "Chef 8-bit visionário com chapéu toque estilizado com detalhe verde-cajueiro e dourado do Farol de Touros, capa curta estilo avental moderno, segurando um prato autoral com caju estilizado e um farol/estrela brilhando acima."
+    },
+    "gastro_sommelier_ponte": {
+      "title": "O(a) Harmonizador(a) / Ponte",
+      "short": "Harmonizador / Ponte",
+      "code": "ARQUÉTIPO 12 • EQUILÍBRIO DE NOTAS",
+      "tagline": "Harmoniza sabores e pessoas opostas, mas às vezes se esconde atrás da neutralidade.",
+      "luz": "Você tem sensibilidade para equilibrar contrastes — tanto na boca quanto na convivência. Sabe transitar entre grupos diferentes, acalmar brigas na bancada e manter o respeito sem perder a elegância.",
+      "sombra": "Fica em cima do muro para não desagradar ninguém, adia posicionamentos firmes mesmo quando vê algo errado e vai engolindo pequenos incômodos até se afastar em silêncio.",
+      "conselho": "Harmonia sem verdade é só prato sem sal. Você pode continuar gentil e elegante enquanto diz com firmeza exatamente onde está o seu limite.",
+      "study": "Luz: inteligência relacional, equilíbrio de contrastes e mediação madura. Sombra: evita se posicionar para não desagradar e guarda mágoas em silêncio.",
+      "traits": [
+        "Jogo de cintura",
+        "Equilíbrio fino",
+        "Evita posicionamento"
+      ],
+      "accent": "#EC4899",
+      "sprite_idea": "Chef 8-bit refinado de avental rosé-cajueiro com broche dourado de folha e taça, chapéu baixo elegante, segurando uma taça transparente de suco/infusão rubi reluzente e um pequeno prato de harmonização com frutas tropicais."
+    }
+  },
+  "archetype_vectors": {
+    "gastro_alquimista": {
+      "abertura": 96,
+      "conscienciosidade": 24,
+      "extroversao": 26,
+      "amabilidade": 58,
+      "resiliencia": 40,
+      "analise": 52
+    },
+    "gastro_salva_servico": {
+      "abertura": 62,
+      "conscienciosidade": 42,
+      "extroversao": 58,
+      "amabilidade": 44,
+      "resiliencia": 98,
+      "analise": 76
+    },
+    "gastro_chef_brigada": {
+      "abertura": 28,
+      "conscienciosidade": 98,
+      "extroversao": 66,
+      "amabilidade": 26,
+      "resiliencia": 92,
+      "analise": 70
+    },
+    "gastro_explorador_temperos": {
+      "abertura": 96,
+      "conscienciosidade": 24,
+      "extroversao": 76,
+      "amabilidade": 58,
+      "resiliencia": 46,
+      "analise": 68
+    },
+    "gastro_paladar_analitico": {
+      "abertura": 58,
+      "conscienciosidade": 66,
+      "extroversao": 18,
+      "amabilidade": 26,
+      "resiliencia": 78,
+      "analise": 99
+    },
+    "gastro_anfitriao": {
+      "abertura": 58,
+      "conscienciosidade": 24,
+      "extroversao": 99,
+      "amabilidade": 84,
+      "resiliencia": 58,
+      "analise": 30
+    },
+    "gastro_fogo_alto": {
+      "abertura": 36,
+      "conscienciosidade": 96,
+      "extroversao": 28,
+      "amabilidade": 32,
+      "resiliencia": 72,
+      "analise": 86
+    },
+    "gastro_guardiao_sabor": {
+      "abertura": 46,
+      "conscienciosidade": 58,
+      "extroversao": 52,
+      "amabilidade": 99,
+      "resiliencia": 20,
+      "analise": 46
+    },
+    "gastro_nomade_gourmet": {
+      "abertura": 92,
+      "conscienciosidade": 18,
+      "extroversao": 84,
+      "amabilidade": 66,
+      "resiliencia": 88,
+      "analise": 28
+    },
+    "gastro_patissier": {
+      "abertura": 46,
+      "conscienciosidade": 98,
+      "extroversao": 22,
+      "amabilidade": 42,
+      "resiliencia": 24,
+      "analise": 90
+    },
+    "gastro_visionario_potiguar": {
+      "abertura": 99,
+      "conscienciosidade": 62,
+      "extroversao": 44,
+      "amabilidade": 28,
+      "resiliencia": 56,
+      "analise": 96
+    },
+    "gastro_sommelier_ponte": {
+      "abertura": 56,
+      "conscienciosidade": 48,
+      "extroversao": 80,
+      "amabilidade": 98,
+      "resiliencia": 88,
+      "analise": 52
+    }
+  },
+  "psych_questions": [
+    {
+      "id": "gq1",
+      "facet": "Diante da Bancada em Branco",
+      "oracle_intro": "Vou começar acendendo a chama bem baixinha para ver como você reage ao desconhecido...",
+      "prompt": "Você entra numa situação totalmente nova — tipo uma cozinha cheia de ingredientes que nunca usou, sem receita escrita e sem ninguém mandando. O que acontece em você nos primeiros minutos?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Sinto um frio bom na barriga: minha mente já começa a misturar sabores e inventar um prato diferente.",
+          "weights": {
+            "abertura": 20,
+            "conscienciosidade": -6,
+            "extroversao": 4
+          }
+        },
+        {
+          "id": "b",
+          "label": "Fico inquieto(a) até organizar a bancada, separar tudo por etapa e criar um roteiro claro.",
+          "weights": {
+            "conscienciosidade": 22,
+            "analise": 8,
+            "resiliencia": -4,
+            "abertura": -8
+          }
+        },
+        {
+          "id": "c",
+          "label": "Observo em silêncio os ingredientes, os utensílios e as pessoas antes de dar o primeiro passo.",
+          "weights": {
+            "analise": 20,
+            "extroversao": -14,
+            "resiliencia": 6
+          }
+        },
+        {
+          "id": "d",
+          "label": "Já puxo papo com quem está do lado — descobrir e testar junto é muito mais gostoso do que sozinho(a).",
+          "weights": {
+            "extroversao": 22,
+            "amabilidade": 12,
+            "analise": -6
+          }
+        },
+        {
+          "id": "e",
+          "label": "Não esquento: vou provando, testando na prática e ajustando o tempero no caminho.",
+          "weights": {
+            "resiliencia": 18,
+            "abertura": 12,
+            "conscienciosidade": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq2",
+      "facet": "A Panela Que Fica Pra Depois",
+      "oracle_intro": "Agora olho bem fundo no caldo... seja sincero(a) comigo, sem receita pronta:",
+      "prompt": "Quando você empurra uma tarefa ou preparo importante até quase não dar mais tempo, qual costuma ser o motivo real?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Medo silencioso de começar e o resultado não ficar tão perfeito quanto eu cobro de mim.",
+          "weights": {
+            "conscienciosidade": 14,
+            "analise": 12,
+            "resiliencia": -16
+          }
+        },
+        {
+          "id": "b",
+          "label": "Fico esperando 'dar vontade' ou bater a inspiração, e quando vejo o relógio já correu.",
+          "weights": {
+            "abertura": 16,
+            "conscienciosidade": -18
+          }
+        },
+        {
+          "id": "c",
+          "label": "Confio demais que no aperto da última hora eu salvo tudo no improviso — e só funciono no fogo alto.",
+          "weights": {
+            "resiliencia": 16,
+            "conscienciosidade": -14,
+            "extroversao": 4,
+            "analise": -8
+          }
+        },
+        {
+          "id": "d",
+          "label": "Me distraio com mil curiosidades mais interessantes e vou adiando a parte chata e repetitiva.",
+          "weights": {
+            "abertura": 18,
+            "extroversao": 8,
+            "conscienciosidade": -18
+          }
+        },
+        {
+          "id": "e",
+          "label": "Quase nunca adio: pendência aberta me tira a paz, prefiro deixar tudo adiantado logo.",
+          "weights": {
+            "conscienciosidade": 22,
+            "resiliencia": 6,
+            "abertura": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq3",
+      "facet": "Quando o Clima Ferve na Equipe",
+      "oracle_intro": "Senti o calor subir no caldeirão... quero ver como você age quando o clima azeda.",
+      "prompt": "Num trabalho em grupo (ou preparando algo junto), alguém age de forma injusta, larga a parte dele(a) ou fala atravessado. Qual é sua reação de verdade?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Engulo seco e cubro a parte da pessoa para evitar briga, mas saio carregando aquilo por dentro.",
+          "weights": {
+            "amabilidade": 22,
+            "resiliencia": -12,
+            "extroversao": -6,
+            "analise": -6
+          }
+        },
+        {
+          "id": "b",
+          "label": "Falo direto e racional o que está errado, mesmo que a bancada fique gelada por uns minutos.",
+          "weights": {
+            "analise": 18,
+            "resiliencia": 10,
+            "amabilidade": -14
+          }
+        },
+        {
+          "id": "c",
+          "label": "Tento ouvir os dois lados e aliviar a tensão para ninguém sair ferido, mesmo evitando ser duro(a).",
+          "weights": {
+            "amabilidade": 20,
+            "extroversao": 12,
+            "resiliencia": 10
+          }
+        },
+        {
+          "id": "d",
+          "label": "Chamo logo para conversar olho no olho e acertar os ponteiros — não aguento clima estranho no ar.",
+          "weights": {
+            "extroversao": 20,
+            "resiliencia": 10,
+            "amabilidade": 6,
+            "analise": -8
+          }
+        },
+        {
+          "id": "e",
+          "label": "Fecho a cara por dentro, faço a minha parte em silêncio e corto a confiança sem fazer cena.",
+          "weights": {
+            "extroversao": -16,
+            "analise": 12,
+            "amabilidade": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq4",
+      "facet": "Quando o Prato Desanda",
+      "oracle_intro": "O vapor desenhou uma faísca aqui... me diga qual voz ecoa na sua cabeça quando você erra:",
+      "prompt": "Você comete um erro visível na frente da turma — tipo salgar demais o prato, esquecer uma etapa ou travar numa apresentação. O que passa pela sua mente?",
+      "options": [
+        {
+          "id": "a",
+          "label": "'Como eu deixei isso acontecer? Eu devia ter conferido três vezes, que vergonha.'",
+          "weights": {
+            "conscienciosidade": 14,
+            "analise": 14,
+            "resiliencia": -18
+          }
+        },
+        {
+          "id": "b",
+          "label": "'Será que vão achar que eu não levo jeito?' — fico muito mexido(a) com o olhar dos outros.",
+          "weights": {
+            "extroversao": 10,
+            "amabilidade": 12,
+            "resiliencia": -14,
+            "analise": -8
+          }
+        },
+        {
+          "id": "c",
+          "label": "'Deu ruim, bora corrigir agora! O que eu mudo nos próximos dois minutos para salvar?'",
+          "weights": {
+            "resiliencia": 22,
+            "analise": 10
+          }
+        },
+        {
+          "id": "d",
+          "label": "'Acontece, quem nunca queimou uma panela?' — dou risada de mim e sigo leve.",
+          "weights": {
+            "resiliencia": 18,
+            "abertura": 8,
+            "conscienciosidade": -10,
+            "analise": -10
+          }
+        },
+        {
+          "id": "e",
+          "label": "Fico repassando cada detalhe técnico em loop por horas para entender exatamente onde foi a falha.",
+          "weights": {
+            "analise": 22,
+            "resiliencia": -10,
+            "extroversao": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq5",
+      "facet": "Mesa Cheia vs. Cozinha Silenciosa",
+      "oracle_intro": "Vamos medir onde sua chama realmente recarrega quando ninguém está pedindo nada...",
+      "prompt": "Domingo inteiro livre em casa, sem mensagens, sem visitas e sem obrigação nenhuma. Como você chega no fim da noite?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Recarregado(a) e em paz! Silêncio, meu espaço e meu ritmo são o que me devolvem energia.",
+          "weights": {
+            "extroversao": -20,
+            "analise": 10,
+            "abertura": 8
+          }
+        },
+        {
+          "id": "b",
+          "label": "Meio inquieto(a) ou entediado(a) — preciso de gente, risada e mesa cheia para me sentir vivo(a).",
+          "weights": {
+            "extroversao": 24,
+            "amabilidade": 8,
+            "resiliencia": -6,
+            "analise": -8,
+            "abertura": -4
+          }
+        },
+        {
+          "id": "c",
+          "label": "Só fico bem se testei algo, estudei ou avancei num objetivo meu; se não fiz nada, bate peso.",
+          "weights": {
+            "conscienciosidade": 16,
+            "abertura": -4,
+            "extroversao": -6
+          }
+        },
+        {
+          "id": "d",
+          "label": "Maravilhoso — fico solto(a) ouvindo música, viajando em ideias e sem dar satisfação a ninguém.",
+          "weights": {
+            "abertura": 18,
+            "conscienciosidade": -10,
+            "resiliencia": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq6",
+      "facet": "O Que Mais Azeda Seu Humor",
+      "oracle_intro": "Já estou quase enxergando sua Luz e sua Sombra... responda no instinto:",
+      "prompt": "No dia a dia com outras pessoas, o que tira você do sério mais rápido?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Gente desleixada, atrasada, que bagunça a bancada e entrega tudo de qualquer jeito.",
+          "weights": {
+            "conscienciosidade": 22,
+            "amabilidade": -12,
+            "analise": 8,
+            "abertura": -10
+          }
+        },
+        {
+          "id": "b",
+          "label": "Gente engessada demais, cheia de regra sufocante, que corta qualquer ideia nova antes de testar.",
+          "weights": {
+            "abertura": 18,
+            "conscienciosidade": -18,
+            "resiliencia": 6
+          }
+        },
+        {
+          "id": "c",
+          "label": "Gente grossa, arrogante ou que diminui quem está aprendendo só para se sentir superior.",
+          "weights": {
+            "amabilidade": 24,
+            "resiliencia": -4,
+            "analise": -8
+          }
+        },
+        {
+          "id": "d",
+          "label": "Achismo sem base, drama à toa ou gente que fala muito e não resolve o problema real.",
+          "weights": {
+            "analise": 20,
+            "resiliencia": 10,
+            "amabilidade": -12
+          }
+        },
+        {
+          "id": "e",
+          "label": "Panelinha fechada, gente antipática ou ambiente frio que deixa quem chegou de fora sem graça.",
+          "weights": {
+            "extroversao": 18,
+            "amabilidade": 16,
+            "analise": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq7",
+      "facet": "O Sabor do Seu Sonho",
+      "oracle_intro": "A chama mudou de cor no caldeirão! Me diga qual futuro faz seu olho brilhar de verdade:",
+      "prompt": "Se você pudesse escolher a sensação que quer carregar na sua trajetória profissional, qual te puxa mais?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Segurança e domínio: ter método, rotina sólida e saber exatamente o que está sob meu controle.",
+          "weights": {
+            "conscienciosidade": 20,
+            "resiliencia": 8,
+            "abertura": -14,
+            "analise": -4
+          }
+        },
+        {
+          "id": "b",
+          "label": "Impacto e visão grande: criar algo marcante que valorize nossa terra e mude o jogo.",
+          "weights": {
+            "abertura": 22,
+            "analise": 10,
+            "extroversao": 6
+          }
+        },
+        {
+          "id": "c",
+          "label": "Liberdade total: poder viajar, experimentar caminhos novos e nunca ficar preso(a) numa caixinha.",
+          "weights": {
+            "abertura": 18,
+            "conscienciosidade": -18,
+            "resiliencia": 10,
+            "analise": -10
+          }
+        },
+        {
+          "id": "d",
+          "label": "Maestria e excelência: ser referência pelo meu rigor técnico, esforço e qualidade indiscutível.",
+          "weights": {
+            "conscienciosidade": 20,
+            "analise": 14,
+            "amabilidade": -8
+          }
+        },
+        {
+          "id": "e",
+          "label": "Afeto e pertencimento: ver pessoas felizes ao redor da mesa e fazer diferença na vida de quem amo.",
+          "weights": {
+            "amabilidade": 22,
+            "extroversao": 12,
+            "analise": -10,
+            "abertura": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq8",
+      "facet": "Imprevisto no Meio do Serviço",
+      "oracle_intro": "Hora do teste de fogo! Vou colocar um imprevisto bem no meio da sua bancada...",
+      "prompt": "Um plano que você preparou com carinho por semanas desmorona em cima da hora por falha de outra pessoa. Como você reage de verdade?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Respiro fundo, assumo a frente, monto um plano B na hora e salvo o evento com o que temos.",
+          "weights": {
+            "resiliencia": 24,
+            "analise": 8
+          }
+        },
+        {
+          "id": "b",
+          "label": "Fico fervendo em silêncio com a falta de compromisso e penso: 'da próxima vez faço sozinho(a)'.",
+          "weights": {
+            "conscienciosidade": 18,
+            "amabilidade": -14,
+            "extroversao": -8,
+            "abertura": -8
+          }
+        },
+        {
+          "id": "c",
+          "label": "Fico bem mal por dentro, mas ainda acabo acolhendo quem errou para a pessoa não se sentir culpada.",
+          "weights": {
+            "amabilidade": 22,
+            "resiliencia": -14,
+            "analise": -8
+          }
+        },
+        {
+          "id": "d",
+          "label": "Saco o peso dos ombros — se não rolou desse jeito, bora improvisar outra rota sem drama.",
+          "weights": {
+            "abertura": 16,
+            "resiliencia": 14,
+            "conscienciosidade": -10,
+            "analise": -8
+          }
+        },
+        {
+          "id": "e",
+          "label": "Mapeio friamente onde o processo falhou para criar uma trava e nunca mais depender de um ponto frágil.",
+          "weights": {
+            "analise": 22,
+            "conscienciosidade": 10,
+            "amabilidade": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq9",
+      "facet": "O Tempero Que Passa do Ponto",
+      "oracle_intro": "Todo bom chef conhece o próprio ponto cego. Escolha a frase que mais dói — porque tem verdade ali:",
+      "prompt": "Se alguém que te conhece muito bem fosse sincero(a) hoje, qual dessas críticas acertaria em cheio?",
+      "options": [
+        {
+          "id": "a",
+          "label": "'Você analisa tudo demais, complica na cabeça e às vezes parece distante ou crítico(a) demais.'",
+          "weights": {
+            "analise": 22,
+            "extroversao": -12,
+            "amabilidade": -10
+          }
+        },
+        {
+          "id": "b",
+          "label": "'Você começa mil projetos com fogo alto, mas perde o ritmo quando chega a parte trabalhosa.'",
+          "weights": {
+            "abertura": 20,
+            "conscienciosidade": -20
+          }
+        },
+        {
+          "id": "c",
+          "label": "'Você quer tudo na sua régua e fica impaciente demais quando os outros têm outro jeito.'",
+          "weights": {
+            "conscienciosidade": 22,
+            "amabilidade": -12,
+            "resiliencia": -6,
+            "abertura": -10
+          }
+        },
+        {
+          "id": "d",
+          "label": "'Você cuida de todo mundo, evita dizer não e esquece de se proteger quando passa do limite.'",
+          "weights": {
+            "amabilidade": 24,
+            "resiliencia": -12,
+            "analise": -8
+          }
+        },
+        {
+          "id": "e",
+          "label": "'Você busca movimento, assunto e aprovação o tempo todo e foge de ficar em silêncio consigo.'",
+          "weights": {
+            "extroversao": 22,
+            "resiliencia": -8,
+            "analise": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq10",
+      "facet": "Seu Ritmo de Criação",
+      "oracle_intro": "As especiarias estão se alinhando... me conte como sua mente cozinha ideias do zero:",
+      "prompt": "Quando você precisa criar algo novo — um prato, um trabalho ou um projeto — e ninguém está vigiando, como você rende melhor?",
+      "options": [
+        {
+          "id": "a",
+          "label": "No meu canto, com música boa e liberdade para viajar nas ideias até tarde se bater o fluxo.",
+          "weights": {
+            "abertura": 20,
+            "extroversao": -10,
+            "conscienciosidade": -8
+          }
+        },
+        {
+          "id": "b",
+          "label": "Com lista de etapas, medidas separadas, tempo marcado e foco total até riscar o último item.",
+          "weights": {
+            "conscienciosidade": 22,
+            "resiliencia": 8,
+            "amabilidade": -4,
+            "abertura": -10
+          }
+        },
+        {
+          "id": "c",
+          "label": "Trocando ideia em voz alta com outras pessoas — minha cabeça acende quando estou em grupo.",
+          "weights": {
+            "extroversao": 20,
+            "amabilidade": 12,
+            "analise": -8
+          }
+        },
+        {
+          "id": "d",
+          "label": "Pesquisando a fundo a técnica, comparando referências e testando hipóteses antes de montar.",
+          "weights": {
+            "analise": 22,
+            "abertura": 8
+          }
+        },
+        {
+          "id": "e",
+          "label": "Sem roteiro engessado: sigo minha intuição e mudo a receita no meio se surgir algo mais legal.",
+          "weights": {
+            "abertura": 18,
+            "conscienciosidade": -14,
+            "resiliencia": 8,
+            "analise": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq11",
+      "facet": "O Fogo Apagado & O Descanso",
+      "oracle_intro": "Penúltima pergunta... essa revela como você trata a si mesmo(a) fora da bancada.",
+      "prompt": "Num dia inteiro em que você não fez nada 'produtivo' — só descansou, comeu algo gostoso e rolou o celular — como você encosta a cabeça no travesseiro?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Com culpa pesada, sentindo que desperdicei o dia e que devia ter feito muito mais.",
+          "weights": {
+            "conscienciosidade": 18,
+            "resiliencia": -16,
+            "analise": 6,
+            "abertura": -6
+          }
+        },
+        {
+          "id": "b",
+          "label": "Tranquilo(a)! Descansar faz parte da receita e amanhã eu volto com energia.",
+          "weights": {
+            "resiliencia": 18,
+            "conscienciosidade": -8,
+            "analise": -8
+          }
+        },
+        {
+          "id": "c",
+          "label": "Meio frustrado(a) porque tive ideias boas na cabeça, mas não tirei nenhuma do papel.",
+          "weights": {
+            "abertura": 16,
+            "resiliencia": -8
+          }
+        },
+        {
+          "id": "d",
+          "label": "Só fico mal se deixei alguém na mão; se estava tudo bem com quem eu gosto, durmo em paz.",
+          "weights": {
+            "amabilidade": 18,
+            "extroversao": 6,
+            "analise": -8,
+            "abertura": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "gq12",
+      "facet": "Sua Assinatura na 1ª Turma",
+      "oracle_intro": "Última pitada no caldeirão! Olhe para o brilho da brasa e escolha a verdade que mais te define:",
+      "prompt": "Em qualquer grupo da vida — família, amigos ou na nossa 1ª turma de Gastronomia em Touros — qual papel você acaba assumindo naturalmente?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Quem traz o toque autoral, as ideias fora da caixa ou a visão grande que ninguém tinha imaginado.",
+          "weights": {
+            "abertura": 22,
+            "analise": 6
+          }
+        },
+        {
+          "id": "b",
+          "label": "Quem organiza o caos, divide tarefas e garante que o resultado saia no capricho e na hora.",
+          "weights": {
+            "conscienciosidade": 22,
+            "resiliencia": 8,
+            "abertura": -10
+          }
+        },
+        {
+          "id": "c",
+          "label": "Quem cuida do clima, acolhe quem está nervoso e mantém todo mundo unido na mesa.",
+          "weights": {
+            "amabilidade": 24,
+            "extroversao": 8,
+            "analise": -8,
+            "abertura": -6
+          }
+        },
+        {
+          "id": "d",
+          "label": "Quem salva o impossível na hora H ou percebe o detalhe técnico que faz toda a diferença.",
+          "weights": {
+            "resiliencia": 18,
+            "analise": 16
+          }
+        },
+        {
+          "id": "e",
+          "label": "Quem anima o ambiente, puxa conversa com todo mundo e transforma a turma numa família.",
+          "weights": {
+            "extroversao": 24,
+            "amabilidade": 10,
+            "analise": -10
+          }
+        }
+      ]
+    }
+  ],
+  "areas_interesse": [
+    {
+      "value": "Cozinha Potiguar & Regional",
+      "label": "Cozinha potiguar, frutos do mar & raízes do RN"
+    },
+    {
+      "value": "Confeitaria & Panificação",
+      "label": "Confeitaria, doces autorais & pães artesanais"
+    },
+    {
+      "value": "Cozinha Quente & Criativa",
+      "label": "Cozinha quente, fogão vivo & pratos autorais"
+    },
+    {
+      "value": "Cozinha Internacional",
+      "label": "Sabores do mundo, massas & técnicas clássicas"
+    },
+    {
+      "value": "Salão, Eventos & Hotelaria",
+      "label": "Eventos, recepção, turismo & hospitalidade"
+    },
+    {
+      "value": "Bebidas & Harmonização",
+      "label": "Cafés especiais, drinks autorais & harmonização"
+    },
+    {
+      "value": "Nutrição & Ciência dos Alimentos",
+      "label": "Ciência dos alimentos, fermentação & nutrição"
+    },
+    {
+      "value": "Empreendedorismo Gastronômico",
+      "label": "Gestão, cardápios & abrir o próprio negócio"
+    }
+  ],
+  "course_years": {
+    "1": {
+      "title": "1º Ano — Higiene, Bases de Cozinha & Cultura Alimentar",
+      "desc": "Você começa do zero absoluto! Aprende segurança alimentar, postura de bancada, cortes, métodos de cocção e história da alimentação junto ao Ensino Médio Integrado.",
+      "subjects": [
+        "Higiene e Manipulação de Alimentos",
+        "Habilidades e Bases de Cozinha",
+        "Equipamentos e Utensílios",
+        "História e Cultura Alimentar",
+        "Ensino Médio Integrado"
+      ]
+    },
+    "2": {
+      "title": "2º Ano — Cozinha Potiguar, Brasileira & Panificação",
+      "desc": "Hora de mergulhar nos ingredientes do Litoral Norte, do Mato Grande e do Brasil, dominando pães artesanais, confeitaria de base e nutrição aplicada.",
+      "subjects": [
+        "Cozinha Potiguar e Brasileira",
+        "Panificação Artesanal",
+        "Confeitaria Básica",
+        "Nutrição e Dietética Aplicada",
+        "Práticas de Laboratório"
+      ]
+    },
+    "3": {
+      "title": "3º Ano — Cozinha Internacional, Confeitaria & Eventos",
+      "desc": "Você amplia repertório com técnicas internacionais, pâtisserie avançada, serviço de salão, bebidas e produção de eventos ligados ao turismo do Litoral Norte.",
+      "subjects": [
+        "Cozinha Internacional",
+        "Confeitaria Avançada",
+        "Serviço de Salão e Bebidas",
+        "Organização de Eventos e Turismo",
+        "Projeto Integrador"
+      ]
+    },
+    "4": {
+      "title": "4º Ano — Gestão Gastronômica, TCC & Mercado",
+      "desc": "Reta final da 1ª turma histórica! Você integra ficha técnica, custos, empreendedorismo gastronômico, prática profissional e TCC — saindo Técnico em Gastronomia pronto para o mercado e o ENEM.",
+      "subjects": [
+        "Gestão e Empreendedorismo Gastronômico",
+        "Planejamento de Cardápios e Custos",
+        "Prática Profissional / Estágio",
+        "Trabalho de Conclusão (TCC)",
+        "Preparação ENEM & Carreira"
+      ]
+    }
+  },
+  "faq": [
+    {
+      "question": "Qual o turno das aulas e onde vai funcionar o IFRN Campus Touros no início?",
+      "answer": "A 1ª turma histórica do Técnico Integrado em Gastronomia (2027.1) é do turno Matutino (aulas pela manhã, geralmente por volta das 7h às 12h15, conforme a grade oficial do semestre). Enquanto a sede definitiva do Campus Touros segue em construção, as atividades acontecem na sede provisória localizada na Av. 27 de Março, em Touros.",
+      "sort_order": 1
+    },
+    {
+      "question": "Quais são as datas e como funciona a pré-matrícula online 2027.1?",
+      "answer": "A pré-matrícula é feita de forma online pelo portal Gov.br entre os dias 07 e 12/01/2027. Caso algum documento precise de ajuste, o prazo de correção acontece em 13/01/2027, e as convocações seguintes começam a partir de 14/01/2027. Em caso de dúvida oficial sobre documentação ou matrícula, você pode falar com o gabinete do campus pelo e-mail gabin.tou@ifrn.edu.br.",
+      "sort_order": 2
+    },
+    {
+      "question": "Preciso já saber cozinhar profissionalmente antes de entrar no curso?",
+      "answer": "De jeito nenhum! O curso é integrado ao Ensino Médio e foi pensado para ensinar tudo do zero: desde higiene e manipulação segura de alimentos, cortes básicos e métodos de cocção até confeitaria, cozinha regional, internacional e gestão. Basta curiosidade, respeito aos ingredientes e vontade de aprender.",
+      "sort_order": 3
+    },
+    {
+      "question": "Preciso comprar fardamento escolar ou dólmã logo para o primeiro dia?",
+      "answer": "Não precisa sair comprando tudo antes do início das aulas. Nas primeiras semanas, a coordenação e a equipe do Campus Touros passam todas as orientações sobre o fardamento padrão do IFRN e sobre os itens usados nas aulas práticas de cozinha (como dólmã, avental, touca e calçado fechado antiderrapante).",
+      "sort_order": 4
+    },
+    {
+      "question": "Como é ser a 1ª turma histórica sem veteranos de Gastronomia ainda?",
+      "answer": "Vocês são os pioneiros que vão inaugurar a história da Gastronomia no IFRN Campus Touros! Mesmo sem veteranos do próprio curso ainda, vocês não chegam sozinhos: além dos professores e servidores do campus, o Baixinha News está ao lado da turma desde o dia zero para acolher, reunir a galera, tirar dúvidas e registrar cada conquista desse começo histórico.",
+      "sort_order": 5
+    },
+    {
+      "question": "Como funcionam o SUAP, os auxílios estudantis e as oportunidades na região?",
+      "answer": "Após a confirmação da matrícula, você recebe acesso ao SUAP para acompanhar horários, notas, frequência e declarações. O IFRN também lança editais de Assistência Estudantil (como auxílios de apoio ao estudante) no início do ano letivo. Além disso, estudar Gastronomia em Touros — a Esquina do Brasil — coloca você no coração de um dos maiores polos de turismo, hotelaria e cultura alimentar do Litoral Norte e Mato Grande.",
+      "sort_order": 6
+    }
+  ]
+}

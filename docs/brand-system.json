@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "brand": "Baixinha News",
+    "project": "Portal dos Calouros IFRN Campus Touros 2027.1",
+    "version": "1.0.0",
+    "artDirector": "Clara Viana (Agente 01 - Diretora de Arte)",
+    "editorialVoice": "Redação jovem moderna, jornalismo estudantil de alto contraste, energia vibrante do litoral potiguar com rigor visual e fidelidade absoluta à assinatura magenta Baixinha News."
+  },
+  "assets": {
+    "logoWordmark": {
+      "path": "/assets/logo-baixinha-news.png",
+      "dimensions": { "width": 1557, "height": 387 },
+      "aspectRatio": "4.02:1",
+      "usage": "Cabeçalhos principais, capa editorial, cards de compartilhamento e rodapé institucional.",
+      "minWidthPx": 132,
+      "clearSpaceRule": "Mínimo 0.5x a altura da barra em todos os lados."
+    },
+    "logoMarkX": {
+      "path": "/assets/logo-baixinha-x.png",
+      "dimensions": { "width": 484, "height": 484 },
+      "aspectRatio": "1:1",
+      "format": "PNG RGBA com fundo externo 100% transparente",
+      "usage": "Avatares, selos de verificado da redação, botões flutuantes, cabeçalhos compactos mobile e marcas d'água.",
+      "minWidthPx": 28,
+      "clearSpaceRule": "Mínimo 0.25x o diâmetro do círculo em todos os lados."
+    },
+    "favicon": {
+      "path": "/favicon.svg",
+      "viewBox": "0 0 64 64",
+      "notes": "Curvas Bézier oficiais extraídas diretamente do vetor Baixinha_Sports.pdf sobre círculo #E00064."
+    },
+    "emblems": {
+      "informatica": {
+        "path": "/assets/emblema-informatica.svg",
+        "viewBox": "0 0 96 96",
+        "courseLabel": "Informática para Internet — IFRN Touros"
+      },
+      "gastronomia": {
+        "path": "/assets/emblema-gastronomia.svg",
+        "viewBox": "0 0 96 96",
+        "courseLabel": "Gastronomia — IFRN Touros"
+      }
+    }
+  },
+  "colors": {
+    "brand": {
+      "magentaPrimary": "#E00064",
+      "magentaGlow": "#FF1F80",
+      "magentaAccessibleDarkBg": "#FF4D94",
+      "magentaSoftTextDarkBg": "#FF66A3",
+      "magentaDeep": "#B30050",
+      "magentaTint": "#FFE5F0",
+      "magentaGlass": "rgba(224, 0, 100, 0.16)",
+      "pureWhite": "#FFFFFF"
+    },
+    "surfacesDark": {
+      "canvas": "#120914",
+      "surface": "#1B0F1F",
+      "surfaceElevated": "#25152B",
+      "surfaceHover": "#311C38",
+      "borderSubtle": "#3D2446",
+      "borderStrong": "#593566",
+      "glassBg": "rgba(27, 15, 31, 0.78)"
+    },
+    "surfacesLight": {
+      "canvas": "#FDFBFD",
+      "surface": "#FFFFFF",
+      "surfaceMuted": "#F6EEF4",
+      "borderSubtle": "#E7D8E3",
+      "borderStrong": "#D0B8C9"
+    },
+    "ink": {
+      "onDark": {
+        "primary": "#FFFFFF",
+        "secondary": "#DDD2E0",
+        "muted": "#A896AE"
+      },
+      "onLight": {
+        "primary": "#120914",
+        "secondary": "#3B2840",
+        "muted": "#6E5675"
+      }
+    },
+    "semantic": {
+      "success": "#10B981",
+      "warning": "#FF9F1C",
+      "danger": "#FF3B5C",
+      "info": "#00D2FF"
+    },
+    "courseModes": {
+      "informatica": {
+        "name": "Informática para Internet",
+        "primary": "#00D2FF",
+        "deep": "#0095B8",
+        "softBg": "rgba(0, 210, 255, 0.14)",
+        "border": "rgba(0, 210, 255, 0.42)",
+        "inkOnPrimary": "#120914",
+        "gradient": "linear-gradient(135deg, #E00064 0%, #00D2FF 100%)",
+        "glow": "0 0 28px rgba(0, 210, 255, 0.28)"
+      },
+      "gastronomia": {
+        "name": "Gastronomia",
+        "primary": "#FF9F1C",
+        "deep": "#D97706",
+        "softBg": "rgba(255, 159, 28, 0.14)",
+        "border": "rgba(255, 159, 28, 0.42)",
+        "inkOnPrimary": "#120914",
+        "gradient": "linear-gradient(135deg, #E00064 0%, #FF9F1C 100%)",
+        "glow": "0 0 28px rgba(255, 159, 28, 0.28)"
+      }
+    }
+  },
+  "typography": {
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap",
+    "families": {
+      "display": "'Syne', 'Plus Jakarta Sans', system-ui, sans-serif",
+      "sans": "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+      "editorialSerif": "'Newsreader', Georgia, serif",
+      "mono": "'Space Mono', ui-monospace, SFMono-Regular, monospace"
+    },
+    "rationale": {
+      "display": "Syne entrega impacto de manchete jovem contemporânea e presença arquitetônica que dialoga com a tipografia modular geométrica de 'baixinha'.",
+      "sans": "Plus Jakarta Sans garante leitura limpa e moderna em listas de aprovados, cards de perfil, filtros e formulários.",
+      "editorialSerif": "Newsreader itálico presta homenagem direta à palavra serifada 'news' do logotipo oficial, ideal para citações, linha fina e subtítulos jornalísticos.",
+      "mono": "Space Mono assina a estética de redação ao vivo: edição 2027.1, badges de turno, contadores e tags técnicas."
+    },
+    "scale": {
+      "hero": {
+        "fontFamily": "display",
+        "fontSize": "clamp(2.25rem, 5vw, 4rem)",
+        "fontWeight": 800,
+        "lineHeight": 1.04,
+        "letterSpacing": "-0.03em"
+      },
+      "h1": {
+        "fontFamily": "display",
+        "fontSize": "clamp(1.75rem, 3.2vw, 2.75rem)",
+        "fontWeight": 800,
+        "lineHeight": 1.1,
+        "letterSpacing": "-0.025em"
+      },
+      "h2": {
+        "fontFamily": "display",
+        "fontSize": "clamp(1.375rem, 2.2vw, 1.875rem)",
+        "fontWeight": 700,
+        "lineHeight": 1.18,
+        "letterSpacing": "-0.02em"
+      },
+      "h3": {
+        "fontFamily": "sans",
+        "fontSize": "1.125rem",
+        "fontWeight": 700,
+        "lineHeight": 1.3,
+        "letterSpacing": "-0.01em"
+      },
+      "editorialAccent": {
+        "fontFamily": "editorialSerif",
+        "fontStyle": "italic",
+        "fontSize": "clamp(1.0625rem, 1.6vw, 1.375rem)",
+        "fontWeight": 500,
+        "lineHeight": 1.45
+      },
+      "body": {
+        "fontFamily": "sans",
+        "fontSize": "1rem",
+        "fontWeight": 400,
+        "lineHeight": 1.6
+      },
+      "bodySmall": {
+        "fontFamily": "sans",
+        "fontSize": "0.875rem",
+        "fontWeight": 500,
+        "lineHeight": 1.5
+      },
+      "kicker": {
+        "fontFamily": "mono",
+        "fontSize": "0.75rem",
+        "fontWeight": 700,
+        "lineHeight": 1.2,
+        "letterSpacing": "0.12em",
+        "textTransform": "uppercase"
+      },
+      "monoBadge": {
+        "fontFamily": "mono",
+        "fontSize": "0.75rem",
+        "fontWeight": 700,
+        "lineHeight": 1,
+        "letterSpacing": "0.06em"
+      }
+    }
+  },
+  "contrastAndAccessibility": {
+    "verifiedRatiosWCAG21": {
+      "pureWhiteOnDarkCanvas": { "fg": "#FFFFFF", "bg": "#120914", "ratio": "19.54:1", "level": "AAA" },
+      "secondaryInkOnDarkCanvas": { "fg": "#DDD2E0", "bg": "#120914", "ratio": "13.37:1", "level": "AAA" },
+      "mutedInkOnDarkCanvas": { "fg": "#A896AE", "bg": "#120914", "ratio": "7.11:1", "level": "AAA" },
+      "pureWhiteOnMagentaPrimary": { "fg": "#FFFFFF", "bg": "#E00064", "ratio": "4.82:1", "level": "AA" },
+      "magentaAccessibleOnDarkCanvas": { "fg": "#FF4D94", "bg": "#120914", "ratio": "6.27:1", "level": "AA" },
+      "magentaPrimaryOnDarkCanvas": { "fg": "#E00064", "bg": "#120914", "ratio": "4.05:1", "level": "AA-Large" },
+      "magentaPrimaryOnPureWhite": { "fg": "#E00064", "bg": "#FFFFFF", "ratio": "4.82:1", "level": "AA" },
+      "darkCanvasOnLightCanvas": { "fg": "#120914", "bg": "#FDFBFD", "ratio": "18.97:1", "level": "AAA" },
+      "informaticaCyanOnDarkCanvas": { "fg": "#00D2FF", "bg": "#120914", "ratio": "10.85:1", "level": "AAA" },
+      "darkInkOnInformaticaCyan": { "fg": "#120914", "bg": "#00D2FF", "ratio": "10.85:1", "level": "AAA" },
+      "gastronomiaAmberOnDarkCanvas": { "fg": "#FF9F1C", "bg": "#120914", "ratio": "9.52:1", "level": "AAA" },
+      "darkInkOnGastronomiaAmber": { "fg": "#120914", "bg": "#FF9F1C", "ratio": "9.52:1", "level": "AAA" }
+    },
+    "mandatoryRules": [
+      "Em botões sólidos #E00064, utilizar exclusivamente texto #FFFFFF em peso >= 600.",
+      "Sobre o fundo editorial escuro #120914, reservar #E00064 para superfícies preenchidas, bordas, barras, ícones e títulos grandes (>= 18px bold); para links e texto pequeno magenta sobre #120914, usar #FF4D94 (6.27:1 AA).",
+      "Em badges sólidos de curso (#00D2FF ou #FF9F1C), usar exclusivamente texto escuro #120914 (AAA >= 9.5:1) — nunca texto branco sobre ciano ou âmbar.",
+      "Manter focus-visible explícito de 2px solid #FF4D94 com offset de 2px em elementos interativos."
+    ]
+  },
+  "hierarchyAndLayout": {
+    "spacingScalePx": [4, 8, 12, 16, 24, 32, 48, 64, 96],
+    "radii": {
+      "xs": "6px",
+      "sm": "10px",
+      "md": "16px",
+      "lg": "24px",
+      "pill": "9999px"
+    },
+    "shadows": {
+      "card": "0 14px 36px rgba(6, 2, 8, 0.45)",
+      "magentaGlow": "0 10px 30px rgba(224, 0, 100, 0.36)",
+      "elevated": "0 20px 52px rgba(6, 2, 8, 0.62)"
+    },
+    "editorialPattern": {
+      "masthead": "Barra superior escura translúcida (#120914 com blur) ancorada à esquerda pelo logo-baixinha-news.png (altura 32–40px), selo mono 'EDIÇÃO ESPECIAL · IFRN TOUROS 2027.1' e indicador pulsante #E00064.",
+      "sectionHeader": "Filete vertical 4px #E00064 + kicker Space Mono caixa alta (#FF4D94) + manchete Syne 800 (#FFFFFF) + linha fina opcional em Newsreader itálico (#DDD2E0).",
+      "courseCards": "Cards em #1B0F1F com borda 1px #3D2446; ao selecionar Informática ou Gastronomia, ativar acento de borda e emblema correspondente (#00D2FF ou #FF9F1C) sem jamais perder o magenta #E00064 como fio condutor da redação."
+    }
+  }
+}

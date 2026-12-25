@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#E00064" />
+  <title>Baixinha News • Portal dos Calouros IFRN Campus Touros 2027.1</title>
+  <meta
+    name="description"
+    content="Portal oficial do Baixinha News para os 53 calouros pioneiros do IFRN Campus Touros 2027.1 (Matutino): 30 aprovados em Informática para Internet e 23 em Gastronomia. Valide sua vaga, acompanhe a pré-matrícula Gov.br (07 a 12/01/2027) e descubra seu arquétipo com os oráculos Pythos e Chef Brasa."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Baixinha News • Portal dos Calouros IFRN Campus Touros 2027.1" />
+  <meta
+    property="og:description"
+    content="Edição histórica da 1ª turma pioneira do IFRN Campus Touros: Informática para Internet (30 aprovados) e Gastronomia (23 aprovados). Consulta oficial, checklist Gov.br e Quiz dos Oráculos."
+  />
+  <meta property="og:image" content="/assets/logo-baixinha-news.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css?v=202720" />
+</head>
+<body data-page="hub" data-course="all" class="theme-hub">
+  <!-- Faixa editorial de plantão Baixinha News -->
+  <div class="bn-breaking-bar" role="region" aria-label="Plantão de avisos 2027.1">
+    <div class="bn-breaking-inner">
+      <span class="breaking-pill">
+        <span class="breaking-dot" aria-hidden="true"></span>
+        PLANTÃO TOUROS 2027.1
+      </span>
+      <p class="breaking-text" id="notice-banner">
+        PRÉ-MATRÍCULA ONLINE VIA GOV.BR: 07 a 12/01/2027 (até 23h59) • Correção de pendências: 13/01/2027 • Vagas remanescentes: a partir de 14/01/2027 (Edital nº 42/2026-PROEN/IFRN).
+      </p>
+    </div>
+  </div>
+
+  <!-- Navegação Principal Baixinha News -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand" aria-label="Baixinha News — Portal dos Calouros IFRN Campus Touros 2027.1">
+        <img
+          src="/assets/logo-baixinha-news.png"
+          alt="Baixinha News"
+          class="brand-logo-img"
+          width="156"
+          height="39"
+        />
+        <span class="brand-edition">IFRN TOUROS <strong>2027.1</strong></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-links"
+        aria-label="Abrir menu de navegação"
+      >
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+        <a href="/" class="nav-link-active" aria-current="page">Hub Touros</a>
+        <a href="/informatica">Informática</a>
+        <a href="/gastronomia">Gastronomia</a>
+        <a href="/quiz">Quiz Oráculos</a>
+        <a href="/admin" class="nav-admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="page-wrap">
+    <!-- BLOCO 1: HERO EDITORIAL BAIXINHA NEWS + CARD DA EDIÇÃO -->
+    <section class="hero-editorial" aria-labelledby="hero-title">
+      <div class="hero-main">
+        <span class="pixel-tag tag-magenta" id="hero-badge">
+          EDIÇÃO HISTÓRICA • 1ª TURMA PIONEIRA 2027.1 • IFRN CAMPUS TOUROS
+        </span>
+
+        <div class="hero-lockup">
+          <h1 class="hero-display" id="hero-title">BEM-VINDOS A TOUROS!</h1>
+          <p class="hero-script" id="hero-script">pioneiros 2027.1!</p>
+        </div>
+
+        <p class="hero-sub" id="hero-subtitle">
+          O <strong>Baixinha News</strong> celebra os <strong>53 aprovados</strong> que vão inaugurar o
+          <strong>IFRN Campus Touros</strong> — 30 em <strong>Informática para Internet</strong> e 23 em
+          <strong>Gastronomia</strong> (turno Matutino). Valide sua vaga, organize sua pré-matrícula online
+          e descubra seu arquétipo oficial!
+        </p>
+
+        <div class="hero-actions">
+          <a href="#consulta" class="btn btn-primary">CONFERIR MINHA APROVAÇÃO →</a>
+          <a href="/quiz" class="btn btn-ghost">FAZER QUIZ DOS ORÁCULOS</a>
+        </div>
+      </div>
+
+      <aside class="hero-edition-card" aria-label="Resumo oficial da edição 2027.1">
+        <div class="edition-card-head">
+          <img
+            src="/assets/logo-baixinha-x.png"
+            alt="Selo Baixinha News"
+            class="edition-mark-img"
+            width="52"
+            height="52"
+          />
+          <div>
+            <span class="mono-step">EDIÇÃO ESPECIAL • PORTARIA MEC Nº 267/2026</span>
+            <h2>1ª Geração Campus Touros</h2>
+          </div>
+        </div>
+
+        <div class="edition-stats" aria-label="Números oficiais de aprovados">
+          <div class="edition-stat edition-stat-total">
+            <strong id="stat-total">53</strong>
+            <span>Aprovados Pioneiros</span>
+          </div>
+          <div class="edition-stat edition-stat-info">
+            <strong id="stat-info">30</strong>
+            <span>Informática</span>
+          </div>
+          <div class="edition-stat edition-stat-gastro">
+            <strong id="stat-gastro">23</strong>
+            <span>Gastronomia</span>
+          </div>
+        </div>
+
+        <div class="edition-calendar">
+          <span class="pixel-tag tag-outline">PRÉ-MATRÍCULA ONLINE</span>
+          <strong class="edition-dates">07 a 12/01/2027 • Gov.br</strong>
+          <p class="edition-note">
+            Correção de pendências: <strong>13/01/2027</strong> • Lista de espera a partir de <strong>14/01/2027</strong>.
+          </p>
+          <p class="edition-address" id="campus-address-note">
+            Sede Provisória: Av. 27 de Março — Touros/RN (Matutino)
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- BLOCO 2: TELÃO ANIMADO DOS 53 APROVADOS -->
+    <section class="telao-panel" aria-label="Telão oficial dos aprovados 2027.1">
+      <div class="telao-header">
+        <span class="pixel-tag tag-gold-small">TELÃO OFICIAL • CAMPUS TOUROS 2027.1</span>
+        <span class="telao-status" id="telao-status">CARREGANDO 53 PIONEIROS...</span>
+      </div>
+      <div class="telao-viewport">
+        <div class="telao-track" id="telao-track"></div>
+      </div>
+    </section>
+
+    <!-- BLOCO 3: VITRINE DOS 2 CURSOS PIONEIROS -->
+    <section class="courses-showcase" aria-labelledby="courses-heading">
+      <div class="section-head">
+        <span class="pixel-tag tag-magenta">TÉCNICO INTEGRADO • TURNO MATUTINO</span>
+        <h2 id="courses-heading">CONHEÇA OS DOIS CURSOS PIONEIROS</h2>
+        <p>
+          Cada curso tem sua própria página exclusiva com lista de aprovados, trilha do 1º ao 4º ano,
+          FAQ dedicado, 12 arquétipos em pixel art e seu próprio Oráculo oficial.
+        </p>
+      </div>
+
+      <div class="courses-grid">
+        <!-- Card Curso 1: Informática para Internet -->
+        <article class="course-card course-card-info">
+          <div class="course-card-top">
+            <img
+              src="/assets/emblema-informatica.svg"
+              alt="Emblema Informática para Internet — IFRN Campus Touros"
+              class="course-emblem"
+              width="72"
+              height="72"
+            />
+            <div class="course-card-meta">
+              <span class="course-pill course-pill-info">30 APROVADOS • MATUTINO</span>
+              <h3>Informática para Internet</h3>
+            </div>
+          </div>
+
+          <p class="course-card-desc">
+            Da lógica de programação ao desenvolvimento full-stack: sites modernos, UX/UI, JavaScript,
+            bancos de dados, APIs, segurança web e apps construídos do zero no Litoral Norte.
+          </p>
+
+          <div class="course-oracle-strip">
+            <img
+              src="/assets/avatars/info/pythos_anim.gif"
+              alt="Pythos, o Oráculo de Informática para Internet"
+              class="oracle-strip-gif"
+              width="58"
+              height="58"
+              loading="lazy"
+            />
+            <div>
+              <span class="mono-mini">ORÁCULO OFICIAL DO CURSO</span>
+              <strong>Pythos, o Oráculo</strong>
+              <p>12 perguntas psicológicas e 12 arquétipos 8-bit originais.</p>
+            </div>
+          </div>
+
+          <div class="course-card-actions">
+            <a href="/informatica" class="btn btn-info">ENTRAR EM INFORMÁTICA →</a>
+            <a href="/quiz?curso=informatica" class="btn btn-ghost-sm">Quiz do Pythos</a>
+          </div>
+        </article>
+
+        <!-- Card Curso 2: Gastronomia -->
+        <article class="course-card course-card-gastro">
+          <div class="course-card-top">
+            <img
+              src="/assets/emblema-gastronomia.svg"
+              alt="Emblema Gastronomia — IFRN Campus Touros"
+              class="course-emblem"
+              width="72"
+              height="72"
+            />
+            <div class="course-card-meta">
+              <span class="course-pill course-pill-gastro">23 APROVADOS • MATUTINO</span>
+              <h3>Gastronomia</h3>
+            </div>
+          </div>
+
+          <p class="course-card-desc">
+            Técnica, ciência dos alimentos e orgulho potiguar: bases de cozinha, panificação artesanal,
+            confeitaria, cozinha regional e internacional, eventos e empreendedorismo na Esquina do Brasil.
+          </p>
+
+          <div class="course-oracle-strip">
+            <img
+              src="/assets/avatars/gastro/chef_brasa_anim.gif"
+              alt="Chef Brasa, o Oráculo de Gastronomia"
+              class="oracle-strip-gif"
+              width="58"
+              height="58"
+              loading="lazy"
+            />
+            <div>
+              <span class="mono-mini">ORÁCULO OFICIAL DO CURSO</span>
+              <strong>Chef Brasa</strong>
+              <p>12 perguntas no caldeirão cristalino e 12 arquétipos gastronômicos 8-bit.</p>
+            </div>
+          </div>
+
+          <div class="course-card-actions">
+            <a href="/gastronomia" class="btn btn-gastro">ENTRAR EM GASTRONOMIA →</a>
+            <a href="/quiz?curso=gastronomia" class="btn btn-ghost-sm">Quiz do Chef Brasa</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOCO 4: CONSULTA UNIFICADA + MURAL OFICIAL DOS 53 APROVADOS -->
+    <section id="consulta" class="split-section" aria-labelledby="consulta-heading">
+      <div class="verify-panel" aria-live="polite">
+        <div class="panel-header">
+          <div>
+            <span class="mono-step">[ CONSULTA OFICIAL • EDITAL Nº 42/2026 ]</span>
+            <h2 id="consulta-heading">CONFIRA SUA APROVAÇÃO</h2>
+          </div>
+          <div class="arrow-badge" aria-hidden="true">★</div>
+        </div>
+
+        <form id="verify-form" novalidate>
+          <div class="step-block">
+            <span class="mono-index">[ 01 ]</span>
+            <div class="field-group">
+              <label for="nome">Nome completo (igual ao resultado oficial do IFRN) <span class="req">*</span></label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Ex.: MARIA CLARA DA SILVA"
+                autocomplete="name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="step-block">
+            <span class="mono-index">[ 02 ]</span>
+            <div class="field-group">
+              <label for="inscricao">Nº de inscrição <span class="opt">(opcional, com ou sem hífen)</span></label>
+              <input
+                type="text"
+                id="inscricao"
+                name="inscricao"
+                placeholder="Ex.: 1316561-3"
+                inputmode="text"
+              />
+            </div>
+          </div>
+
+          <div class="step-block">
+            <span class="mono-index">[ 03 ]</span>
+            <div class="field-group">
+              <label for="verify-course">Curso do IFRN Campus Touros</label>
+              <select id="verify-course" name="curso">
+                <option value="all">Todos os cursos (53 aprovados)</option>
+                <option value="informatica">Informática para Internet — Matutino (30)</option>
+                <option value="gastronomia">Gastronomia — Matutino (23)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="error-box" class="alert-error hidden" role="alert"></div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary">
+            <span class="btn-label">VALIDAR MINHA VAGA</span>
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div id="success-card" class="success-card hidden">
+          <div class="success-badges">
+            <span class="pixel-tag tag-magenta">VAGA CONFIRMADA • 2027.1</span>
+            <span class="course-badge" id="approved-course-badge">Informática</span>
+            <span class="quota-badge" id="approved-quota-badge">AC</span>
+          </div>
+          <h3>Parabéns, <span id="approved-name"></span>!</h3>
+          <p class="success-msg" id="approved-details">
+            Seu nome está confirmado na lista oficial da 1ª turma pioneira do IFRN Campus Touros 2027.1 (Matutino).
+          </p>
+          <div class="success-actions">
+            <a href="/quiz" id="success-quiz-link" class="btn btn-primary">DESCOBRIR MEU ARQUÉTIPO →</a>
+            <button type="button" id="reset-verify-btn" class="btn btn-outline-dark">CONSULTAR OUTRO NOME</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MURAL DOS 53 APROVADOS COM FILTRO DE CURSO + COTA -->
+      <div id="mural-aprovados" class="mural-panel">
+        <div class="mural-top">
+          <div>
+            <span class="mono-step">[ 53 APROVADOS • INFORMÁTICA &amp; GASTRONOMIA ]</span>
+            <h2>MURAL OFICIAL DOS APROVADOS</h2>
+          </div>
+          <span class="count-pill" id="mural-count">53</span>
+        </div>
+
+        <div class="course-filters" id="course-filters" role="tablist" aria-label="Filtrar aprovados por curso"></div>
+        <div class="quota-filters" id="quota-filters" role="tablist" aria-label="Filtrar aprovados por modalidade ou cota"></div>
+
+        <div class="search-box">
+          <input
+            type="search"
+            id="search-approved"
+            placeholder="Buscar seu nome ou de um colega..."
+            aria-label="Filtrar aprovados por nome"
+          />
+        </div>
+        <div class="approved-grid" id="approved-grid"></div>
+      </div>
+    </section>
+
+    <!-- BLOCO 5: CALENDÁRIO & CHECKLIST DE PRÉ-MATRÍCULA -->
+    <section id="matricula" class="card-section" aria-labelledby="matricula-heading">
+      <div class="section-head">
+        <span class="pixel-tag tag-magenta">GUIA OFICIAL • EDITAL Nº 42/2026-PROEN/IFRN</span>
+        <h2 id="matricula-heading">PRÉ-MATRÍCULA ONLINE &amp; CHECKLIST 2027.1</h2>
+        <p>
+          A pré-matrícula é 100% digital via conta <strong>Gov.br</strong> em nome do próprio estudante aprovado,
+          de <strong>07 a 12/01/2027 (até 23h59)</strong>. Acompanhe o cronograma e marque cada documento já separado.
+        </p>
+      </div>
+
+      <div class="timeline-grid" id="timeline-grid" aria-label="Cronograma de pré-matrícula 2027.1"></div>
+
+      <div class="dark-card">
+        <div class="checklist-head">
+          <div>
+            <span class="pixel-tag tag-gold-small">CHECKLIST DO CALOURO • ARQUIVOS ATÉ 5 MB</span>
+            <h3>Organize sua Pré-Matrícula no Gov.br</h3>
+          </div>
+          <span class="mono-mini" id="checklist-progress">0/7</span>
+        </div>
+        <p class="muted-small">Marque o que você já providenciou (seu progresso fica salvo automaticamente neste aparelho).</p>
+        <ul class="checklist" id="matricula-checklist"></ul>
+        <div class="checklist-actions">
+          <a
+            id="link-govbr"
+            href="https://www.gov.br/pt-br/orgaos/instituto-federal-de-educacao-ciencia-e-tecnologia-do-rio-grande-do-norte"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            ACESSAR PORTAL GOV.BR PARA PRÉ-MATRÍCULA →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCO 6: REDE DE APOIO & APADRINHAMENTO -->
+    <section id="apoio" class="card-section" aria-labelledby="apoio-heading">
+      <div class="commission-head">
+        <div class="section-head">
+          <span class="pixel-tag tag-magenta">1ª TURMA PIONEIRA • SEM VETERANOS NO CAMPUS</span>
+          <h2 id="apoio-heading">REDE DE APOIO &amp; APADRINHAMENTO</h2>
+          <p>
+            O <strong>IFRN Campus Touros</strong> está sendo inaugurado com vocês — por isso ainda não há veteranos
+            estudando no campus! Para ninguém chegar sozinho, o <strong>Baixinha News</strong>, a
+            <strong>Diretoria de Implantação (DIMP/TOU)</strong> e <strong>Padrinhos de Tecnologia</strong> da rede IFRN
+            (com mentoria voluntária de veteranos de campi parceiros do RN) se uniram para apadrinhar e guiar a 1ª geração.
+          </p>
+        </div>
+        <button type="button" id="toggle-commission-view" class="btn btn-ghost-sm">VER TODOS EM GRADE</button>
+      </div>
+
+      <div class="commission-viewport" id="commission-viewport">
+        <div class="commission-track" id="commission-track"></div>
+      </div>
+    </section>
+
+    <!-- BLOCO 7: MURAL UNIFICADO DA 1ª TURMA PIONEIRA -->
+    <section id="mural-turma" class="card-section" aria-labelledby="mural-turma-heading">
+      <div class="section-head">
+        <span class="pixel-tag tag-magenta">COMUNIDADE PIONEIRA 2027.1</span>
+        <h2 id="mural-turma-heading">MURAL DA 1ª TURMA PIONEIRA</h2>
+        <p>
+          Veja os calouros de <strong>Informática para Internet</strong> e <strong>Gastronomia</strong> que já
+          revelaram seu arquétipo com o Pythos e o Chef Brasa e deixaram um recado para os futuros colegas.
+        </p>
+      </div>
+
+      <div class="wall-header wall-header-hub">
+        <div class="course-filters" id="profiles-course-filter" role="tablist" aria-label="Filtrar mural de calouros por curso"></div>
+        <span class="mono-mini" id="profiles-count">0 calouros</span>
+      </div>
+
+      <div class="profiles-list" id="profiles-list"></div>
+
+      <div class="wall-cta-bar">
+        <a href="/quiz" class="btn btn-primary">FAZER QUIZ DOS ORÁCULOS &amp; ENTRAR NO MURAL →</a>
+      </div>
+    </section>
+
+    <!-- RODAPÉ BAIXINHA NEWS -->
+    <footer class="footer-bar">
+      <div class="footer-left">
+        <img
+          src="/assets/logo-baixinha-x.png"
+          alt="Baixinha News"
+          class="footer-mark-img"
+          width="32"
+          height="32"
+          loading="lazy"
+        />
+        <div>
+          <strong>BAIXINHA NEWS • IFRN CAMPUS TOUROS 2027.1</strong>
+          <span class="footer-sub">Sede Provisória: Av. 27 de Março — Touros/RN • CEP 59584-000</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a id="link-ifrn" href="https://portal.ifrn.edu.br" target="_blank" rel="noopener noreferrer">Portal IFRN</a>
+        <a id="link-funcern" href="https://inscricoes.funcern.org" target="_blank" rel="noopener noreferrer">FUNCERN</a>
+        <a id="link-insta" href="https://instagram.com/baixinhanews" target="_blank" rel="noopener noreferrer">@baixinhanews</a>
+        <a id="link-campus-email" href="mailto:gabin.tou@ifrn.edu.br">gabin.tou@ifrn.edu.br</a>
+        <a href="/admin">Painel Admin</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/pythos.js?v=202720"></script>
+  <script src="/characters.js?v=202720"></script>
+  <script src="/app.js?v=202720"></script>
+</body>
+</html>
