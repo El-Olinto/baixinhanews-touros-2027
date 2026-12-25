@@ -527,6 +527,7 @@ div[id] {
   font-weight: 700;
   color: var(--magenta);
   padding-top: 30px;
+  white-space: nowrap;
 }
 
 .muted-small {
@@ -1332,7 +1333,7 @@ div[id] {
 
 .step-block {
   display: grid;
-  grid-template-columns: 40px 1fr;
+  grid-template-columns: 62px 1fr;
   gap: 10px;
   margin-bottom: 16px;
 }
