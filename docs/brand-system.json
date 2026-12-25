@@ -111,15 +111,15 @@
     }
   },
   "typography": {
-    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap",
     "families": {
-      "display": "'Syne', 'Plus Jakarta Sans', system-ui, sans-serif",
+      "display": "'Montserrat', 'Plus Jakarta Sans', system-ui, sans-serif",
       "sans": "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
       "editorialSerif": "'Newsreader', Georgia, serif",
       "mono": "'Space Mono', ui-monospace, SFMono-Regular, monospace"
     },
     "rationale": {
-      "display": "Syne entrega impacto de manchete jovem contemporânea e presença arquitetônica que dialoga com a tipografia modular geométrica de 'baixinha'.",
+      "display": "Montserrat (Bold/ExtraBold/Black) garante máxima legibilidade em manchetes e mobile, alinhada à identidade visual e aos vídeos do Baixinha News.",
       "sans": "Plus Jakarta Sans garante leitura limpa e moderna em listas de aprovados, cards de perfil, filtros e formulários.",
       "editorialSerif": "Newsreader itálico presta homenagem direta à palavra serifada 'news' do logotipo oficial, ideal para citações, linha fina e subtítulos jornalísticos.",
       "mono": "Space Mono assina a estética de redação ao vivo: edição 2027.1, badges de turno, contadores e tags técnicas."
@@ -227,7 +227,7 @@
     },
     "editorialPattern": {
       "masthead": "Barra superior escura translúcida (#120914 com blur) ancorada à esquerda pelo logo-baixinha-news.png (altura 32–40px), selo mono 'EDIÇÃO ESPECIAL · IFRN TOUROS 2027.1' e indicador pulsante #E00064.",
-      "sectionHeader": "Filete vertical 4px #E00064 + kicker Space Mono caixa alta (#FF4D94) + manchete Syne 800 (#FFFFFF) + linha fina opcional em Newsreader itálico (#DDD2E0).",
+      "sectionHeader": "Filete vertical 4px #E00064 + kicker Space Mono caixa alta (#FF4D94) + manchete Montserrat 800/900 (#FFFFFF) + linha fina opcional em Newsreader itálico (#DDD2E0).",
       "courseCards": "Cards em #1B0F1F com borda 1px #3D2446; ao selecionar Informática ou Gastronomia, ativar acento de borda e emblema correspondente (#00D2FF ou #FF9F1C) sem jamais perder o magenta #E00064 como fio condutor da redação."
     }
   }

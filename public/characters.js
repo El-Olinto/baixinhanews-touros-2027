@@ -275,7 +275,7 @@
     } else {
       ctx.textAlign = 'left';
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 38px "Syne", "Plus Jakarta Sans", sans-serif';
+      ctx.font = '800 38px "Montserrat", "Plus Jakarta Sans", sans-serif';
       ctx.fillText('baixinha news', 48, 72);
     }
 
@@ -382,7 +382,7 @@
       : safeProfile.nome || 'Calouro(a) 2027.1';
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 38px "Syne", "Plus Jakarta Sans", sans-serif';
+    ctx.font = '800 38px "Montserrat", "Plus Jakarta Sans", sans-serif';
     const nameLines = clampLines(ctx, wrapText(ctx, rawDisplayName.toUpperCase(), W - 120), 2, W - 120);
     let y = codeY + 86;
     for (const line of nameLines) {
@@ -398,7 +398,7 @@
 
     // 7. Título do Arquétipo
     ctx.fillStyle = ACCENT;
-    ctx.font = '800 44px "Syne", "Plus Jakarta Sans", sans-serif';
+    ctx.font = '800 44px "Montserrat", "Plus Jakarta Sans", sans-serif';
     const titleText = safePers.title || safeProfile.personalidade || 'Pioneiro(a) de Touros';
     const titleLines = clampLines(ctx, wrapText(ctx, titleText, W - 110), 2, W - 110);
     for (const line of titleLines) {
