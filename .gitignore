@@ -6,3 +6,4 @@ __pycache__/
 video-boas-vindas/build/
 video-boas-vindas/keyframes/
 video-boas-vindas/output/*.mp4
+vendor/

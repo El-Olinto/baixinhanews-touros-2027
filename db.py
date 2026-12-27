@@ -7,7 +7,6 @@ Multi-course architecture for IFRN Campus Touros 2027.1 (Baixinha News):
 import hashlib
 import json
 import os
-import sqlite3
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -17,15 +16,20 @@ DOCS_DIR = BASE_DIR / "docs"
 DATA_DIR = BASE_DIR / "data"
 SQLITE_PATH = DATA_DIR / "local.db"
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+FIRESTORE_DATABASE = os.getenv("FIRESTORE_DATABASE", "").strip()
+FIRESTORE_PROJECT = os.getenv("FIRESTORE_PROJECT", os.getenv("GOOGLE_CLOUD_PROJECT", "")).strip()
 
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
 USE_POSTGRES = bool(DATABASE_URL)
+USE_FIRESTORE = bool(FIRESTORE_DATABASE) and not USE_POSTGRES
 
 if USE_POSTGRES:
     import psycopg2
     import psycopg2.extras
+elif not USE_FIRESTORE:
+    import sqlite3
 
 
 COTA_LABELS = {
@@ -980,3 +984,46 @@ def delete_commission_member(member_id: int) -> bool:
         return cur.rowcount > 0
     finally:
         conn.close()
+
+
+if USE_FIRESTORE:
+    from firestore_db import FirestoreStore
+
+    _fs_store = FirestoreStore(
+        project=FIRESTORE_PROJECT or None,
+        database=FIRESTORE_DATABASE,
+        helpers={
+            "DEFAULT_SETTINGS": DEFAULT_SETTINGS,
+            "COURSE_META": COURSE_META,
+            "_load_default_faq": _load_default_faq,
+            "_load_seed_records": _load_seed_records,
+            "_load_default_commission": _load_default_commission,
+            "normalize_name": normalize_name,
+            "normalize_inscricao": normalize_inscricao,
+            "normalize_course": normalize_course,
+            "normalize_scope": normalize_scope,
+            "_filter_course": _filter_course,
+            "sha256_hex": sha256_hex,
+            "_format_student_row": _format_student_row,
+        },
+    )
+    init_db = _fs_store.init_db
+    get_settings = _fs_store.get_settings
+    update_settings = _fs_store.update_settings
+    list_faq = _fs_store.list_faq
+    create_faq = _fs_store.create_faq
+    update_faq = _fs_store.update_faq
+    delete_faq = _fs_store.delete_faq
+    list_approved_students = _fs_store.list_approved_students
+    verify_approved_student = _fs_store.verify_approved_student
+    add_approved_student = _fs_store.add_approved_student
+    delete_approved_student = _fs_store.delete_approved_student
+    create_profile = _fs_store.create_profile
+    list_profiles = _fs_store.list_profiles
+    set_profile_approved = _fs_store.set_profile_approved
+    delete_profile = _fs_store.delete_profile
+    list_commission = _fs_store.list_commission
+    create_commission_member = _fs_store.create_commission_member
+    update_commission_member = _fs_store.update_commission_member
+    delete_commission_member = _fs_store.delete_commission_member
+
