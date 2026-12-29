@@ -159,19 +159,234 @@
     };
   }
 
+  function isSettingTrue(val, fallback = true) {
+    if (val === undefined || val === null || val === '') return fallback;
+    return String(val).toLowerCase() === 'true' || val === true || val === '1';
+  }
+
+  function applyThemeColors(s) {
+    if (!s) return;
+    const root = document.documentElement.style;
+    const isHex = (v) => /^#[0-9a-fA-F]{6}$/.test(String(v || '').trim());
+    if (isHex(s.theme_magenta)) {
+      root.setProperty('--magenta', s.theme_magenta);
+      if (state.page === 'hub') root.setProperty('--course-accent', s.theme_magenta);
+    }
+    if (isHex(s.theme_info)) {
+      root.setProperty('--accent-info', s.theme_info);
+      if (state.pageCourse === 'informatica') root.setProperty('--course-accent', s.theme_info);
+    }
+    if (isHex(s.theme_gastro)) {
+      root.setProperty('--accent-gastro', s.theme_gastro);
+      if (state.pageCourse === 'gastronomia') root.setProperty('--course-accent', s.theme_gastro);
+    }
+  }
+
+  function applyMaintenanceMode(s) {
+    const existing = document.getElementById('maintenance-overlay');
+    if (!isSettingTrue(s?.maintenance_mode, false)) {
+      existing?.remove();
+      return;
+    }
+    if (existing) return;
+    const overlay = document.createElement('div');
+    overlay.id = 'maintenance-overlay';
+    overlay.className = 'maintenance-overlay';
+    overlay.innerHTML = `
+      <div class="maintenance-card">
+        <span class="pixel-tag tag-magenta">REDAÇÃO BAIXINHA NEWS</span>
+        <h1>${escapeHtml(s.maintenance_title || 'Portal em Atualização')}</h1>
+        <p class="muted-small">${escapeHtml(s.maintenance_message || 'Voltamos em instantes!')}</p>
+        <a href="/admin" class="btn btn-ghost-sm">Acesso da Redação →</a>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+  }
+
+  function applyFeatureFlags(s) {
+    if (!s) return;
+    const bar = document.querySelector('.bn-breaking-bar');
+    if (bar) bar.classList.toggle('hidden', !isSettingTrue(s.show_breaking_bar, true));
+
+    const telao = document.querySelector('.telao-panel');
+    if (telao && state.page === 'hub') telao.classList.toggle('hidden', !isSettingTrue(s.show_telao, true));
+
+    const videoStrip = document.querySelector('[data-hub-open="boas-vindas"]');
+    if (videoStrip) videoStrip.classList.toggle('hidden', !isSettingTrue(s.show_video, true));
+
+    const hubCardMap = {
+      consulta: 'show_consulta',
+      cursos: 'show_cursos',
+      matricula: 'show_matricula',
+      apoio: 'show_apoio',
+      'mural-turma': 'show_mural_turma',
+    };
+    Object.entries(hubCardMap).forEach(([key, flag]) => {
+      const btn = document.querySelector(`[data-hub-open="${key}"]`);
+      if (btn) btn.classList.toggle('hidden', !isSettingTrue(s[flag], true));
+    });
+
+    if (state.page === 'quiz' && !isSettingTrue(s.quiz_enabled, true)) {
+      const form = document.getElementById('profile-form');
+      if (form && !document.getElementById('quiz-paused-notice')) {
+        const paused = document.createElement('div');
+        paused.id = 'quiz-paused-notice';
+        paused.className = 'quiz-paused-card';
+        paused.innerHTML = `<p>${escapeHtml(s.quiz_paused_message || 'O Quiz dos Oráculos está pausado temporariamente.')}</p><a href="/" class="btn btn-ghost-sm" style="margin-top:12px;">← Voltar ao Hub</a>`;
+        form.classList.add('hidden');
+        form.parentNode?.insertBefore(paused, form);
+      }
+    }
+  }
+
+  function renderNotices(notices) {
+    const mount = document.getElementById('site-notices-mount');
+    if (!mount) return;
+    const list = Array.isArray(notices) ? notices : [];
+    if (!list.length) {
+      mount.classList.add('hidden');
+      mount.innerHTML = '';
+      return;
+    }
+    const kindLabels = {
+      info: 'AVISO',
+      alerta: 'URGENTE',
+      edital: 'EDITAL',
+      link: 'LINK',
+      whatsapp: 'WHATSAPP',
+    };
+    mount.classList.remove('hidden');
+    mount.innerHTML = list
+      .map(
+        (n) => `
+        <article class="site-notice-card kind-${escapeHtml(n.kind || 'info')}">
+          <div class="site-notice-copy">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="notice-chip kind-${escapeHtml(n.kind || 'info')}">${escapeHtml(kindLabels[n.kind] || 'AVISO')}</span>
+              ${n.pinned ? '<span class="mono-mini" style="color:#FF9F1C;">📌 FIXADO</span>' : ''}
+              <strong>${escapeHtml(n.title)}</strong>
+            </div>
+            ${n.body ? `<p>${escapeHtml(n.body)}</p>` : ''}
+          </div>
+          ${
+            n.link_url
+              ? `<a href="${escapeHtml(n.link_url)}" target="${n.link_url.startsWith('/') ? '_self' : '_blank'}" rel="noopener noreferrer" class="btn btn-sm ${n.kind === 'whatsapp' ? 'whatsapp-group-btn' : 'btn-primary'}">${escapeHtml(n.link_label || 'Acessar →')}</a>`
+              : ''
+          }
+        </article>
+      `
+      )
+      .join('');
+  }
+
+  function renderVideoHighlights(items) {
+    const ul = document.getElementById('video-highlights-list');
+    if (!ul || !Array.isArray(items) || !items.length) return;
+    ul.innerHTML = items.map((line) => `<li>${escapeHtml(line)}</li>`).join('');
+  }
+
+  function renderCourseDynamicCopy(courses) {
+    if (!courses) return;
+    const info = courses.informatica || {};
+    const gastro = courses.gastronomia || {};
+
+    if (state.page === 'hub') {
+      if (info.label) setText('hub-info-title', info.label);
+      if (info.cardDesc) setText('hub-info-desc', info.cardDesc);
+      setText('hub-info-pill', `${info.approvedCount ?? 0} APROVADOS • ${(info.turno || 'Matutino').toUpperCase()}`);
+      if (gastro.label) setText('hub-gastro-title', gastro.label);
+      if (gastro.cardDesc) setText('hub-gastro-desc', gastro.cardDesc);
+      setText('hub-gastro-pill', `${gastro.approvedCount ?? 0} APROVADOS • ${(gastro.turno || 'Matutino').toUpperCase()}`);
+
+      const select = document.getElementById('verify-course');
+      if (select) {
+        const total = (info.approvedCount ?? 0) + (gastro.approvedCount ?? 0);
+        const optAll = select.querySelector('option[value="all"]');
+        const optInfo = select.querySelector('option[value="informatica"]');
+        const optGastro = select.querySelector('option[value="gastronomia"]');
+        if (optAll) optAll.textContent = `Todos os cursos (${total} aprovados)`;
+        if (optInfo) optInfo.textContent = `${info.label || 'Informática para Internet'} — ${info.turno || 'Matutino'} (${info.approvedCount ?? 0})`;
+        if (optGastro) optGastro.textContent = `${gastro.label || 'Gastronomia'} — ${gastro.turno || 'Matutino'} (${gastro.approvedCount ?? 0})`;
+      }
+    } else if (state.page === 'course') {
+      const active = courses[state.pageCourse] || {};
+      const otherKey = state.pageCourse === 'gastronomia' ? 'informatica' : 'gastronomia';
+      const other = courses[otherKey] || {};
+      if (active.heroKicker) setText('course-hero-kicker', active.heroKicker);
+      if (active.heroTitle) setText('course-title', active.heroTitle);
+      if (active.heroSubtitle) setText('course-hero-subtitle', active.heroSubtitle);
+      setText('other-course-title', `${other.label || otherKey} • ${other.approvedCount ?? 0} Aprovados & ${other.oracle?.name || 'Oráculo'}`);
+      if (other.bannerDesc) setText('other-course-desc', other.bannerDesc);
+    }
+  }
+
   // --- Settings & Stats ---
   function renderSettings(s) {
     if (!s) return;
+    applyThemeColors(s);
+    applyMaintenanceMode(s);
+    applyFeatureFlags(s);
+
+    if (state.page === 'hub' && s.site_title) document.title = s.site_title;
+    if (state.page === 'hub' && s.site_meta_description) {
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', s.site_meta_description);
+    }
+
+    if (s.breaking_pill_label) {
+      const pill = document.getElementById('breaking-pill-label');
+      if (pill) pill.innerHTML = `<span class="breaking-dot" aria-hidden="true"></span>${escapeHtml(s.breaking_pill_label)}`;
+    }
+
     setText('hero-badge', s.hero_badge);
     setText('hero-title', s.hero_title);
     setText('hero-script', s.hero_script || 'pioneiros 2027.1!');
     setText('hero-subtitle', s.hero_subtitle);
     setText('notice-banner', s.notice_banner);
+    setText('edition-kicker', s.edition_kicker);
+    setText('edition-title', s.edition_title);
+    setText('edition-dates-label', s.edition_dates_label);
+    setText('edition-dates-value', s.edition_dates_value);
+    setText('edition-note', s.edition_note);
+    setText('hub-menu-badge', s.hub_menu_badge);
+    setText('hub-menu-title', s.hub_menu_title);
+    setText('hub-menu-subtitle', s.hub_menu_subtitle);
+    setText('matricula-badge', s.matricula_badge);
+    setText('matricula-title', s.matricula_title);
+    setText('matricula-heading', s.matricula_title);
+    setText('matricula-subtitle', s.matricula_subtitle);
+    setText('checklist-badge', s.checklist_badge);
+    setText('checklist-title', s.checklist_title);
+    setText('apoio-badge', s.apoio_badge);
+    setText('apoio-heading', s.apoio_title);
+    setText('apoio-desc', s.apoio_desc);
+    setText('mural-turma-badge', s.mural_turma_badge);
+    setText('mural-turma-heading', s.mural_turma_title);
+    setText('mural-turma-desc', s.mural_turma_desc);
+
+    setText('video-strip-title', s.welcome_video_strip_title);
+    setText('video-strip-sub', s.welcome_video_strip_sub);
+    setText('video-badge', s.welcome_video_badge);
+    setText('boas-vindas-title', s.welcome_video_title);
     setText('video-title', s.welcome_video_title);
+    setText('video-lead', s.welcome_video_lead);
+    setText('video-text', s.welcome_video_text);
     setText('video-caption', s.welcome_video_caption);
+    const vPlayer = document.getElementById('welcome-video-player');
+    if (vPlayer) {
+      if (s.welcome_video_url && vPlayer.getAttribute('src') !== s.welcome_video_url) {
+        vPlayer.setAttribute('src', s.welcome_video_url);
+      }
+      if (s.welcome_video_poster) vPlayer.setAttribute('poster', s.welcome_video_poster);
+    }
+    const vDl = document.getElementById('video-download-link');
+    if (vDl && s.welcome_video_url) vDl.setAttribute('href', s.welcome_video_url);
+
     setText('campus-email', s.campus_email);
     setText('campus-address', s.campus_address);
     setText('campus-address-note', s.campus_address);
+    setText('footer-brand', s.footer_brand);
+    setText('footer-sub', s.footer_sub);
 
     const setHref = (id, url) => {
       const el = document.getElementById(id);
@@ -181,6 +396,16 @@
     setHref('link-funcern', s.funcern_url);
     setHref('link-insta', s.instagram_url);
     setHref('link-govbr', s.govbr_matricula_url);
+    const waEl = document.getElementById('link-whatsapp');
+    if (waEl) {
+      if (s.whatsapp_group_url) {
+        waEl.href = s.whatsapp_group_url;
+        waEl.textContent = s.whatsapp_group_label || 'WhatsApp Calouros';
+        waEl.classList.remove('hidden');
+      } else {
+        waEl.classList.add('hidden');
+      }
+    }
     if (s.campus_email) {
       const mailEl = document.getElementById('link-campus-email');
       if (mailEl) {
@@ -947,6 +1172,9 @@
     state.psychQuestions = data.psychQuestions || [];
 
     renderSettings(state.settings);
+    renderCourseDynamicCopy(state.courses);
+    renderNotices(data.notices || []);
+    renderVideoHighlights(data.videoHighlights || []);
     renderStats(data);
     renderCourseOraclePreviews();
     renderTelao(state.approvedStudents, state.page === 'hub');
@@ -1168,8 +1396,11 @@
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || 'Erro ao publicar seu perfil.');
 
-      state.profiles.unshift(data.profile);
-      renderProfiles(state.profiles);
+      const isAutoApproved = data.autoApproved !== false;
+      if (isAutoApproved) {
+        state.profiles.unshift(data.profile);
+        renderProfiles(state.profiles);
+      }
 
       const charsApi = getCharsApi();
       if (data.personality && personalityBox) {
@@ -1268,7 +1499,10 @@
       renderPsychQuiz(state.psychQuestions);
 
       if (profileFeedback) {
-        profileFeedback.textContent = 'Card gerado e publicado! Baixe em PNG (Stories) ou PDF para compartilhar com a turma.';
+        profileFeedback.textContent =
+          data.autoApproved === false
+            ? 'Seu card foi gerado! Baixe em PNG ou PDF. Ele entrará no mural assim que a redação aprovar.'
+            : 'Card gerado e publicado! Baixe em PNG (Stories) ou PDF para compartilhar com a turma.';
         profileFeedback.className = 'alert-ok';
       }
     } catch (err) {
@@ -1300,13 +1534,26 @@
     const display = getCourseDisplay(curso);
     const who = profile.apelido ? `${profile.nome} (${profile.apelido})` : profile.nome;
     const emoji = curso === 'gastronomia' ? '🔥🍽️' : '💻⚡';
-    const text =
-      `${emoji} *BAIXINHA NEWS • CALOUROS IFRN CAMPUS TOUROS 2027.1*\n` +
-      `Curso: *${display.label} (1ª Turma Pioneira)*\n` +
-      `Sou *${who}* e ${display.oracleName} revelou meu arquétipo: *${personality.title}* (${personality.affinity || 95}% de afinidade)!\n\n` +
-      `✦ *Luz:* ${personality.luz || personality.study}\n` +
-      (personality.sombra ? `⚑ *Sombra:* ${personality.sombra}\n\n` : '\n') +
-      `E o seu, qual deu? Faz o teste no portal dos Calouros de Touros!`;
+    const shareUrl = state.settings?.share_url || window.location.origin;
+    const sombraBloco = personality.sombra ? `⚑ *Sombra:* ${personality.sombra}\n\n` : '\n';
+    const tpl = state.settings?.share_template;
+    const text = tpl
+      ? tpl
+          .replace(/\{emoji\}/g, emoji)
+          .replace(/\{curso\}/g, display.label)
+          .replace(/\{nome\}/g, who)
+          .replace(/\{oraculo\}/g, display.oracleName)
+          .replace(/\{arquetipo\}/g, personality.title)
+          .replace(/\{afinidade\}/g, String(personality.affinity || 95))
+          .replace(/\{luz\}/g, personality.luz || personality.study || '')
+          .replace(/\{sombra_bloco\}/g, sombraBloco)
+          .replace(/\{url\}/g, shareUrl)
+      : `${emoji} *BAIXINHA NEWS • CALOUROS IFRN CAMPUS TOUROS 2027.1*\n` +
+        `Curso: *${display.label} (1ª Turma Pioneira)*\n` +
+        `Sou *${who}* e ${display.oracleName} revelou meu arquétipo: *${personality.title}* (${personality.affinity || 95}% de afinidade)!\n\n` +
+        `✦ *Luz:* ${personality.luz || personality.study}\n` +
+        sombraBloco +
+        `E o seu, qual deu? Faz o teste no portal dos Calouros de Touros! ${shareUrl}`;
 
     try {
       await navigator.clipboard.writeText(text);

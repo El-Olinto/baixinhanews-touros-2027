@@ -24,13 +24,13 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=202724" />
+  <link rel="stylesheet" href="/styles.css?v=202730" />
 </head>
 <body data-page="course" data-course="gastronomia" class="theme-gastro">
   <!-- Faixa editorial de plantão Baixinha News -->
   <div class="bn-breaking-bar" role="region" aria-label="Plantão de avisos Gastronomia 2027.1">
     <div class="bn-breaking-inner">
-      <span class="breaking-pill">
+      <span class="breaking-pill" id="breaking-pill-label">
         <span class="breaking-dot" aria-hidden="true"></span>
         GASTRONOMIA • TOUROS 2027.1
       </span>
@@ -77,6 +77,7 @@
   </header>
 
   <main id="conteudo-principal" class="page-wrap">
+    <div id="site-notices-mount" class="site-notices-strip hidden" aria-label="Avisos oficiais"></div>
     <!-- HERO DO CURSO: GASTRONOMIA -->
     <section class="course-hero course-hero-gastro" aria-labelledby="course-title">
       <div class="course-hero-main">
@@ -89,13 +90,13 @@
             height="84"
           />
           <div class="course-hero-tags">
-            <span class="pixel-tag tag-gastro">TÉCNICO INTEGRADO • TURNO MATUTINO</span>
+            <span class="pixel-tag tag-gastro" id="course-hero-kicker">TÉCNICO INTEGRADO • TURNO MATUTINO</span>
             <span class="pixel-tag tag-outline" id="approved-badge">23 APROVADOS</span>
           </div>
         </div>
 
         <h1 class="course-hero-title" id="course-title">GASTRONOMIA</h1>
-        <p class="hero-sub">
+        <p class="hero-sub" id="course-hero-subtitle">
           Parabéns à <strong>1ª turma pioneira</strong> de Gastronomia do
           <strong>IFRN Campus Touros 2027.1</strong>! Na Esquina do Brasil, você vai dominar técnicas de cozinha,
           valorizar os sabores potiguares, explorar panificação, confeitaria, eventos e gestão gastronômica desde o zero.
@@ -335,8 +336,8 @@
         />
         <div>
           <span class="mono-step">CONHEÇA A OUTRA TURMA PIONEIRA DE TOUROS</span>
-          <h2>Informática para Internet • 30 Aprovados &amp; Pythos</h2>
-          <p>Veja os 30 aprovados de Informática, a trilha web/mobile de 4 anos e os 12 arquétipos do Oráculo Pythos.</p>
+          <h2 id="other-course-title">Informática para Internet • 30 Aprovados &amp; Pythos</h2>
+          <p id="other-course-desc">Veja os 30 aprovados de Informática, a trilha web/mobile de 4 anos e os 12 arquétipos do Oráculo Pythos.</p>
         </div>
       </div>
       <div class="other-course-actions">
@@ -357,8 +358,8 @@
           loading="lazy"
         />
         <div>
-          <strong>BAIXINHA NEWS • GASTRONOMIA • IFRN TOUROS 2027.1</strong>
-          <span class="footer-sub">Sede Provisória: Av. 27 de Março — Touros/RN • CEP 59584-000</span>
+          <strong id="footer-brand">BAIXINHA NEWS • GASTRONOMIA • IFRN TOUROS 2027.1</strong>
+          <span class="footer-sub" id="footer-sub">Sede Provisória: Av. 27 de Março — Touros/RN • CEP 59584-000</span>
         </div>
       </div>
 
@@ -366,6 +367,7 @@
         <a id="link-ifrn" href="https://portal.ifrn.edu.br" target="_blank" rel="noopener noreferrer">Portal IFRN</a>
         <a id="link-funcern" href="https://inscricoes.funcern.org" target="_blank" rel="noopener noreferrer">FUNCERN</a>
         <a id="link-insta" href="https://instagram.com/baixinhanews" target="_blank" rel="noopener noreferrer">@baixinhanews</a>
+        <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="hidden">WhatsApp Calouros</a>
         <a id="link-campus-email" href="mailto:gabin.tou@ifrn.edu.br">gabin.tou@ifrn.edu.br</a>
         <a href="/admin">Painel Admin</a>
       </div>
@@ -374,6 +376,6 @@
 
   <script src="/pythos.js?v=202721"></script>
   <script src="/characters.js?v=202721"></script>
-  <script src="/app.js?v=202721"></script>
+  <script src="/app.js?v=202730"></script>
 </body>
 </html>

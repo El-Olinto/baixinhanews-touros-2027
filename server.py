@@ -1,25 +1,32 @@
-"""FastAPI server for Portal dos Calouros IFRN Campus Touros 2027.1 • Baixinha News (Render-ready)."""
+"""FastAPI server for Portal dos Calouros IFRN Campus Touros 2027.1 • Baixinha News.
+
+Full dynamic CMS & operations backend: every piece of editorial copy, schedule,
+checklist, notice, course curriculum, oracle speech, quiz question/weight,
+archetype, roster entry, community wall profile, support network member, FAQ,
+theme accent, and feature flag is managed via /admin without developer deploys.
+"""
 import base64
 import hashlib
 import hmac
 import json
 import math
 import os
+import re
 import secrets
 import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import db
 
 BASE_DIR = Path(__file__).resolve().parent
-DOCS_DIR = BASE_DIR / "docs"
 PUBLIC_DIR = BASE_DIR / "public"
 
 
@@ -37,84 +44,50 @@ def _load_dotenv() -> None:
 
 _load_dotenv()
 
-ADMIN_USER = os.getenv("ADMIN_USER", "baixinhanews")
-ADMIN_PASS = os.getenv("ADMIN_PASS", "touros2027")
-SESSION_SECRET = os.getenv("SESSION_SECRET", secrets.token_hex(32))
+ENV_ADMIN_USER = os.getenv("ADMIN_USER", "baixinhanews").strip()
+ENV_ADMIN_PASS = os.getenv("ADMIN_PASS", "")
+_DEFAULT_ADMIN_SALT = "c496e6b00da83533129bc1de5f3f5fc7"
+_DEFAULT_ADMIN_HASH = "74114b68bcc49325379eafbb5b77193d881a6bc6a97199031e58a50a9c88fec1"
+_ENV_SESSION_SECRET = os.getenv("SESSION_SECRET", "").strip()
+SESSION_SECRET_EPHEMERAL = not bool(_ENV_SESSION_SECRET)
+SESSION_SECRET = _ENV_SESSION_SECRET or secrets.token_hex(32)
 COOKIE_NAME = "baixinha_touros_admin"
 SESSION_TTL = 60 * 60 * 12  # 12h
 
+# --- Login Rate Limiter (in-memory sliding window) ---
+_LOGIN_WINDOW_SEC = 300
+_LOGIN_MAX_ATTEMPTS = 8
+_failed_logins: dict[str, deque[float]] = defaultdict(deque)
 
-PSYCH_DIMENSIONS = [
-    {"key": "abertura", "label": "Abertura & Imaginação"},
-    {"key": "conscienciosidade", "label": "Ordem & Rigor"},
-    {"key": "extroversao", "label": "Energia Social"},
-    {"key": "amabilidade", "label": "Empatia & Harmonia"},
-    {"key": "resiliencia", "label": "Controle Emocional"},
-    {"key": "analise", "label": "Pensamento Crítico"},
-]
+# --- Dynamic content cache (short TTL + explicit invalidation on admin edits) ---
+_CONTENT_CACHE_TTL = 15.0
+_content_cache: dict[str, tuple[float, Any]] = {}
 
-
-def _load_json(path: Path) -> dict[str, Any]:
-    if not path.exists():
-        raise RuntimeError(f"Arquivo de conteúdo obrigatório ausente: {path}")
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def _normalize_oracle(curso_key: str, raw_oracle: dict[str, Any]) -> dict[str, Any]:
-    oracle = dict(raw_oracle or {})
-    if curso_key == "informatica":
-        oracle.setdefault("id", "pythos")
-        oracle.setdefault("avatar_key", oracle["id"])
-        oracle.setdefault("name", "Pythos, o Oráculo")
-        oracle.setdefault("title", "Pythos • O Oráculo Digital")
-        oracle.setdefault("badge", "PYTHOS • O ORÁCULO")
-        oracle.setdefault("intro_default", oracle.get("intro", ""))
-        oracle.setdefault("sprite_anim", "/assets/avatars/info/pythos_anim.gif")
-        oracle.setdefault("sprite_static", "/assets/avatars/info/pythos.png")
-    elif curso_key == "gastronomia":
-        moods = oracle.get("moods") if isinstance(oracle.get("moods"), dict) else {}
-        oracle.setdefault("id", oracle.get("avatar_key", "chef_brasa"))
-        oracle.setdefault("avatar_key", oracle["id"])
-        oracle.setdefault("name", "Chef Brasa")
-        oracle.setdefault("title", "Chef Brasa • O Oráculo do Fogo & Sabor")
-        oracle.setdefault("badge", "CHEF BRASA • O ORÁCULO")
-        oracle.setdefault("intro", oracle.get("intro_default", ""))
-        oracle.setdefault("intro_default", oracle.get("intro", ""))
-        oracle.setdefault("thinking_speech", moods.get("thinking", ""))
-        oracle.setdefault("reveal_speech", moods.get("reveal", ""))
-        oracle.setdefault("sprite_anim", "/assets/avatars/gastro/chef_brasa_anim.gif")
-        oracle.setdefault("sprite_static", "/assets/avatars/gastro/chef_brasa.png")
-        oracle.setdefault("cta_badge", "PÁGINA EXCLUSIVA DO QUIZ • 12 PERGUNTAS")
-        oracle.setdefault("cta_title", "Encare o Caldeirão Cristalino do Chef Brasa")
-        oracle.setdefault(
-            "cta_desc",
-            "Responda às 12 perguntas psicológicas do Chef Brasa para revelar seu arquétipo na 1ª turma histórica de Gastronomia do IFRN Campus Touros, ver seu raio-x em 6 dimensões e exportar seu card.",
-        )
-    return oracle
-
-
-BRAND_SYSTEM: dict[str, Any] = _load_json(DOCS_DIR / "brand-system.json")
-INFO_CONTENT: dict[str, Any] = _load_json(DOCS_DIR / "informatica-content.json")
-GASTRO_CONTENT: dict[str, Any] = _load_json(DOCS_DIR / "gastronomia-content.json")
-
-INFO_CONTENT["oracle"] = _normalize_oracle("informatica", INFO_CONTENT.get("oracle", {}))
-GASTRO_CONTENT["oracle"] = _normalize_oracle("gastronomia", GASTRO_CONTENT.get("oracle", {}))
-
-COURSE_CONTENT: dict[str, dict[str, Any]] = {
-    "informatica": INFO_CONTENT,
-    "gastronomia": GASTRO_CONTENT,
+URL_SETTING_KEYS = {
+    "instagram_url",
+    "ifrn_portal_url",
+    "funcern_url",
+    "govbr_matricula_url",
+    "whatsapp_group_url",
+    "share_url",
+    "welcome_video_url",
+    "welcome_video_poster",
 }
-
-TIMELINE_MATRICULA: list[dict[str, Any]] = list(INFO_CONTENT.get("timeline_matricula") or [])
-CHECKLIST_MATRICULA: list[str] = list(INFO_CONTENT.get("checklist_matricula") or [])
-
-_WEIGHT_INDEX_BY_COURSE: dict[str, dict[str, dict[str, dict[str, float]]]] = {
-    curso_key: {
-        q["id"]: {opt["id"]: opt["weights"] for opt in q["options"]}
-        for q in content.get("psych_questions") or []
-    }
-    for curso_key, content in COURSE_CONTENT.items()
+COLOR_SETTING_KEYS = {"theme_magenta", "theme_info", "theme_gastro"}
+BOOL_SETTING_KEYS = {
+    "show_breaking_bar",
+    "show_telao",
+    "show_video",
+    "show_consulta",
+    "show_cursos",
+    "show_matricula",
+    "show_apoio",
+    "show_mural_turma",
+    "quiz_enabled",
+    "profiles_auto_approve",
+    "maintenance_mode",
 }
+HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 _AREA_NUDGES_BY_COURSE: dict[str, dict[str, tuple[str, float]]] = {
     "informatica": {
@@ -126,7 +99,6 @@ _AREA_NUDGES_BY_COURSE: dict[str, dict[str, tuple[str, float]]] = {
         "IA & Automação Web": ("visionario", 2.0),
         "Startups & Produtos Digitais": ("estrategista", 2.0),
         "Comunicação & Comunidade Tech": ("comunicador", 2.0),
-        # Legacy areas for backward compatibility
         "Web & Design": ("criativo_madrugada", 2.0),
         "Jogos Digitais": ("criativo_madrugada", 1.8),
         "Programação": ("cafe_e_foco", 1.5),
@@ -178,8 +150,96 @@ _KEYWORD_NUDGES_BY_COURSE: dict[str, list[tuple[str, tuple[str, ...]]]] = {
 }
 
 
-def _sign_token(username: str) -> str:
-    payload = json.dumps({"u": username, "exp": int(time.time()) + SESSION_TTL}).encode("utf-8")
+# --- Helpers: Cache, Validation & Security ---
+def _get_cached_doc(doc_key: str) -> Any:
+    now = time.monotonic()
+    hit = _content_cache.get(doc_key)
+    if hit and now < hit[0]:
+        return hit[1]
+    val = db.get_content_doc(doc_key)
+    _content_cache[doc_key] = (now + _CONTENT_CACHE_TTL, val)
+    return val
+
+
+def _invalidate_content_cache(doc_key: str | None = None) -> None:
+    if doc_key:
+        _content_cache.pop(doc_key, None)
+    else:
+        _content_cache.clear()
+
+
+def _sanitize_url(url: str, field_name: str = "URL") -> str:
+    val = str(url or "").strip()
+    if not val:
+        return ""
+    lower = val.lower()
+    if (
+        lower.startswith("https://")
+        or lower.startswith("http://")
+        or lower.startswith("/")
+        or lower.startswith("mailto:")
+        or lower.startswith("#")
+    ):
+        return val
+    raise HTTPException(
+        status_code=400,
+        detail=f"{field_name} inválida. Use https://, http:// ou caminho relativo iniciado por /.",
+    )
+
+
+def _hash_password_scrypt(password: str, salt_hex: str | None = None) -> tuple[str, str]:
+    salt = bytes.fromhex(salt_hex) if salt_hex else secrets.token_bytes(16)
+    dk = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=2**14, r=8, p=1, dklen=32)
+    return dk.hex(), salt.hex()
+
+
+def _get_effective_auth() -> dict[str, Any]:
+    stored = db.get_admin_auth()
+    if stored and stored.get("password_hash") and stored.get("salt"):
+        return {
+            "username": str(stored.get("username") or ENV_ADMIN_USER).strip(),
+            "password_hash": str(stored["password_hash"]),
+            "salt": str(stored["salt"]),
+            "epoch": int(stored.get("epoch") or 1),
+            "source": "database",
+            "updated_at": str(stored.get("updated_at") or ""),
+            "is_default_pass": False,
+        }
+    if ENV_ADMIN_PASS:
+        return {
+            "username": ENV_ADMIN_USER,
+            "password_plain": ENV_ADMIN_PASS,
+            "epoch": int((stored or {}).get("epoch") or 1),
+            "source": "env",
+            "updated_at": "",
+            "is_default_pass": False,
+        }
+    return {
+        "username": ENV_ADMIN_USER,
+        "password_hash": _DEFAULT_ADMIN_HASH,
+        "salt": _DEFAULT_ADMIN_SALT,
+        "epoch": int((stored or {}).get("epoch") or 1),
+        "source": "default_hash",
+        "updated_at": "",
+        "is_default_pass": False,
+    }
+
+
+def _verify_password(username: str, password: str) -> tuple[bool, dict[str, Any]]:
+    auth = _get_effective_auth()
+    u_ok = hmac.compare_digest(username.strip(), auth["username"])
+    if auth["source"] in ("database", "default_hash"):
+        calc_hex, _ = _hash_password_scrypt(password, auth["salt"])
+        p_ok = hmac.compare_digest(calc_hex, auth["password_hash"])
+    else:
+        p_ok = hmac.compare_digest(password, auth["password_plain"])
+    return (u_ok and p_ok), auth
+
+
+def _sign_token(username: str, epoch: int) -> str:
+    payload = json.dumps(
+        {"u": username, "e": int(epoch), "exp": int(time.time()) + SESSION_TTL}
+    ).encode("utf-8")
     b64 = base64.urlsafe_b64encode(payload).decode("ascii")
     sig = hmac.new(SESSION_SECRET.encode("utf-8"), b64.encode("ascii"), hashlib.sha256).hexdigest()
     return f"{b64}.{sig}"
@@ -196,9 +256,36 @@ def _verify_token(token: str | None) -> str | None:
         data = json.loads(base64.urlsafe_b64decode(b64.encode("ascii")).decode("utf-8"))
         if int(data.get("exp", 0)) < int(time.time()):
             return None
+        auth = _get_effective_auth()
+        if int(data.get("e", 1)) != int(auth["epoch"]):
+            return None
         return data.get("u")
     except Exception:
         return None
+
+
+def _is_https_request(request: Request) -> bool:
+    proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()
+    if proto:
+        return proto == "https"
+    return request.url.scheme == "https"
+
+
+def _client_ip(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    return fwd or (request.client.host if request.client else "unknown")
+
+
+def _check_login_rate_limit(ip: str) -> None:
+    now = time.monotonic()
+    q = _failed_logins[ip]
+    while q and now - q[0] > _LOGIN_WINDOW_SEC:
+        q.popleft()
+    if len(q) >= _LOGIN_MAX_ATTEMPTS:
+        raise HTTPException(
+            status_code=429,
+            detail="Muitas tentativas de login. Aguarde alguns minutos e tente novamente.",
+        )
 
 
 def require_admin(request: Request) -> str:
@@ -208,6 +295,54 @@ def require_admin(request: Request) -> str:
     return user
 
 
+def _validate_course_strict(curso: str) -> str:
+    val = str(curso or "").strip().lower()
+    if val not in db.COURSE_META:
+        raise HTTPException(
+            status_code=400,
+            detail="Curso inválido. Utilize 'informatica' ou 'gastronomia'.",
+        )
+    return val
+
+
+def _get_course_doc(curso: str) -> dict[str, Any]:
+    key = _validate_course_strict(curso)
+    doc = _get_cached_doc(f"course_{key}")
+    if not isinstance(doc, dict):
+        doc = db.load_default_content_doc(f"course_{key}")
+    return doc
+
+
+def _get_psych_dimensions() -> list[dict[str, str]]:
+    dims = _get_cached_doc("psych_dimensions")
+    if isinstance(dims, list) and dims:
+        return dims
+    return [dict(d) for d in db.DEFAULT_PSYCH_DIMENSIONS]
+
+
+def _cosine_similarity(vec_a: list[float], vec_b: list[float]) -> float:
+    dot = sum(a * b for a, b in zip(vec_a, vec_b))
+    norm_a = math.sqrt(sum(a * a for a in vec_a))
+    norm_b = math.sqrt(sum(b * b for b in vec_b))
+    if norm_a == 0 or norm_b == 0:
+        return 0.0
+    return dot / (norm_a * norm_b)
+
+
+def _count_quotas(students: list[dict[str, Any]]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for s in students:
+        c = s["cota"]
+        counts[c] = counts.get(c, 0) + 1
+    return counts
+
+
+def _is_truthy(val: str | None, default: bool = True) -> bool:
+    if val is None or val == "":
+        return default
+    return str(val).strip().lower() in ("true", "1", "yes", "sim", "on")
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     db.init_db()
@@ -215,6 +350,16 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="Baixinha News • IFRN Campus Touros 2027.1", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    if request.url.path.startswith("/admin") or request.url.path.startswith("/api/admin"):
+        response.headers.setdefault("Cache-Control", "no-store")
+    return response
 
 
 # --- Schemas ---
@@ -238,13 +383,46 @@ class ProfileCreateRequest(BaseModel):
     respostas: dict[str, str] = Field(default_factory=dict)
 
 
+class ProfileUpdateRequest(BaseModel):
+    nome: str = Field(..., min_length=2, max_length=80)
+    apelido: str = Field(default="", max_length=40)
+    cidade: str = Field(default="", max_length=60)
+    curso: str = Field(default="informatica", max_length=30)
+    area_interesse: str = Field(default="", max_length=60)
+    expectativa: str = Field(default="", max_length=160)
+    recado: str = Field(default="", max_length=240)
+    approved: bool = True
+
+
 class LoginRequest(BaseModel):
     username: str
     password: str
 
 
+class PasswordChangeRequest(BaseModel):
+    current_password: str = Field(..., min_length=1)
+    new_username: str = Field(default="", max_length=60)
+    new_password: str = Field(..., min_length=6, max_length=128)
+
+
 class SettingsUpdateRequest(BaseModel):
     settings: dict[str, str]
+
+
+class ContentDocUpdateRequest(BaseModel):
+    payload: Any
+
+
+class NoticeRequest(BaseModel):
+    title: str = Field(..., min_length=2, max_length=140)
+    body: str = Field(default="", max_length=600)
+    link_url: str = Field(default="", max_length=500)
+    link_label: str = Field(default="", max_length=60)
+    curso: str = Field(default="geral", max_length=30)
+    kind: str = Field(default="info", max_length=20)
+    pinned: bool = False
+    active: bool = True
+    sort_order: int = 0
 
 
 class FaqRequest(BaseModel):
@@ -263,6 +441,16 @@ class StudentCreateRequest(BaseModel):
     escore: float = Field(default=0.0, ge=0.0)
 
 
+class StudentBulkImportRequest(BaseModel):
+    records: list[dict[str, Any]]
+    mode: str = Field(default="append")  # append | replace_course | replace_all
+    curso_scope: str = Field(default="all")
+
+
+class StudentRecalculateRequest(BaseModel):
+    curso: str = Field(default="all")
+
+
 class ProfileApproveRequest(BaseModel):
     approved: bool
 
@@ -275,36 +463,28 @@ class CommissionMemberRequest(BaseModel):
     curso: str = Field(default="geral", max_length=30)
 
 
-def _validate_course_strict(curso: str) -> str:
-    val = str(curso or "").strip().lower()
-    if val not in COURSE_CONTENT:
-        raise HTTPException(
-            status_code=400,
-            detail="Curso inválido. Utilize 'informatica' ou 'gastronomia'.",
-        )
-    return val
+class BackupRestoreRequest(BaseModel):
+    backup: dict[str, Any]
 
 
-def _cosine_similarity(vec_a: list[float], vec_b: list[float]) -> float:
-    dot = sum(a * b for a, b in zip(vec_a, vec_b))
-    norm_a = math.sqrt(sum(a * a for a in vec_a))
-    norm_b = math.sqrt(sum(b * b for b in vec_b))
-    if norm_a == 0 or norm_b == 0:
-        return 0.0
-    return dot / (norm_a * norm_b)
-
-
+# --- Psychometric Engine (reads live DB content docs) ---
 def compute_personality(body: ProfileCreateRequest) -> dict[str, Any]:
     curso = _validate_course_strict(body.curso)
-    course_data = COURSE_CONTENT[curso]
-    personalities = course_data["personalities"]
-    archetype_vectors = course_data["archetype_vectors"]
-    weight_index = _WEIGHT_INDEX_BY_COURSE[curso]
+    course_data = _get_course_doc(curso)
+    personalities = course_data.get("personalities") or {}
+    archetype_vectors = course_data.get("archetype_vectors") or {}
+    psych_questions = course_data.get("psych_questions") or []
+    psych_dims = _get_psych_dimensions()
 
-    dim_keys = [d["key"] for d in PSYCH_DIMENSIONS]
+    weight_index = {
+        q["id"]: {opt["id"]: (opt.get("weights") or {}) for opt in (q.get("options") or [])}
+        for q in psych_questions
+        if q.get("id")
+    }
+
+    dim_keys = [d["key"] for d in psych_dims]
     raw_dims = {k: 45.0 for k in dim_keys}
 
-    # 1. Score multi-dimensional answers from the 12 psychological questions
     answered_count = 0
     for q_id, opt_id in (body.respostas or {}).items():
         weights = weight_index.get(q_id, {}).get(opt_id)
@@ -315,7 +495,6 @@ def compute_personality(body: ProfileCreateRequest) -> dict[str, Any]:
             if dim in raw_dims:
                 raw_dims[dim] += float(delta)
 
-    # Fallback compatibility if legacy fields are sent without respostas
     if answered_count == 0:
         legacy_boosts = {
             "visual": {"abertura": 25, "analise": 5},
@@ -328,23 +507,26 @@ def compute_personality(body: ProfileCreateRequest) -> dict[str, Any]:
         }
         for val in (body.estilo_grupo, body.reacao_imprevisto, body.horario_pico):
             for dim, delta in legacy_boosts.get(val, {}).items():
-                raw_dims[dim] += float(delta)
+                if dim in raw_dims:
+                    raw_dims[dim] += float(delta)
 
-    # Clamp dimensions to [10, 100]
     user_dims = {k: round(max(10.0, min(100.0, raw_dims[k])), 1) for k in dim_keys}
     user_vec = [user_dims[k] for k in dim_keys]
 
-    # 2. Hybrid psychometric matching: Cosine Similarity (shape) + Inverse Euclidean Distance (magnitude)
-    max_dist = math.sqrt(len(dim_keys) * (90.0 ** 2))
+    max_dist = math.sqrt(max(1, len(dim_keys)) * (90.0 ** 2))
     affinities: dict[str, float] = {}
     for arch_key, centroid in archetype_vectors.items():
-        arch_vec = [float(centroid[k]) for k in dim_keys]
+        if arch_key not in personalities:
+            continue
+        arch_vec = [float(centroid.get(k, 50.0)) for k in dim_keys]
         cos_sim = _cosine_similarity(user_vec, arch_vec)
         euc_dist = math.sqrt(sum((u - a) ** 2 for u, a in zip(user_vec, arch_vec)))
         inv_euc = max(0.0, 1.0 - (euc_dist / max_dist))
         affinities[arch_key] = (0.55 * cos_sim + 0.45 * inv_euc) * 100.0
 
-    # 3. Subtle calibration from area_interesse and free-text signals (never overrides psychology)
+    if not affinities:
+        raise HTTPException(status_code=500, detail="Nenhum arquétipo configurado para este curso.")
+
     area_nudges = _AREA_NUDGES_BY_COURSE.get(curso, {})
     if body.area_interesse in area_nudges:
         k_nudge, bonus = area_nudges[body.area_interesse]
@@ -364,33 +546,33 @@ def compute_personality(body: ProfileCreateRequest) -> dict[str, Any]:
         ),
     )
     best_key, best_score = ranked[0]
-    sec_key, sec_score = ranked[1]
+    sec_key, sec_score = ranked[1] if len(ranked) > 1 else ranked[0]
 
     return {
         "key": best_key,
         "curso": curso,
-        "oracle": course_data["oracle"],
+        "oracle": course_data.get("oracle") or {},
         **personalities[best_key],
         "affinity": min(99, max(55, round(best_score))),
         "secondary": {
             "key": sec_key,
-            "title": personalities[sec_key]["title"],
-            "short": personalities[sec_key]["short"],
+            "title": personalities[sec_key].get("title", sec_key),
+            "short": personalities[sec_key].get("short", sec_key),
             "affinity": min(98, max(50, round(sec_score))),
         },
         "dimensions": [
             {"key": d["key"], "label": d["label"], "score": round(user_dims[d["key"]])}
-            for d in PSYCH_DIMENSIONS
+            for d in psych_dims
         ],
     }
 
 
-def _count_quotas(students: list[dict[str, Any]]) -> dict[str, int]:
-    counts: dict[str, int] = {}
-    for s in students:
-        c = s["cota"]
-        counts[c] = counts.get(c, 0) + 1
-    return counts
+def _db_backend_name() -> str:
+    if db.USE_POSTGRES:
+        return "postgres"
+    if db.USE_FIRESTORE:
+        return "firestore"
+    return "sqlite"
 
 
 # --- Public API ---
@@ -398,7 +580,7 @@ def _count_quotas(students: list[dict[str, Any]]) -> dict[str, int]:
 def health():
     return {
         "ok": True,
-        "db": "postgres" if db.USE_POSTGRES else "sqlite",
+        "db": _db_backend_name(),
         "campus": "IFRN Campus Touros",
         "courses": list(db.VALID_COURSES),
     }
@@ -417,24 +599,35 @@ def get_site_data(curso: str = Query(default="all")):
     all_faq = db.list_faq()
     all_commission = db.list_commission()
     all_profiles = db.list_profiles(include_unapproved=False)
+    all_notices = db.list_notices(include_inactive=False)
+    settings = db.get_settings()
+    timeline = _get_cached_doc("timeline_matricula")
+    checklist = _get_cached_doc("checklist_matricula")
+    video_highlights = _get_cached_doc("welcome_video_highlights")
+    psych_dims = _get_psych_dimensions()
 
     courses_payload: dict[str, Any] = {}
     for c_key, meta in db.COURSE_META.items():
         c_students = [s for s in all_students if s["curso"] == c_key]
         c_faq = [f for f in all_faq if f["curso"] in (c_key, "geral")]
-        content = COURSE_CONTENT[c_key]
+        content = _get_course_doc(c_key)
         courses_payload[c_key] = {
             "key": c_key,
-            "label": meta["label"],
-            "shortLabel": meta["shortLabel"],
-            "turno": meta["turno"],
+            "label": content.get("label") or meta["label"],
+            "shortLabel": content.get("shortLabel") or meta["shortLabel"],
+            "turno": content.get("turno") or meta["turno"],
+            "heroKicker": content.get("hero_kicker") or "",
+            "heroTitle": content.get("hero_title") or "",
+            "heroSubtitle": content.get("hero_subtitle") or "",
+            "cardDesc": content.get("card_desc") or "",
+            "bannerDesc": content.get("banner_desc") or "",
             "approvedCount": len(c_students),
             "quotaCounts": _count_quotas(c_students),
-            "oracle": content["oracle"],
-            "personalities": content["personalities"],
-            "psychQuestions": content["psych_questions"],
-            "areasInteresse": content["areas_interesse"],
-            "courseYears": content["course_years"],
+            "oracle": content.get("oracle") or {},
+            "personalities": content.get("personalities") or {},
+            "psychQuestions": content.get("psych_questions") or [],
+            "areasInteresse": content.get("areas_interesse") or [],
+            "courseYears": content.get("course_years") or {},
             "faq": c_faq,
         }
 
@@ -443,32 +636,35 @@ def get_site_data(curso: str = Query(default="all")):
         filtered_faq = all_faq
         filtered_commission = all_commission
         filtered_profiles = all_profiles
+        filtered_notices = all_notices
         root_course_key = "informatica"
     else:
         filtered_students = [s for s in all_students if s["curso"] == requested]
         filtered_faq = [f for f in all_faq if f["curso"] in (requested, "geral")]
         filtered_commission = [m for m in all_commission if m["curso"] in (requested, "geral")]
         filtered_profiles = [p for p in all_profiles if p["curso"] == requested]
+        filtered_notices = [n for n in all_notices if n["curso"] in (requested, "geral")]
         root_course_key = requested
 
     return {
         "activeCourse": requested,
-        "settings": db.get_settings(),
-        "brand": BRAND_SYSTEM,
+        "settings": settings,
         "courses": courses_payload,
         "approvedStudents": filtered_students,
         "approvedNames": [s["nome"] for s in filtered_students],
         "approvedCount": len(filtered_students),
         "quotaCounts": _count_quotas(filtered_students),
         "quotaLabels": db.COTA_LABELS,
-        "timeline": TIMELINE_MATRICULA,
-        "checklist": CHECKLIST_MATRICULA,
+        "timeline": timeline if isinstance(timeline, list) else [],
+        "checklist": checklist if isinstance(checklist, list) else [],
+        "videoHighlights": video_highlights if isinstance(video_highlights, list) else [],
+        "notices": filtered_notices,
         "faq": filtered_faq,
         "commission": filtered_commission,
         "profiles": filtered_profiles,
-        "personalities": COURSE_CONTENT[root_course_key]["personalities"],
-        "psychQuestions": COURSE_CONTENT[root_course_key]["psych_questions"],
-        "psychDimensions": PSYCH_DIMENSIONS,
+        "personalities": courses_payload[root_course_key]["personalities"],
+        "psychQuestions": courses_payload[root_course_key]["psychQuestions"],
+        "psychDimensions": psych_dims,
     }
 
 
@@ -486,12 +682,12 @@ def verify_student(body: VerifyRequest):
             course_name = db.COURSE_META[curso_scope]["label"]
             detail = (
                 f"Não encontramos seus dados na lista oficial de aprovados de {course_name} "
-                "(IFRN Campus Touros 2027.1 • Edital nº 42/2026). Confira a grafia ou busque em todos os cursos."
+                "(IFRN Campus Touros 2027.1). Confira a grafia ou busque em todos os cursos."
             )
         else:
             detail = (
                 "Não encontramos seus dados na lista oficial de aprovados do IFRN Campus Touros 2027.1 "
-                "(Informática para Internet ou Gastronomia • Edital nº 42/2026). Confira a grafia e tente novamente."
+                "(Informática para Internet ou Gastronomia). Confira a grafia e tente novamente."
             )
         raise HTTPException(status_code=404, detail=detail)
     return {"ok": True, "student": match}
@@ -499,6 +695,12 @@ def verify_student(body: VerifyRequest):
 
 @app.post("/api/profiles")
 def submit_profile(body: ProfileCreateRequest):
+    settings = db.get_settings()
+    if not _is_truthy(settings.get("quiz_enabled"), default=True):
+        msg = settings.get("quiz_paused_message") or "O Quiz dos Oráculos está pausado temporariamente."
+        raise HTTPException(status_code=503, detail=msg)
+
+    auto_approve = _is_truthy(settings.get("profiles_auto_approve"), default=True)
     pers = compute_personality(body)
     curso = pers["curso"]
     profile = db.create_profile(
@@ -508,34 +710,48 @@ def submit_profile(body: ProfileCreateRequest):
         area_interesse=body.area_interesse,
         expectativa=body.expectativa,
         recado=body.recado,
-        personalidade=pers["title"],
+        personalidade=pers.get("title", ""),
         personalidade_key=pers["key"],
         curso=curso,
+        approved=auto_approve,
     )
-    return {"ok": True, "profile": profile, "personality": pers}
+    return {"ok": True, "profile": profile, "personality": pers, "autoApproved": auto_approve}
 
 
-# --- Admin Auth & API ---
+# --- Admin Auth ---
 @app.get("/api/admin/me")
 def admin_me(user: str = Depends(require_admin)):
-    return {"ok": True, "username": user}
+    auth = _get_effective_auth()
+    return {
+        "ok": True,
+        "username": user,
+        "authSource": auth["source"],
+        "isDefaultPassword": auth["is_default_pass"],
+        "sessionSecretEphemeral": SESSION_SECRET_EPHEMERAL,
+    }
 
 
 @app.post("/api/admin/login")
-def admin_login(body: LoginRequest, response: Response):
-    u_ok = hmac.compare_digest(body.username.strip(), ADMIN_USER)
-    p_ok = hmac.compare_digest(body.password, ADMIN_PASS)
-    if not (u_ok and p_ok):
+def admin_login(body: LoginRequest, request: Request, response: Response):
+    ip = _client_ip(request)
+    _check_login_rate_limit(ip)
+    ok, auth = _verify_password(body.username, body.password)
+    if not ok:
+        _failed_logins[ip].append(time.monotonic())
         raise HTTPException(status_code=401, detail="Usuário ou senha inválidos.")
-    token = _sign_token(ADMIN_USER)
+
+    _failed_logins.pop(ip, None)
+    token = _sign_token(auth["username"], auth["epoch"])
     response.set_cookie(
         key=COOKIE_NAME,
         value=token,
         httponly=True,
         samesite="lax",
+        secure=_is_https_request(request),
         max_age=SESSION_TTL,
     )
-    return {"ok": True, "username": ADMIN_USER}
+    db.add_audit_log(auth["username"], "login", "admin", f"IP {ip}")
+    return {"ok": True, "username": auth["username"]}
 
 
 @app.post("/api/admin/logout")
@@ -544,46 +760,247 @@ def admin_logout(response: Response):
     return {"ok": True}
 
 
+@app.post("/api/admin/auth/password")
+def admin_change_password(body: PasswordChangeRequest, request: Request, response: Response, user: str = Depends(require_admin)):
+    ok, auth = _verify_password(auth_u := auth_username(user), body.current_password)
+    if not ok:
+        raise HTTPException(status_code=400, detail="Senha atual incorreta.")
+    new_user = (body.new_username or auth_u).strip()
+    if len(new_user) < 3:
+        raise HTTPException(status_code=400, detail="Usuário deve ter pelo menos 3 caracteres.")
+    pw_hash, salt = _hash_password_scrypt(body.new_password)
+    new_epoch = int(auth["epoch"]) + 1
+    db.save_admin_auth(
+        {
+            "username": new_user,
+            "password_hash": pw_hash,
+            "salt": salt,
+            "epoch": new_epoch,
+            "updated_at": db._now_iso(),
+        }
+    )
+    token = _sign_token(new_user, new_epoch)
+    response.set_cookie(
+        key=COOKIE_NAME,
+        value=token,
+        httponly=True,
+        samesite="lax",
+        secure=_is_https_request(request),
+        max_age=SESSION_TTL,
+    )
+    db.add_audit_log(new_user, "change_password", "admin_auth", "Credenciais atualizadas e sessões anteriores revogadas")
+    return {"ok": True, "username": new_user}
+
+
+def auth_username(fallback: str) -> str:
+    return _get_effective_auth().get("username") or fallback
+
+
+@app.post("/api/admin/auth/revoke-sessions")
+def admin_revoke_sessions(request: Request, response: Response, user: str = Depends(require_admin)):
+    stored = db.get_admin_auth() or {}
+    new_epoch = int(stored.get("epoch") or 1) + 1
+    stored["epoch"] = new_epoch
+    stored["updated_at"] = db._now_iso()
+    db.save_admin_auth(stored)
+    token = _sign_token(user, new_epoch)
+    response.set_cookie(
+        key=COOKIE_NAME,
+        value=token,
+        httponly=True,
+        samesite="lax",
+        secure=_is_https_request(request),
+        max_age=SESSION_TTL,
+    )
+    db.add_audit_log(user, "revoke_sessions", "admin_auth", "Outras sessões ativas desconectadas")
+    return {"ok": True}
+
+
+# --- Admin Dashboard ---
 @app.get("/api/admin/dashboard")
 def admin_dashboard(_user: str = Depends(require_admin)):
+    settings = db.get_settings()
+    students = db.list_approved_students()
+    profiles = db.list_profiles(include_unapproved=True)
+    notices = db.list_notices(include_inactive=True)
+    commission = db.list_commission()
+    faq = db.list_faq()
+    content_docs = {k: db.get_content_doc(k) for k in db.PUBLIC_CONTENT_KEYS}
+    auth = _get_effective_auth()
+
+    # Analytics summary
+    arch_counts: dict[str, int] = {}
+    for p in profiles:
+        k = p.get("personalidade") or "Sem arquétipo"
+        arch_counts[k] = arch_counts.get(k, 0) + 1
+    top_archetypes = sorted(arch_counts.items(), key=lambda x: -x[1])[:8]
+
     return {
-        "settings": db.get_settings(),
-        "faq": db.list_faq(),
-        "students": db.list_approved_students(),
-        "commission": db.list_commission(),
-        "profiles": db.list_profiles(include_unapproved=True),
+        "settings": settings,
+        "contentDocs": content_docs,
+        "notices": notices,
+        "faq": faq,
+        "students": students,
+        "commission": commission,
+        "profiles": profiles,
         "courses": db.COURSE_META,
         "quotaLabels": db.COTA_LABELS,
+        "auditLogs": db.list_audit_logs(100),
+        "system": {
+            "dbBackend": _db_backend_name(),
+            "authSource": auth["source"],
+            "authUsername": auth["username"],
+            "authUpdatedAt": auth["updated_at"],
+            "isDefaultPassword": auth["is_default_pass"],
+            "sessionSecretEphemeral": SESSION_SECRET_EPHEMERAL,
+            "quotaCounts": _count_quotas(students),
+            "topArchetypes": [{"label": k, "count": v} for k, v in top_archetypes],
+        },
     }
 
 
+# --- Settings ---
 @app.put("/api/admin/settings")
-def admin_update_settings(body: SettingsUpdateRequest, _user: str = Depends(require_admin)):
-    return {"ok": True, "settings": db.update_settings(body.settings)}
+def admin_update_settings(body: SettingsUpdateRequest, user: str = Depends(require_admin)):
+    sanitized: dict[str, str] = {}
+    for k, v in body.settings.items():
+        if k not in db.DEFAULT_SETTINGS:
+            continue
+        raw = str(v) if k == "share_template" else str(v).strip()
+        if k in URL_SETTING_KEYS:
+            raw = _sanitize_url(raw, k)
+        elif k in COLOR_SETTING_KEYS:
+            if raw and not HEX_COLOR_RE.match(raw):
+                raise HTTPException(status_code=400, detail=f"Cor inválida em '{k}'. Use formato #RRGGBB.")
+            raw = raw.upper() if raw else db.DEFAULT_SETTINGS[k]
+        elif k in BOOL_SETTING_KEYS:
+            raw = "true" if _is_truthy(raw, default=False) else "false"
+        sanitized[k] = raw
+
+    updated = db.update_settings(sanitized)
+    db.add_audit_log(user, "update_settings", "site_settings", f"{len(sanitized)} campos atualizados")
+    return {"ok": True, "settings": updated}
 
 
+# --- Content Docs (Timeline, Checklist, Courses, Oracles, Quiz, Video Highlights) ---
+@app.get("/api/admin/content/{doc_key}")
+def admin_get_content_doc(doc_key: str, _user: str = Depends(require_admin)):
+    if doc_key not in db.PUBLIC_CONTENT_KEYS:
+        raise HTTPException(status_code=404, detail="Documento não encontrado.")
+    return {"ok": True, "docKey": doc_key, "payload": db.get_content_doc(doc_key)}
+
+
+@app.put("/api/admin/content/{doc_key}")
+def admin_save_content_doc(doc_key: str, body: ContentDocUpdateRequest, user: str = Depends(require_admin)):
+    if doc_key not in db.PUBLIC_CONTENT_KEYS:
+        raise HTTPException(status_code=404, detail="Documento não encontrado.")
+    payload = body.payload
+    if doc_key in ("timeline_matricula", "checklist_matricula", "welcome_video_highlights", "psych_dimensions"):
+        if not isinstance(payload, list):
+            raise HTTPException(status_code=400, detail="Este documento deve ser uma lista.")
+    elif doc_key in ("course_informatica", "course_gastronomia"):
+        if not isinstance(payload, dict):
+            raise HTTPException(status_code=400, detail="Este documento deve ser um objeto JSON.")
+        if not payload.get("personalities") or not isinstance(payload["personalities"], dict):
+            raise HTTPException(status_code=400, detail="O curso precisa manter ao menos 1 arquétipo em 'personalities'.")
+        if not payload.get("psych_questions") or not isinstance(payload["psych_questions"], list):
+            raise HTTPException(status_code=400, detail="O curso precisa manter ao menos 1 pergunta em 'psych_questions'.")
+
+    saved = db.save_content_doc(doc_key, payload)
+    _invalidate_content_cache(doc_key)
+    db.add_audit_log(user, "update_content", doc_key, "Conteúdo estruturado atualizado")
+    return {"ok": True, "docKey": doc_key, "payload": saved}
+
+
+@app.post("/api/admin/content/{doc_key}/reset")
+def admin_reset_content_doc(doc_key: str, user: str = Depends(require_admin)):
+    if doc_key not in db.PUBLIC_CONTENT_KEYS:
+        raise HTTPException(status_code=404, detail="Documento não encontrado.")
+    restored = db.reset_content_doc(doc_key)
+    _invalidate_content_cache(doc_key)
+    db.add_audit_log(user, "reset_content", doc_key, "Restaurado para o padrão original do repositório")
+    return {"ok": True, "docKey": doc_key, "payload": restored}
+
+
+# --- Notices / Avisos & Links ---
+@app.get("/api/admin/notices")
+def admin_list_notices(_user: str = Depends(require_admin)):
+    return {"ok": True, "notices": db.list_notices(include_inactive=True)}
+
+
+@app.post("/api/admin/notices")
+def admin_create_notice(body: NoticeRequest, user: str = Depends(require_admin)):
+    safe_url = _sanitize_url(body.link_url, "Link do aviso")
+    item = db.create_notice(
+        title=body.title,
+        body=body.body,
+        link_url=safe_url,
+        link_label=body.link_label,
+        curso=body.curso,
+        kind=body.kind,
+        pinned=body.pinned,
+        active=body.active,
+        sort_order=body.sort_order,
+    )
+    db.add_audit_log(user, "create_notice", body.title[:60], f"Escopo: {body.curso} | Tipo: {body.kind}")
+    return {"ok": True, "item": item}
+
+
+@app.put("/api/admin/notices/{notice_id}")
+def admin_update_notice(notice_id: int, body: NoticeRequest, user: str = Depends(require_admin)):
+    safe_url = _sanitize_url(body.link_url, "Link do aviso")
+    if not db.update_notice(
+        notice_id,
+        title=body.title,
+        body=body.body,
+        link_url=safe_url,
+        link_label=body.link_label,
+        curso=body.curso,
+        kind=body.kind,
+        pinned=body.pinned,
+        active=body.active,
+        sort_order=body.sort_order,
+    ):
+        raise HTTPException(status_code=404, detail="Aviso não encontrado.")
+    db.add_audit_log(user, "update_notice", f"#{notice_id} {body.title[:50]}", f"Ativo: {body.active}")
+    return {"ok": True}
+
+
+@app.delete("/api/admin/notices/{notice_id}")
+def admin_delete_notice(notice_id: int, user: str = Depends(require_admin)):
+    if not db.delete_notice(notice_id):
+        raise HTTPException(status_code=404, detail="Aviso não encontrado.")
+    db.add_audit_log(user, "delete_notice", f"#{notice_id}", "Aviso removido")
+    return {"ok": True}
+
+
+# --- FAQ ---
 @app.post("/api/admin/faq")
-def admin_create_faq(body: FaqRequest, _user: str = Depends(require_admin)):
+def admin_create_faq(body: FaqRequest, user: str = Depends(require_admin)):
     item = db.create_faq(body.question, body.answer, body.sort_order, curso=body.curso)
+    db.add_audit_log(user, "create_faq", body.question[:60], f"Curso: {body.curso}")
     return {"ok": True, "item": item}
 
 
 @app.put("/api/admin/faq/{faq_id}")
-def admin_update_faq(faq_id: int, body: FaqRequest, _user: str = Depends(require_admin)):
+def admin_update_faq(faq_id: int, body: FaqRequest, user: str = Depends(require_admin)):
     if not db.update_faq(faq_id, body.question, body.answer, body.sort_order, curso=body.curso):
         raise HTTPException(status_code=404, detail="FAQ não encontrado.")
+    db.add_audit_log(user, "update_faq", f"#{faq_id} {body.question[:50]}", f"Curso: {body.curso}")
     return {"ok": True}
 
 
 @app.delete("/api/admin/faq/{faq_id}")
-def admin_delete_faq(faq_id: int, _user: str = Depends(require_admin)):
+def admin_delete_faq(faq_id: int, user: str = Depends(require_admin)):
     if not db.delete_faq(faq_id):
         raise HTTPException(status_code=404, detail="FAQ não encontrado.")
+    db.add_audit_log(user, "delete_faq", f"#{faq_id}", "Pergunta removida do FAQ")
     return {"ok": True}
 
 
+# --- Approved Students ---
 @app.post("/api/admin/students")
-def admin_add_student(body: StudentCreateRequest, _user: str = Depends(require_admin)):
+def admin_add_student(body: StudentCreateRequest, user: str = Depends(require_admin)):
     curso = _validate_course_strict(body.curso)
     student = db.add_approved_student(
         body.nome,
@@ -593,32 +1010,101 @@ def admin_add_student(body: StudentCreateRequest, _user: str = Depends(require_a
         curso=curso,
         escore=body.escore,
     )
+    db.add_audit_log(user, "create_student", body.nome[:60], f"{curso} | {body.cota}")
     return {"ok": True, "student": student}
 
 
+@app.put("/api/admin/students/{student_id}")
+def admin_update_student(student_id: int, body: StudentCreateRequest, user: str = Depends(require_admin)):
+    curso = _validate_course_strict(body.curso)
+    if not db.update_approved_student(
+        student_id,
+        body.nome,
+        body.inscricao,
+        body.cota,
+        body.colocacao,
+        curso=curso,
+        escore=body.escore,
+    ):
+        raise HTTPException(status_code=404, detail="Aluno não encontrado.")
+    db.add_audit_log(user, "update_student", f"#{student_id} {body.nome[:50]}", f"{curso} | {body.cota}")
+    return {"ok": True}
+
+
+@app.post("/api/admin/students/import")
+def admin_import_students(body: StudentBulkImportRequest, user: str = Depends(require_admin)):
+    mode = body.mode if body.mode in ("append", "replace_course", "replace_all") else "append"
+    curso_scope = body.curso_scope if body.curso_scope in ("all", *db.VALID_COURSES) else "all"
+    if mode == "replace_course" and curso_scope == "all":
+        raise HTTPException(status_code=400, detail="Selecione o curso específico para substituir.")
+    if not body.records:
+        raise HTTPException(status_code=400, detail="Nenhum registro enviado para importação.")
+    imported = db.bulk_import_students(body.records, mode=mode, curso_scope=curso_scope)
+    db.add_audit_log(user, "import_students", curso_scope, f"Modo: {mode} | Importados: {imported}")
+    return {"ok": True, "imported": imported}
+
+
+@app.post("/api/admin/students/recalculate")
+def admin_recalculate_students(body: StudentRecalculateRequest, user: str = Depends(require_admin)):
+    updated = db.recalculate_student_rankings(body.curso)
+    db.add_audit_log(user, "recalculate_rankings", body.curso, f"{updated} colocações recalculadas por escore")
+    return {"ok": True, "updated": updated}
+
+
 @app.delete("/api/admin/students/{student_id}")
-def admin_delete_student(student_id: int, _user: str = Depends(require_admin)):
+def admin_delete_student(student_id: int, user: str = Depends(require_admin)):
     if not db.delete_approved_student(student_id):
         raise HTTPException(status_code=404, detail="Aluno não encontrado.")
+    db.add_audit_log(user, "delete_student", f"#{student_id}", "Aprovado removido da lista")
+    return {"ok": True}
+
+
+# --- Freshman Profiles ---
+@app.put("/api/admin/profiles/{profile_id}")
+def admin_update_profile(profile_id: int, body: ProfileUpdateRequest, user: str = Depends(require_admin)):
+    curso = _validate_course_strict(body.curso)
+    if not db.update_profile(
+        profile_id,
+        nome=body.nome,
+        apelido=body.apelido,
+        cidade=body.cidade,
+        curso=curso,
+        area_interesse=body.area_interesse,
+        expectativa=body.expectativa,
+        recado=body.recado,
+        approved=body.approved,
+    ):
+        raise HTTPException(status_code=404, detail="Perfil não encontrado.")
+    db.add_audit_log(user, "update_profile", f"#{profile_id} {body.nome[:50]}", f"Publicado: {body.approved}")
     return {"ok": True}
 
 
 @app.patch("/api/admin/profiles/{profile_id}")
-def admin_toggle_profile(profile_id: int, body: ProfileApproveRequest, _user: str = Depends(require_admin)):
+def admin_toggle_profile(profile_id: int, body: ProfileApproveRequest, user: str = Depends(require_admin)):
     if not db.set_profile_approved(profile_id, body.approved):
         raise HTTPException(status_code=404, detail="Perfil não encontrado.")
+    db.add_audit_log(user, "moderate_profile", f"#{profile_id}", "Publicado" if body.approved else "Oculto")
     return {"ok": True}
+
+
+@app.post("/api/admin/profiles/approve-all")
+def admin_approve_all_profiles(user: str = Depends(require_admin)):
+    count = db.approve_all_profiles()
+    db.add_audit_log(user, "approve_all_profiles", "freshman_profiles", f"{count} perfis aprovados em lote")
+    return {"ok": True, "approvedCount": count}
 
 
 @app.delete("/api/admin/profiles/{profile_id}")
-def admin_delete_profile(profile_id: int, _user: str = Depends(require_admin)):
+def admin_delete_profile(profile_id: int, user: str = Depends(require_admin)):
     if not db.delete_profile(profile_id):
         raise HTTPException(status_code=404, detail="Perfil não encontrado.")
+    db.add_audit_log(user, "delete_profile", f"#{profile_id}", "Perfil removido do mural")
     return {"ok": True}
 
 
+# --- Commission / Rede de Apoio ---
 @app.post("/api/admin/commission")
-def admin_add_commission(body: CommissionMemberRequest, _user: str = Depends(require_admin)):
+def admin_add_commission(body: CommissionMemberRequest, user: str = Depends(require_admin)):
     member = db.create_commission_member(
         body.nome,
         body.cargo,
@@ -626,11 +1112,12 @@ def admin_add_commission(body: CommissionMemberRequest, _user: str = Depends(req
         body.sort_order,
         curso=body.curso,
     )
+    db.add_audit_log(user, "create_commission", body.nome[:60], f"Escopo: {body.curso}")
     return {"ok": True, "member": member}
 
 
 @app.put("/api/admin/commission/{member_id}")
-def admin_update_commission(member_id: int, body: CommissionMemberRequest, _user: str = Depends(require_admin)):
+def admin_update_commission(member_id: int, body: CommissionMemberRequest, user: str = Depends(require_admin)):
     if not db.update_commission_member(
         member_id,
         body.nome,
@@ -640,14 +1127,42 @@ def admin_update_commission(member_id: int, body: CommissionMemberRequest, _user
         sort_order=body.sort_order,
     ):
         raise HTTPException(status_code=404, detail="Membro não encontrado.")
+    db.add_audit_log(user, "update_commission", f"#{member_id} {body.nome[:50]}", f"Escopo: {body.curso}")
     return {"ok": True}
 
 
 @app.delete("/api/admin/commission/{member_id}")
-def admin_delete_commission(member_id: int, _user: str = Depends(require_admin)):
+def admin_delete_commission(member_id: int, user: str = Depends(require_admin)):
     if not db.delete_commission_member(member_id):
         raise HTTPException(status_code=404, detail="Membro não encontrado.")
+    db.add_audit_log(user, "delete_commission", f"#{member_id}", "Integrante removido")
     return {"ok": True}
+
+
+# --- Backup, Restore & Audit ---
+@app.get("/api/admin/backup")
+def admin_export_backup(user: str = Depends(require_admin)):
+    payload = db.export_backup()
+    db.add_audit_log(user, "export_backup", "full_backup", f"Versão schema {payload.get('schemaVersion')}")
+    return JSONResponse(
+        content=payload,
+        headers={"Content-Disposition": 'attachment; filename="baixinhanews-touros-backup.json"'},
+    )
+
+
+@app.post("/api/admin/restore")
+def admin_restore_backup(body: BackupRestoreRequest, user: str = Depends(require_admin)):
+    if not isinstance(body.backup, dict):
+        raise HTTPException(status_code=400, detail="Arquivo de backup inválido.")
+    counts = db.restore_backup(body.backup)
+    _invalidate_content_cache()
+    db.add_audit_log(user, "restore_backup", "full_backup", json.dumps(counts, ensure_ascii=False))
+    return {"ok": True, "restored": counts}
+
+
+@app.get("/api/admin/audit")
+def admin_audit_logs(limit: int = Query(default=120, ge=1, le=300), _user: str = Depends(require_admin)):
+    return {"ok": True, "logs": db.list_audit_logs(limit)}
 
 
 # --- Static & Page Routes ---

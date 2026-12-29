@@ -8,7 +8,7 @@
   <title>Painel Admin • Baixinha News | IFRN Campus Touros 2027.1</title>
   <meta
     name="description"
-    content="Painel administrativo multi-curso do Portal dos Calouros IFRN Campus Touros 2027.1 (Baixinha News)."
+    content="Central administrativa completa do Portal dos Calouros IFRN Campus Touros 2027.1 (Baixinha News)."
   />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +17,7 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=202721" />
+  <link rel="stylesheet" href="/styles.css?v=202730" />
 </head>
 <body data-page="admin" class="theme-admin">
   <!-- Faixa editorial Baixinha News -->
@@ -25,10 +25,10 @@
     <div class="bn-breaking-inner">
       <span class="breaking-pill">
         <span class="breaking-dot" aria-hidden="true"></span>
-        REDAÇÃO • PAINEL MULTI-CURSO
+        REDAÇÃO • CENTRAL DE CONTROLE
       </span>
       <p class="breaking-text">
-        Gerenciamento editorial do Portal dos Calouros IFRN Campus Touros 2027.1 • Informática para Internet &amp; Gastronomia.
+        Controle total do Portal dos Calouros IFRN Campus Touros 2027.1 — edite textos, datas, avisos, listas, cursos, oráculos, quiz, cores e backups sem precisar de código.
       </p>
     </div>
   </div>
@@ -60,10 +60,10 @@
       </button>
 
       <nav class="nav-links" id="nav-links" aria-label="Navegação administrativa">
-        <a href="/">Hub Touros</a>
-        <a href="/informatica">Informática</a>
-        <a href="/gastronomia">Gastronomia</a>
-        <a href="/quiz">Quiz Oráculos</a>
+        <a href="/" target="_blank" rel="noopener">Ver Hub ↗</a>
+        <a href="/informatica" target="_blank" rel="noopener">Informática ↗</a>
+        <a href="/gastronomia" target="_blank" rel="noopener">Gastronomia ↗</a>
+        <a href="/quiz" target="_blank" rel="noopener">Quiz ↗</a>
         <a href="/admin" class="nav-admin nav-link-active" aria-current="page">Admin</a>
       </nav>
     </div>
@@ -72,10 +72,14 @@
   <main id="conteudo-principal" class="admin-wrap">
     <div class="admin-top">
       <div>
-        <span class="pixel-tag tag-magenta">PAINEL ADMINISTRATIVO • BAIXINHA NEWS</span>
+        <span class="pixel-tag tag-magenta">CENTRAL EDITORIAL • BAIXINHA NEWS</span>
         <h1>Gerenciar Portal Touros 2027.1</h1>
+        <p class="muted-small admin-session-meta hidden" id="admin-session-meta">
+          Conectado como <strong id="admin-username">baixinhanews</strong> • Banco ativo: <strong id="admin-db-pill">—</strong>
+        </p>
       </div>
       <div class="admin-top-actions">
+        <button type="button" id="refresh-dashboard-btn" class="btn btn-ghost-sm hidden" title="Recarregar dados">↻ Atualizar</button>
         <a href="/" class="btn btn-ghost-sm">← Voltar ao Portal</a>
         <button type="button" id="logout-btn" class="btn btn-danger hidden">Sair</button>
       </div>
@@ -85,46 +89,52 @@
     <section id="login-section" class="light-card admin-login-card" aria-labelledby="login-heading">
       <span class="mono-step">[ ACESSO RESTRITO • REDAÇÃO ]</span>
       <h2 id="login-heading">Entrar como Administrador</h2>
-      <p class="muted-small">Use suas credenciais da equipe editorial para gerenciar aprovados, mural, rede de apoio e FAQ.</p>
+      <p class="muted-small">Use suas credenciais da equipe editorial para controlar todo o portal sem depender de código.</p>
 
       <form id="login-form" class="admin-form-stack">
         <div class="field-group">
           <label for="login-user">Usuário</label>
-          <input
-            type="text"
-            id="login-user"
-            required
-            autocomplete="username"
-            placeholder="baixinhanews"
-          />
+          <input type="text" id="login-user" required autocomplete="username" placeholder="baixinhanews" />
         </div>
         <div class="field-group">
           <label for="login-pass">Senha</label>
-          <input
-            type="password"
-            id="login-pass"
-            required
-            autocomplete="current-password"
-            placeholder="Digite sua senha de acesso"
-          />
+          <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Digite sua senha de acesso" />
         </div>
         <div id="login-error" class="alert-error hidden" role="alert"></div>
         <button type="submit" class="btn btn-primary">ENTRAR NO PAINEL</button>
       </form>
     </section>
 
-    <!-- DASHBOARD MULTI-CURSO -->
-    <section id="dash-section" class="admin-grid hidden" aria-label="Painel de gerenciamento multi-curso">
+    <!-- DASHBOARD COMPLETO -->
+    <section id="dash-section" class="admin-grid hidden" aria-label="Central de gerenciamento do portal">
+      <!-- Barra de Alertas Rápidos (Senha Padrão / Modo Manutenção / Pendentes) -->
+      <div id="admin-global-alerts" class="admin-alerts-stack"></div>
+
       <!-- Abas do Painel -->
-      <div class="admin-tabs" role="tablist" aria-label="Áreas do painel administrativo">
-        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-admin-tab="settings">
-          Textos do Portal
+      <div class="admin-tabs admin-tabs-scroll" role="tablist" aria-label="Áreas do painel administrativo">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-admin-tab="overview">
+          Visão Geral
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="settings">
+          Portal &amp; Visual
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="notices">
+          Avisos &amp; Links (<span id="admin-tab-notices-count">0</span>)
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="schedule">
+          Cronograma &amp; Checklist
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="students">
-          Aprovados por Curso (<span id="admin-tab-students-count">53</span>)
+          Aprovados (<span id="admin-tab-students-count">0</span>)
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="profiles">
-          Mural de Calouros (<span id="admin-tab-profiles-count">0</span>)
+          Mural (<span id="admin-tab-profiles-count">0</span>)
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="courses">
+          Cursos &amp; Trilha
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="oracles">
+          Oráculos &amp; Quiz
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="commission">
           Rede de Apoio (<span id="admin-tab-commission-count">0</span>)
@@ -132,209 +142,1047 @@
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="faq">
           FAQ (<span id="admin-tab-faq-count">0</span>)
         </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="system">
+          Sistema &amp; Backup
+        </button>
       </div>
 
-      <!-- ABA 1: TEXTOS DO PORTAL & LINKS OFICIAIS -->
-      <div class="admin-card" data-admin-panel="settings" role="tabpanel" aria-label="Textos do Portal">
-        <h2>1. Textos do Portal &amp; Links Oficiais</h2>
-        <form id="settings-form" class="admin-form-stack">
-          <div class="form-row-2">
-            <div class="field-group">
-              <label for="set-hero_title">Manchete Principal do Hub</label>
-              <input type="text" id="set-hero_title" placeholder="Ex.: BEM-VINDOS A TOUROS!" />
-            </div>
-            <div class="field-group">
-              <label for="set-hero_script">Linha Editorial / Assinatura</label>
-              <input type="text" id="set-hero_script" placeholder="Ex.: pioneiros 2027.1!" />
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label for="set-hero_badge">Selo do Topo (Kicker)</label>
-            <input type="text" id="set-hero_badge" />
-          </div>
-
-          <div class="field-group">
-            <label for="set-hero_subtitle">Subtítulo de Boas-Vindas</label>
-            <textarea id="set-hero_subtitle" rows="2"></textarea>
-          </div>
-
-          <div class="field-group">
-            <label for="set-notice_banner">Faixa de Plantão (Breaking Bar)</label>
-            <input type="text" id="set-notice_banner" />
-          </div>
-
-          <div class="form-row-2">
-            <div class="field-group">
-              <label for="set-ifrn_portal_url">Link Portal IFRN</label>
-              <input type="url" id="set-ifrn_portal_url" />
-            </div>
-            <div class="field-group">
-              <label for="set-funcern_url">Link FUNCERN</label>
-              <input type="url" id="set-funcern_url" />
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="field-group">
-              <label for="set-govbr_matricula_url">Link Pré-Matrícula Gov.br</label>
-              <input type="url" id="set-govbr_matricula_url" />
-            </div>
-            <div class="field-group">
-              <label for="set-instagram_url">Link Instagram (@baixinhanews)</label>
-              <input type="url" id="set-instagram_url" />
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="field-group">
-              <label for="set-campus_email">E-mail Oficial Campus Touros (DIMP/TOU)</label>
-              <input type="email" id="set-campus_email" placeholder="gabin.tou@ifrn.edu.br" />
-            </div>
-            <div class="field-group">
-              <label for="set-campus_address">Endereço da Sede Provisória</label>
-              <input type="text" id="set-campus_address" placeholder="Av. 27 de Março - Touros/RN, CEP 59584-000" />
-            </div>
-          </div>
-
-          <div id="settings-msg" class="hidden" role="status" aria-live="polite"></div>
-          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">SALVAR TEXTOS E LINKS</button>
-        </form>
-      </div>
-
-      <!-- ABA 2: APROVADOS POR CURSO -->
-      <div class="admin-card hidden" data-admin-panel="students" role="tabpanel" aria-label="Aprovados por Curso">
+      <!-- ============================================================
+           ABA 0: VISÃO GERAL (KPIs, Gráficos & Atalhos)
+           ============================================================ -->
+      <div class="admin-card" data-admin-panel="overview" role="tabpanel" aria-label="Visão Geral">
         <div class="admin-card-head">
-          <h2>2. Lista Oficial de Aprovados por Curso (<span id="admin-students-count">0</span>)</h2>
-          <div class="field-group admin-inline-filter">
-            <label for="admin-students-filter">Filtrar curso</label>
-            <select id="admin-students-filter">
-              <option value="all">Todos os cursos</option>
-              <option value="informatica">Informática para Internet</option>
-              <option value="gastronomia">Gastronomia</option>
-            </select>
+          <div>
+            <span class="mono-step">[ PANORAMA EM TEMPO REAL ]</span>
+            <h2>Visão Geral do Portal</h2>
+          </div>
+          <div class="admin-actions-inline">
+            <button type="button" class="btn btn-sm btn-gold" data-jump-tab="notices">+ Novo Aviso</button>
+            <button type="button" class="btn btn-sm btn-primary" data-jump-tab="students">Gerenciar Aprovados</button>
+            <button type="button" class="btn btn-sm btn-ghost-sm" id="quick-backup-btn">⬇ Backup JSON</button>
           </div>
         </div>
 
-        <form id="student-form" class="form-row-2" style="align-items:end;">
-          <div class="field-group">
-            <label for="stu-curso">Curso <span class="req">*</span></label>
-            <select id="stu-curso" required>
-              <option value="informatica">Informática para Internet (Matutino)</option>
-              <option value="gastronomia">Gastronomia (Matutino)</option>
-            </select>
+        <div class="admin-kpi-grid" id="admin-kpi-grid"></div>
+
+        <div class="admin-two-col">
+          <div class="admin-subcard">
+            <h3>Distribuição por Modalidade / Cota</h3>
+            <div id="admin-quotas-chart" class="admin-bars-list"></div>
           </div>
-          <div class="field-group">
-            <label for="stu-nome">Nome completo <span class="req">*</span></label>
-            <input type="text" id="stu-nome" required placeholder="Ex.: FULANO DE TAL DA SILVA" />
+          <div class="admin-subcard">
+            <h3>Arquétipos Mais Sorteados no Quiz</h3>
+            <div id="admin-archetypes-chart" class="admin-bars-list"></div>
           </div>
-          <div class="field-group">
-            <label for="stu-insc">Nº inscrição (opcional)</label>
-            <input type="text" id="stu-insc" placeholder="Ex.: 1316561-3" />
+        </div>
+
+        <div class="admin-subcard">
+          <div class="admin-card-head">
+            <h3>Últimas Ações da Redação</h3>
+            <button type="button" class="btn btn-sm btn-ghost-sm" data-jump-tab="system">Ver log completo →</button>
           </div>
-          <div class="field-group">
-            <label for="stu-cota">Modalidade / Cota</label>
-            <select id="stu-cota">
-              <option value="AC">AC — Ampla Concorrência</option>
-              <option value="AC_PCD">AC_PCD — Ampla Concorrência (PcD)</option>
-              <option value="LI_EP">LI_EP — Escola Pública (Indep. Renda)</option>
-              <option value="LI_PPI">LI_PPI — Escola Pública PPI (Indep. Renda)</option>
-              <option value="LI_PCD">LI_PCD — Escola Pública PcD (Indep. Renda)</option>
-              <option value="LB_EP">LB_EP — Escola Pública (Baixa Renda)</option>
-              <option value="LB_PPI">LB_PPI — Escola Pública PPI (Baixa Renda)</option>
-              <option value="LB_PCD">LB_PCD — Escola Pública PcD (Baixa Renda)</option>
-            </select>
+          <div id="admin-recent-audit" class="admin-audit-compact"></div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           ABA 1: PORTAL, TEXTOS, VÍDEO, LINKS, FLAGS & VISUAL
+           ============================================================ -->
+      <div class="admin-card hidden" data-admin-panel="settings" role="tabpanel" aria-label="Portal e Visual">
+        <div class="admin-card-head">
+          <div>
+            <span class="mono-step">[ CMS GLOBAL • SEM DEPLOY ]</span>
+            <h2>Textos do Portal, Vídeo, Links, Recursos &amp; Tema</h2>
           </div>
-          <div class="field-group">
-            <label for="stu-pos">Colocação (opcional)</label>
-            <input type="text" id="stu-pos" placeholder="Ex.: 1º" />
+          <span class="mono-mini" id="settings-dirty-flag">Sincronizado</span>
+        </div>
+
+        <form id="settings-form" class="admin-form-stack">
+          <!-- Subbloco: Identidade & Hero -->
+          <fieldset class="admin-fieldset">
+            <legend>Identidade, SEO &amp; Capa do Hub</legend>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-site_title">Título da Aba do Navegador (SEO)</label>
+                <input type="text" id="set-site_title" />
+              </div>
+              <div class="field-group">
+                <label for="set-breaking_pill_label">Selo da Faixa de Plantão (Pill)</label>
+                <input type="text" id="set-breaking_pill_label" placeholder="PLANTÃO TOUROS 2027.1" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="set-notice_banner">Texto da Faixa de Plantão (Breaking Bar — aparece em todas as páginas)</label>
+              <input type="text" id="set-notice_banner" />
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-hero_title">Manchete Principal do Hub</label>
+                <input type="text" id="set-hero_title" />
+              </div>
+              <div class="field-group">
+                <label for="set-hero_script">Linha Editorial / Assinatura (Itálico)</label>
+                <input type="text" id="set-hero_script" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="set-hero_badge">Selo do Topo (Kicker)</label>
+              <input type="text" id="set-hero_badge" />
+            </div>
+            <div class="field-group">
+              <label for="set-hero_subtitle">Subtítulo de Boas-Vindas</label>
+              <textarea id="set-hero_subtitle" rows="2"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="set-site_meta_description">Descrição para Google / WhatsApp (Meta Description)</label>
+              <textarea id="set-site_meta_description" rows="2"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Subbloco: Card da Edição & Seções do Hub -->
+          <fieldset class="admin-fieldset">
+            <legend>Card da Edição &amp; Títulos das Seções do Hub</legend>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-edition_kicker">Kicker do Card Lateral</label>
+                <input type="text" id="set-edition_kicker" />
+              </div>
+              <div class="field-group">
+                <label for="set-edition_title">Título do Card Lateral</label>
+                <input type="text" id="set-edition_title" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-edition_dates_label">Etiqueta do Prazo</label>
+                <input type="text" id="set-edition_dates_label" />
+              </div>
+              <div class="field-group">
+                <label for="set-edition_dates_value">Datas em Destaque</label>
+                <input type="text" id="set-edition_dates_value" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-edition_note">Observação do Card Lateral</label>
+                <input type="text" id="set-edition_note" />
+              </div>
+              <div class="field-group">
+                <label for="set-edital_label">Nome / Número do Edital</label>
+                <input type="text" id="set-edital_label" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-hub_menu_badge">Kicker do Menu Central</label>
+                <input type="text" id="set-hub_menu_badge" />
+              </div>
+              <div class="field-group">
+                <label for="set-hub_menu_title">Título do Menu Central</label>
+                <input type="text" id="set-hub_menu_title" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="set-hub_menu_subtitle">Subtítulo do Menu Central</label>
+              <input type="text" id="set-hub_menu_subtitle" />
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-matricula_badge">Selo da Seção Pré-Matrícula</label>
+                <input type="text" id="set-matricula_badge" />
+              </div>
+              <div class="field-group">
+                <label for="set-checklist_badge">Selo do Card de Checklist</label>
+                <input type="text" id="set-checklist_badge" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-matricula_title">Título da Seção Pré-Matrícula</label>
+                <input type="text" id="set-matricula_title" />
+              </div>
+              <div class="field-group">
+                <label for="set-checklist_title">Título do Card de Checklist</label>
+                <input type="text" id="set-checklist_title" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="set-matricula_subtitle">Texto Introdutório da Pré-Matrícula</label>
+              <textarea id="set-matricula_subtitle" rows="2"></textarea>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-apoio_badge">Selo da Rede de Apoio</label>
+                <input type="text" id="set-apoio_badge" />
+              </div>
+              <div class="field-group">
+                <label for="set-mural_turma_badge">Selo do Mural da Turma</label>
+                <input type="text" id="set-mural_turma_badge" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-apoio_title">Título da Rede de Apoio</label>
+                <input type="text" id="set-apoio_title" />
+              </div>
+              <div class="field-group">
+                <label for="set-mural_turma_title">Título do Mural da Turma</label>
+                <input type="text" id="set-mural_turma_title" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="set-apoio_desc">Descrição da Rede de Apoio</label>
+              <textarea id="set-apoio_desc" rows="2"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="set-mural_turma_desc">Descrição do Mural da Turma</label>
+              <textarea id="set-mural_turma_desc" rows="2"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Subbloco: Vídeo de Boas-Vindas -->
+          <fieldset class="admin-fieldset">
+            <legend>Vídeo Oficial de Boas-Vindas</legend>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-welcome_video_strip_title">Título na Faixa da Home</label>
+                <input type="text" id="set-welcome_video_strip_title" />
+              </div>
+              <div class="field-group">
+                <label for="set-welcome_video_strip_sub">Subtítulo na Faixa da Home</label>
+                <input type="text" id="set-welcome_video_strip_sub" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-welcome_video_badge">Selo do Vídeo</label>
+                <input type="text" id="set-welcome_video_badge" />
+              </div>
+              <div class="field-group">
+                <label for="set-welcome_video_title">Título da Seção do Vídeo</label>
+                <input type="text" id="set-welcome_video_title" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="set-welcome_video_lead">Linha de Destaque (Itálico)</label>
+              <input type="text" id="set-welcome_video_lead" />
+            </div>
+            <div class="field-group">
+              <label for="set-welcome_video_text">Texto Descritivo do Vídeo</label>
+              <textarea id="set-welcome_video_text" rows="2"></textarea>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-welcome_video_url">URL do Vídeo MP4 (relativa ou https://)</label>
+                <input type="text" id="set-welcome_video_url" placeholder="/assets/boas-vindas-touros-2027.mp4" />
+              </div>
+              <div class="field-group">
+                <label for="set-welcome_video_poster">URL da Capa / Poster</label>
+                <input type="text" id="set-welcome_video_poster" placeholder="/assets/boas-vindas-poster.png" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="video-highlights-editor">Destaques do Vídeo (1 item por linha)</label>
+              <textarea id="video-highlights-editor" rows="3" placeholder="Ex.: 53 pioneiros — 30 Informática • 23 Gastronomia"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Subbloco: Links, Contato, Compartilhamento & Rodapé -->
+          <fieldset class="admin-fieldset">
+            <legend>Links Oficiais, Contato, Rodapé &amp; Compartilhamento</legend>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-ifrn_portal_url">Link Portal IFRN</label>
+                <input type="url" id="set-ifrn_portal_url" />
+              </div>
+              <div class="field-group">
+                <label for="set-funcern_url">Link FUNCERN</label>
+                <input type="url" id="set-funcern_url" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-govbr_matricula_url">Link Pré-Matrícula Gov.br</label>
+                <input type="url" id="set-govbr_matricula_url" />
+              </div>
+              <div class="field-group">
+                <label for="set-instagram_url">Link Instagram (@baixinhanews)</label>
+                <input type="url" id="set-instagram_url" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-whatsapp_group_url">Link Grupo WhatsApp (opcional — aparece no site se preenchido)</label>
+                <input type="url" id="set-whatsapp_group_url" placeholder="https://chat.whatsapp.com/..." />
+              </div>
+              <div class="field-group">
+                <label for="set-whatsapp_group_label">Texto do Botão do Grupo WhatsApp</label>
+                <input type="text" id="set-whatsapp_group_label" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-campus_email">E-mail Oficial Campus Touros</label>
+                <input type="email" id="set-campus_email" />
+              </div>
+              <div class="field-group">
+                <label for="set-campus_address">Endereço da Sede Provisória</label>
+                <input type="text" id="set-campus_address" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-footer_brand">Título do Rodapé</label>
+                <input type="text" id="set-footer_brand" />
+              </div>
+              <div class="field-group">
+                <label for="set-footer_sub">Subtítulo do Rodapé</label>
+                <input type="text" id="set-footer_sub" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="set-share_url">URL Pública do Portal (para compartilhar no WhatsApp)</label>
+              <input type="url" id="set-share_url" placeholder="https://seu-dominio.cloud.run" />
+            </div>
+            <div class="field-group">
+              <label for="set-share_template">
+                Template de Mensagem WhatsApp (variáveis: <code>{emoji} {curso} {nome} {oraculo} {arquetipo} {afinidade} {luz} {sombra_bloco} {url}</code>)
+              </label>
+              <textarea id="set-share_template" rows="4"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Subbloco: Interruptores de Seções & Operação -->
+          <fieldset class="admin-fieldset">
+            <legend>Interruptores de Seções, Quiz &amp; Modo Manutenção</legend>
+            <div class="admin-toggle-grid">
+              <label class="admin-toggle"><input type="checkbox" id="flag-show_breaking_bar" /> <span>Exibir Faixa de Plantão (Topo)</span></label>
+              <label class="admin-toggle"><input type="checkbox" id="flag-show_telao" /> <span>Exibir Telão Animado dos Aprovados</span></label>
+              <label class="admin-toggle"><input type="checkbox" id="flag-show_video" /> <span>Exibir Vídeo de Boas-Vindas</span></label>
+              <label class="admin-toggle"><input type="checkbox" id="flag-show_consulta" /> <span>Exibir Consulta &amp; Cotas na Home</span></label>
+              <label class="admin-toggle"><input type="checkbox" id="flag-show_cursos" /> <span>Exibir Cursos Pioneiros na Home</span></label>
+              <label class="admin-toggle"><input type="checkbox" id="flag-show_matricula" /> <span>Exibir Pré-Matrícula &amp; Checklist</span></label>
+              <label class="admin-toggle"><input type="checkbox" id="flag-show_apoio" /> <span>Exibir Rede de Apoio na Home</span></label>
+              <label class="admin-toggle"><input type="checkbox" id="flag-show_mural_turma" /> <span>Exibir Mural da Turma na Home</span></label>
+              <label class="admin-toggle"><input type="checkbox" id="flag-quiz_enabled" /> <span>Quiz dos Oráculos Ativo</span></label>
+              <label class="admin-toggle"><input type="checkbox" id="flag-profiles_auto_approve" /> <span>Publicar Cards do Quiz Automaticamente (desmarque para fila de moderação)</span></label>
+              <label class="admin-toggle admin-toggle-danger"><input type="checkbox" id="flag-maintenance_mode" /> <span>Ativar Modo Manutenção (oculta o site público mantendo o /admin ativo)</span></label>
+            </div>
+            <div class="field-group" style="margin-top:12px;">
+              <label for="set-quiz_paused_message">Mensagem quando o Quiz estiver pausado</label>
+              <input type="text" id="set-quiz_paused_message" />
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="set-maintenance_title">Título do Modo Manutenção</label>
+                <input type="text" id="set-maintenance_title" />
+              </div>
+              <div class="field-group">
+                <label for="set-maintenance_message">Mensagem do Modo Manutenção</label>
+                <input type="text" id="set-maintenance_message" />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Subbloco: Identidade Visual / Cores -->
+          <fieldset class="admin-fieldset">
+            <legend>Cores Principais (Design System)</legend>
+            <div class="admin-color-grid">
+              <div class="field-group">
+                <label for="set-theme_magenta">Cor Principal (Baixinha News)</label>
+                <div class="admin-color-row">
+                  <input type="color" id="picker-theme_magenta" value="#E00064" />
+                  <input type="text" id="set-theme_magenta" maxlength="7" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="set-theme_info">Cor Informática</label>
+                <div class="admin-color-row">
+                  <input type="color" id="picker-theme_info" value="#00D2FF" />
+                  <input type="text" id="set-theme_info" maxlength="7" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="set-theme_gastro">Cor Gastronomia</label>
+                <div class="admin-color-row">
+                  <input type="color" id="picker-theme_gastro" value="#FF9F1C" />
+                  <input type="text" id="set-theme_gastro" maxlength="7" />
+                </div>
+              </div>
+            </div>
+            <button type="button" id="reset-theme-colors-btn" class="btn btn-sm btn-ghost-sm" style="margin-top:8px;">
+              ↺ Restaurar paleta oficial Baixinha News
+            </button>
+          </fieldset>
+
+          <div id="settings-msg" class="hidden" role="status" aria-live="polite"></div>
+          <div class="admin-save-bar">
+            <button type="submit" class="btn btn-primary">SALVAR TODAS AS CONFIGURAÇÕES</button>
           </div>
-          <div class="field-group">
-            <label for="stu-escore">Escore / Nota final (opcional)</label>
-            <input type="text" id="stu-escore" placeholder="Ex.: 84,50" />
-          </div>
-          <button type="submit" class="btn btn-primary">ADICIONAR APROVADO</button>
         </form>
+      </div>
+
+      <!-- ============================================================
+           ABA 2: AVISOS, EDITAIS, LINKS & GRUPOS
+           ============================================================ -->
+      <div class="admin-card hidden" data-admin-panel="notices" role="tabpanel" aria-label="Avisos e Links">
+        <div class="admin-card-head">
+          <div>
+            <span class="mono-step">[ PUBLICAÇÃO INSTANTÂNEA ]</span>
+            <h2>Avisos, Editais, Links &amp; Grupos (<span id="admin-notices-count">0</span>)</h2>
+          </div>
+        </div>
+        <p class="muted-small">
+          Publique comunicados urgentes, convocações de lista de espera, PDFs de editais ou links de grupos de WhatsApp.
+          Eles aparecem automaticamente no Hub e/ou nas páginas dos cursos!
+        </p>
+
+        <form id="notice-form" class="admin-form-stack admin-subcard">
+          <input type="hidden" id="notice-id" />
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="notice-title">Título do Aviso / Link <span class="req">*</span></label>
+              <input type="text" id="notice-title" required maxlength="140" placeholder="Ex.: saiu a 2ª chamada da lista de espera!" />
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="notice-kind">Tipo</label>
+                <select id="notice-kind">
+                  <option value="info">Informativo</option>
+                  <option value="alerta">Alerta Urgente</option>
+                  <option value="edital">Edital / PDF</option>
+                  <option value="link">Link Útil</option>
+                  <option value="whatsapp">WhatsApp / Grupo</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="notice-curso">Onde exibir</label>
+                <select id="notice-curso">
+                  <option value="geral">Todo o Portal (Geral)</option>
+                  <option value="informatica">Informática</option>
+                  <option value="gastronomia">Gastronomia</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="notice-body">Texto / Resumo</label>
+            <textarea id="notice-body" rows="2" maxlength="600" placeholder="Detalhes opcionais para orientar os calouros..."></textarea>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="notice-link-url">URL do Botão / Anexo (opcional)</label>
+              <input type="text" id="notice-link-url" placeholder="https://..." />
+            </div>
+            <div class="field-group">
+              <label for="notice-link-label">Texto do Botão (opcional)</label>
+              <input type="text" id="notice-link-label" placeholder="Ex.: Abrir Edital PDF" />
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="field-group">
+              <label for="notice-sort">Ordem</label>
+              <input type="number" id="notice-sort" value="10" />
+            </div>
+            <label class="admin-toggle"><input type="checkbox" id="notice-pinned" /> <span>Fixar no topo</span></label>
+            <label class="admin-toggle"><input type="checkbox" id="notice-active" checked /> <span>Ativo no site</span></label>
+          </div>
+          <div class="admin-actions-inline">
+            <button type="submit" class="btn btn-primary" id="notice-submit-btn">PUBLICAR AVISO</button>
+            <button type="button" class="btn btn-ghost-sm hidden" id="notice-cancel-edit-btn">Cancelar edição</button>
+          </div>
+        </form>
+
+        <div class="admin-list" id="admin-notices-list"></div>
+      </div>
+
+      <!-- ============================================================
+           ABA 3: CRONOGRAMA & CHECKLIST DE PRÉ-MATRÍCULA
+           ============================================================ -->
+      <div class="admin-card hidden" data-admin-panel="schedule" role="tabpanel" aria-label="Cronograma e Checklist">
+        <div class="admin-two-col">
+          <!-- Cronograma -->
+          <div class="admin-subcard admin-form-stack">
+            <div class="admin-card-head">
+              <div>
+                <span class="mono-step">[ DATAS OFICIAIS ]</span>
+                <h3>Cronograma de Pré-Matrícula</h3>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost-sm" id="reset-timeline-btn">↺ Padrão</button>
+            </div>
+            <div id="admin-timeline-list" class="admin-list"></div>
+            <div class="admin-actions-inline">
+              <button type="button" class="btn btn-sm btn-gold" id="add-timeline-btn">+ Adicionar Etapa</button>
+              <button type="button" class="btn btn-sm btn-primary" id="save-timeline-btn">SALVAR CRONOGRAMA</button>
+            </div>
+          </div>
+
+          <!-- Checklist -->
+          <div class="admin-subcard admin-form-stack">
+            <div class="admin-card-head">
+              <div>
+                <span class="mono-step">[ DOCUMENTOS ]</span>
+                <h3>Checklist Gov.br</h3>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost-sm" id="reset-checklist-btn">↺ Padrão</button>
+            </div>
+            <div id="admin-checklist-list" class="admin-list"></div>
+            <div class="admin-actions-inline">
+              <button type="button" class="btn btn-sm btn-gold" id="add-checklist-btn">+ Adicionar Item</button>
+              <button type="button" class="btn btn-sm btn-primary" id="save-checklist-btn">SALVAR CHECKLIST</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           ABA 4: APROVADOS (CRUD + IMPORT LOTE + RANKING + EXPORT)
+           ============================================================ -->
+      <div class="admin-card hidden" data-admin-panel="students" role="tabpanel" aria-label="Aprovados por Curso">
+        <div class="admin-card-head">
+          <div>
+            <span class="mono-step">[ EDITAL &amp; CHAMADAS ]</span>
+            <h2>Lista Oficial de Aprovados (<span id="admin-students-count">0</span>)</h2>
+          </div>
+          <div class="admin-actions-inline">
+            <button type="button" class="btn btn-sm btn-gold" id="open-import-students-btn">⇧ Importar Lote (CSV/JSON)</button>
+            <button type="button" class="btn btn-sm btn-ghost-sm" id="recalc-rankings-btn">↻ Recalcular Colocações</button>
+            <button type="button" class="btn btn-sm btn-ghost-sm" id="export-students-csv-btn">⬇ CSV</button>
+          </div>
+        </div>
+
+        <form id="student-form" class="admin-subcard admin-form-stack">
+          <input type="hidden" id="stu-id" />
+          <div class="form-row-3">
+            <div class="field-group">
+              <label for="stu-curso">Curso <span class="req">*</span></label>
+              <select id="stu-curso" required>
+                <option value="informatica">Informática para Internet (Matutino)</option>
+                <option value="gastronomia">Gastronomia (Matutino)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="stu-nome">Nome completo <span class="req">*</span></label>
+              <input type="text" id="stu-nome" required placeholder="Ex.: FULANO DE TAL DA SILVA" />
+            </div>
+            <div class="field-group">
+              <label for="stu-insc">Nº inscrição (vira hash SHA-256)</label>
+              <input type="text" id="stu-insc" placeholder="Opcional; vazio mantém o atual ao editar" />
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="field-group">
+              <label for="stu-cota">Modalidade / Cota</label>
+              <select id="stu-cota">
+                <option value="AC">AC — Ampla Concorrência</option>
+                <option value="AC_PCD">AC_PCD — Ampla Concorrência (PcD)</option>
+                <option value="LI_EP">LI_EP — Escola Pública (Indep. Renda)</option>
+                <option value="LI_PPI">LI_PPI — Escola Pública PPI (Indep. Renda)</option>
+                <option value="LI_PCD">LI_PCD — Escola Pública PcD (Indep. Renda)</option>
+                <option value="LB_EP">LB_EP — Escola Pública (Baixa Renda)</option>
+                <option value="LB_PPI">LB_PPI — Escola Pública PPI (Baixa Renda)</option>
+                <option value="LB_PCD">LB_PCD — Escola Pública PcD (Baixa Renda)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="stu-pos">Colocação (opcional)</label>
+              <input type="text" id="stu-pos" placeholder="Ex.: 1º" />
+            </div>
+            <div class="field-group">
+              <label for="stu-escore">Escore / Nota final (opcional)</label>
+              <input type="text" id="stu-escore" placeholder="Ex.: 84,50" />
+            </div>
+          </div>
+          <div class="admin-actions-inline">
+            <button type="submit" class="btn btn-primary" id="stu-submit-btn">ADICIONAR APROVADO</button>
+            <button type="button" class="btn btn-ghost-sm hidden" id="stu-cancel-edit-btn">Cancelar edição</button>
+          </div>
+        </form>
+
+        <div class="admin-filter-bar">
+          <input type="search" id="admin-students-search" placeholder="Buscar por nome, cota ou colocação..." />
+          <select id="admin-students-filter">
+            <option value="all">Todos os cursos</option>
+            <option value="informatica">Informática para Internet</option>
+            <option value="gastronomia">Gastronomia</option>
+          </select>
+          <select id="admin-students-quota-filter">
+            <option value="all">Todas as cotas</option>
+            <option value="AC">AC</option>
+            <option value="AC_PCD">AC_PCD</option>
+            <option value="LI_EP">LI_EP</option>
+            <option value="LI_PPI">LI_PPI</option>
+            <option value="LI_PCD">LI_PCD</option>
+            <option value="LB_EP">LB_EP</option>
+            <option value="LB_PPI">LB_PPI</option>
+            <option value="LB_PCD">LB_PCD</option>
+          </select>
+        </div>
 
         <div class="admin-list" id="admin-students-list"></div>
       </div>
 
-      <!-- ABA 3: MODERAÇÃO DO MURAL DE CALOUROS -->
+      <!-- ============================================================
+           ABA 5: MODERAÇÃO & EDIÇÃO DO MURAL DE CALOUROS
+           ============================================================ -->
       <div class="admin-card hidden" data-admin-panel="profiles" role="tabpanel" aria-label="Mural de Calouros">
         <div class="admin-card-head">
-          <h2>3. Moderar Mural dos Calouros (<span id="admin-profiles-count">0</span>)</h2>
-          <div class="field-group admin-inline-filter">
-            <label for="admin-profiles-filter">Filtrar curso</label>
-            <select id="admin-profiles-filter">
-              <option value="all">Todos os cursos</option>
-              <option value="informatica">Informática para Internet</option>
-              <option value="gastronomia">Gastronomia</option>
-            </select>
+          <div>
+            <span class="mono-step">[ MODERAÇÃO &amp; EDIÇÃO ]</span>
+            <h2>Mural dos Calouros (<span id="admin-profiles-count">0</span>)</h2>
+          </div>
+          <div class="admin-actions-inline">
+            <button type="button" class="btn btn-sm btn-gold" id="approve-all-profiles-btn">✓ Aprovar Pendentes</button>
+            <button type="button" class="btn btn-sm btn-ghost-sm" id="export-profiles-csv-btn">⬇ CSV</button>
           </div>
         </div>
-        <div class="admin-list" id="admin-profiles-list"></div>
-      </div>
 
-      <!-- ABA 4: REDE DE APOIO & APADRINHAMENTO -->
-      <div class="admin-card hidden" data-admin-panel="commission" role="tabpanel" aria-label="Rede de Apoio">
-        <h2>4. Rede de Apoio &amp; Apadrinhamento (<span id="admin-commission-count">0</span>)</h2>
-        <p class="muted-small">
-          Gerencie os representantes da Redação Baixinha News, Diretoria de Implantação (DIMP/TOU) e Padrinhos.
-          Você pode enviar e enquadrar a foto 1:1 de cada integrante diretamente abaixo.
-        </p>
-
-        <form id="commission-form" class="form-row-2" style="align-items:end;">
-          <div class="field-group">
-            <label for="comm-nome">Nome / Núcleo <span class="req">*</span></label>
-            <input type="text" id="comm-nome" required placeholder="Ex.: Diretoria de Implantação (DIMP/TOU)" />
+        <form id="profile-edit-form" class="admin-subcard admin-form-stack hidden">
+          <h3>Editar Apresentação</h3>
+          <input type="hidden" id="prof-edit-id" />
+          <div class="form-row-3">
+            <div class="field-group">
+              <label for="prof-edit-nome">Nome</label>
+              <input type="text" id="prof-edit-nome" required />
+            </div>
+            <div class="field-group">
+              <label for="prof-edit-apelido">Apelido / @insta</label>
+              <input type="text" id="prof-edit-apelido" />
+            </div>
+            <div class="field-group">
+              <label for="prof-edit-cidade">Cidade</label>
+              <input type="text" id="prof-edit-cidade" />
+            </div>
           </div>
-          <div class="field-group">
-            <label for="comm-cargo">Cargo / Papel no Acolhimento <span class="req">*</span></label>
-            <input type="text" id="comm-cargo" required placeholder="Ex.: Orientação de Pré-Matrícula &amp; Boas-Vindas" />
-          </div>
-          <div class="field-group">
-            <label for="comm-curso">Escopo</label>
-            <select id="comm-curso">
-              <option value="geral">Geral (Portal Touros)</option>
-              <option value="informatica">Informática para Internet</option>
-              <option value="gastronomia">Gastronomia</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-primary">ADICIONAR À REDE DE APOIO</button>
-        </form>
-
-        <div class="admin-list" id="admin-commission-list"></div>
-      </div>
-
-      <!-- ABA 5: FAQ MULTI-CURSO -->
-      <div class="admin-card hidden" data-admin-panel="faq" role="tabpanel" aria-label="FAQ">
-        <h2>5. Gerenciar FAQ do Campus Touros (<span id="admin-faq-count">0</span>)</h2>
-        <form id="faq-form" class="admin-form-stack">
           <div class="form-row-2">
             <div class="field-group">
-              <label for="faq-curso">Curso / Escopo</label>
-              <select id="faq-curso">
-                <option value="geral">Geral (Aparece em todos os cursos)</option>
+              <label for="prof-edit-curso">Curso</label>
+              <select id="prof-edit-curso">
                 <option value="informatica">Informática para Internet</option>
                 <option value="gastronomia">Gastronomia</option>
               </select>
             </div>
             <div class="field-group">
-              <label for="faq-q">Nova Pergunta <span class="req">*</span></label>
+              <label for="prof-edit-area">Área de interesse</label>
+              <input type="text" id="prof-edit-area" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="prof-edit-expectativa">Expectativa</label>
+            <input type="text" id="prof-edit-expectativa" />
+          </div>
+          <div class="field-group">
+            <label for="prof-edit-recado">Recado</label>
+            <textarea id="prof-edit-recado" rows="2"></textarea>
+          </div>
+          <label class="admin-toggle"><input type="checkbox" id="prof-edit-approved" /> <span>Publicado no mural</span></label>
+          <div class="admin-actions-inline">
+            <button type="submit" class="btn btn-primary">SALVAR PERFIL</button>
+            <button type="button" class="btn btn-ghost-sm" id="prof-edit-cancel-btn">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="admin-filter-bar">
+          <input type="search" id="admin-profiles-search" placeholder="Buscar por nome, cidade, arquétipo ou recado..." />
+          <select id="admin-profiles-filter">
+            <option value="all">Todos os cursos</option>
+            <option value="informatica">Informática para Internet</option>
+            <option value="gastronomia">Gastronomia</option>
+          </select>
+          <select id="admin-profiles-status-filter">
+            <option value="all">Todos os status</option>
+            <option value="approved">Publicados</option>
+            <option value="hidden">Ocultos / Pendentes</option>
+          </select>
+        </div>
+
+        <div class="admin-list" id="admin-profiles-list"></div>
+      </div>
+
+      <!-- ============================================================
+           ABA 6: CURSOS, TRILHA 1º–4º ANO & ÁREAS DE INTERESSE
+           ============================================================ -->
+      <div class="admin-card hidden" data-admin-panel="courses" role="tabpanel" aria-label="Cursos e Trilha">
+        <div class="admin-card-head">
+          <div>
+            <span class="mono-step">[ CONTEÚDO DOS CURSOS ]</span>
+            <h2>Páginas dos Cursos, Áreas &amp; Trilha 1º ao 4º Ano</h2>
+          </div>
+          <div class="admin-actions-inline">
+            <select id="course-editor-select" class="admin-inline-filter">
+              <option value="informatica">Informática para Internet</option>
+              <option value="gastronomia">Gastronomia</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-ghost-sm" id="reset-course-doc-btn">↺ Restaurar curso padrão</button>
+          </div>
+        </div>
+
+        <form id="course-editor-form" class="admin-form-stack">
+          <fieldset class="admin-fieldset">
+            <legend>Identidade &amp; Textos da Página do Curso</legend>
+            <div class="form-row-3">
+              <div class="field-group">
+                <label for="ce-label">Nome completo do curso</label>
+                <input type="text" id="ce-label" required />
+              </div>
+              <div class="field-group">
+                <label for="ce-shortLabel">Nome curto</label>
+                <input type="text" id="ce-shortLabel" required />
+              </div>
+              <div class="field-group">
+                <label for="ce-turno">Turno</label>
+                <input type="text" id="ce-turno" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="ce-hero_kicker">Kicker do topo da página</label>
+                <input type="text" id="ce-hero_kicker" />
+              </div>
+              <div class="field-group">
+                <label for="ce-hero_title">Título principal (H1)</label>
+                <input type="text" id="ce-hero_title" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="ce-hero_subtitle">Texto de boas-vindas do curso</label>
+              <textarea id="ce-hero_subtitle" rows="2"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="ce-card_desc">Resumo no card da Home (Hub)</label>
+              <textarea id="ce-card_desc" rows="2"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="ce-banner_desc">Texto no banner de convite da página do outro curso</label>
+              <input type="text" id="ce-banner_desc" />
+            </div>
+          </fieldset>
+
+          <fieldset class="admin-fieldset">
+            <legend>Áreas de Interesse (Dropdown do Quiz — 1 por linha no formato <code>Valor | Rótulo</code>)</legend>
+            <div class="field-group">
+              <textarea id="ce-areas-editor" rows="5"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="admin-fieldset">
+            <legend>Trilha Curricular (1º ao 4º Ano)</legend>
+            <div id="ce-years-editor" class="admin-form-stack"></div>
+          </fieldset>
+
+          <div class="admin-save-bar">
+            <button type="submit" class="btn btn-primary">SALVAR DADOS DO CURSO</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ============================================================
+           ABA 7: ORÁCULOS, PERGUNTAS DO QUIZ & ARQUÉTIPOS
+           ============================================================ -->
+      <div class="admin-card hidden" data-admin-panel="oracles" role="tabpanel" aria-label="Oráculos e Quiz">
+        <div class="admin-card-head">
+          <div>
+            <span class="mono-step">[ MOTOR PSICOMÉTRICO AO VIVO ]</span>
+            <h2>Oráculos, Perguntas do Quiz &amp; Arquétipos</h2>
+          </div>
+          <div class="admin-actions-inline">
+            <select id="oracle-course-select" class="admin-inline-filter">
+              <option value="informatica">Informática • Pythos</option>
+              <option value="gastronomia">Gastronomia • Chef Brasa</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-ghost-sm" id="reset-oracle-doc-btn">↺ Restaurar padrão</button>
+          </div>
+        </div>
+
+        <div class="admin-subtabs" role="tablist">
+          <button type="button" class="tab-btn active" data-oracle-subtab="meta">Falas do Oráculo</button>
+          <button type="button" class="tab-btn" data-oracle-subtab="questions">Perguntas do Quiz (<span id="oracle-q-count">0</span>)</button>
+          <button type="button" class="tab-btn" data-oracle-subtab="archetypes">Arquétipos (<span id="oracle-a-count">0</span>)</button>
+        </div>
+
+        <!-- Subtab: Falas do Oráculo -->
+        <form id="oracle-meta-form" class="admin-form-stack" data-oracle-panel="meta">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="or-name">Nome do Oráculo</label>
+              <input type="text" id="or-name" required />
+            </div>
+            <div class="field-group">
+              <label for="or-badge">Badge / Etiqueta</label>
+              <input type="text" id="or-badge" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="or-intro">Fala de Apresentação</label>
+            <textarea id="or-intro" rows="2"></textarea>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="or-thinking">Fala Pensando (após cada resposta)</label>
+              <textarea id="or-thinking" rows="2"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="or-reveal">Fala de Revelação (fim do quiz)</label>
+              <textarea id="or-reveal" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="or-cta-badge">Selo do Card/Quiz</label>
+              <input type="text" id="or-cta-badge" />
+            </div>
+            <div class="field-group">
+              <label for="or-cta-title">Título do Quiz</label>
+              <input type="text" id="or-cta-title" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="or-cta-desc">Subtítulo / Descrição do Quiz</label>
+            <textarea id="or-cta-desc" rows="2"></textarea>
+          </div>
+          <div class="admin-save-bar">
+            <button type="submit" class="btn btn-primary">SALVAR FALAS DO ORÁCULO</button>
+          </div>
+        </form>
+
+        <!-- Subtab: Perguntas do Quiz -->
+        <div class="admin-form-stack hidden" data-oracle-panel="questions">
+          <p class="muted-small">
+            Edite textos, facetas, opções ou pesos das perguntas. As alterações entram em vigor imediatamente no cálculo do quiz!
+          </p>
+          <div id="oracle-questions-list" class="admin-form-stack"></div>
+          <div class="admin-actions-inline">
+            <button type="button" class="btn btn-sm btn-gold" id="add-question-btn">+ Adicionar Pergunta</button>
+            <button type="button" class="btn btn-primary" id="save-questions-btn">SALVAR PERGUNTAS DO QUIZ</button>
+          </div>
+        </div>
+
+        <!-- Subtab: Arquétipos -->
+        <div class="admin-form-stack hidden" data-oracle-panel="archetypes">
+          <p class="muted-small">
+            Edite título, código, tagline, Luz, Sombra, Conselho e traços de qualquer arquétipo (o campo JSON avançado permite ajustar os pesos de afinidade nas 6 dimensões).
+          </p>
+          <div id="oracle-archetypes-list" class="admin-form-stack"></div>
+          <div class="admin-save-bar">
+            <button type="button" class="btn btn-primary" id="save-archetypes-btn">SALVAR ARQUÉTIPOS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           ABA 8: REDE DE APOIO & APADRINHAMENTO
+           ============================================================ -->
+      <div class="admin-card hidden" data-admin-panel="commission" role="tabpanel" aria-label="Rede de Apoio">
+        <h2>Rede de Apoio &amp; Apadrinhamento (<span id="admin-commission-count">0</span>)</h2>
+        <p class="muted-small">
+          Adicione, edite nome/cargo/escopo/ordem e envie ou recorte a foto 1:1 de cada integrante diretamente abaixo.
+        </p>
+
+        <form id="commission-form" class="admin-subcard admin-form-stack">
+          <input type="hidden" id="comm-id" />
+          <input type="hidden" id="comm-photo-url" />
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="comm-nome">Nome / Núcleo <span class="req">*</span></label>
+              <input type="text" id="comm-nome" required placeholder="Ex.: Diretoria de Implantação (DIMP/TOU)" />
+            </div>
+            <div class="field-group">
+              <label for="comm-cargo">Cargo / Papel no Acolhimento <span class="req">*</span></label>
+              <input type="text" id="comm-cargo" required placeholder="Ex.: Orientação de Pré-Matrícula &amp; Boas-Vindas" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="comm-curso">Escopo</label>
+              <select id="comm-curso">
+                <option value="geral">Geral (Portal Touros)</option>
+                <option value="informatica">Informática para Internet</option>
+                <option value="gastronomia">Gastronomia</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="comm-order">Ordem de exibição</label>
+              <input type="number" id="comm-order" value="10" />
+            </div>
+          </div>
+          <div class="admin-actions-inline">
+            <button type="submit" class="btn btn-primary" id="comm-submit-btn">ADICIONAR À REDE DE APOIO</button>
+            <button type="button" class="btn btn-ghost-sm hidden" id="comm-cancel-edit-btn">Cancelar edição</button>
+          </div>
+        </form>
+
+        <div class="admin-list" id="admin-commission-list"></div>
+      </div>
+
+      <!-- ============================================================
+           ABA 9: FAQ MULTI-CURSO
+           ============================================================ -->
+      <div class="admin-card hidden" data-admin-panel="faq" role="tabpanel" aria-label="FAQ">
+        <h2>Gerenciar FAQ do Campus Touros (<span id="admin-faq-count">0</span>)</h2>
+
+        <form id="faq-form" class="admin-subcard admin-form-stack">
+          <input type="hidden" id="faq-id" />
+          <div class="form-row-3">
+            <div class="field-group">
+              <label for="faq-curso">Curso / Escopo</label>
+              <select id="faq-curso">
+                <option value="geral">Geral (Todos os cursos)</option>
+                <option value="informatica">Informática para Internet</option>
+                <option value="gastronomia">Gastronomia</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="faq-q">Pergunta <span class="req">*</span></label>
               <input type="text" id="faq-q" required placeholder="Ex.: Como funciona o transporte até a sede provisória?" />
+            </div>
+            <div class="field-group">
+              <label for="faq-order">Ordem</label>
+              <input type="number" id="faq-order" value="10" />
             </div>
           </div>
           <div class="field-group">
             <label for="faq-a">Resposta <span class="req">*</span></label>
             <textarea id="faq-a" rows="2" required placeholder="Explique de forma clara e acolhedora para os calouros..."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">ADICIONAR AO FAQ</button>
+          <div class="admin-actions-inline">
+            <button type="submit" class="btn btn-primary" id="faq-submit-btn">ADICIONAR AO FAQ</button>
+            <button type="button" class="btn btn-ghost-sm hidden" id="faq-cancel-edit-btn">Cancelar edição</button>
+          </div>
         </form>
+
+        <div class="admin-filter-bar">
+          <input type="search" id="admin-faq-search" placeholder="Buscar pergunta ou resposta..." />
+          <select id="admin-faq-filter">
+            <option value="all">Todos os escopos</option>
+            <option value="geral">Geral</option>
+            <option value="informatica">Informática</option>
+            <option value="gastronomia">Gastronomia</option>
+          </select>
+        </div>
 
         <div class="admin-list" id="admin-faq-list"></div>
       </div>
+
+      <!-- ============================================================
+           ABA 10: SISTEMA, SEGURANÇA, BACKUP & AUDITORIA
+           ============================================================ -->
+      <div class="admin-card hidden" data-admin-panel="system" role="tabpanel" aria-label="Sistema e Backup">
+        <div class="admin-two-col">
+          <!-- Segurança / Conta -->
+          <div class="admin-subcard admin-form-stack">
+            <span class="mono-step">[ SEGURANÇA &amp; ACESSO ]</span>
+            <h3>Conta de Administrador</h3>
+            <p class="muted-small" id="admin-auth-info">Carregando status de segurança...</p>
+            <form id="password-form" class="admin-form-stack">
+              <div class="field-group">
+                <label for="pw-new-user">Novo usuário (opcional)</label>
+                <input type="text" id="pw-new-user" autocomplete="username" placeholder="Deixe vazio para manter o atual" />
+              </div>
+              <div class="field-group">
+                <label for="pw-current">Senha atual <span class="req">*</span></label>
+                <input type="password" id="pw-current" required autocomplete="current-password" />
+              </div>
+              <div class="field-group">
+                <label for="pw-new">Nova senha (mín. 6 caracteres) <span class="req">*</span></label>
+                <input type="password" id="pw-new" required minlength="6" autocomplete="new-password" />
+              </div>
+              <div class="admin-actions-inline">
+                <button type="submit" class="btn btn-primary">ATUALIZAR CREDENCIAIS</button>
+                <button type="button" class="btn btn-danger" id="revoke-sessions-btn">Desconectar outras sessões</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Backup & Restauração -->
+          <div class="admin-subcard admin-form-stack">
+            <span class="mono-step">[ SEGURANÇA DOS DADOS ]</span>
+            <h3>Backup &amp; Restauração Total</h3>
+            <p class="muted-small">
+              Exporte todo o conteúdo do site (configurações, cronograma, checklist, avisos, aprovados com hashes, mural, cursos, oráculos, rede de apoio e FAQ) em um único arquivo JSON.
+              A senha de admin nunca é incluída no backup.
+            </p>
+            <div class="admin-actions-inline">
+              <button type="button" class="btn btn-gold" id="export-backup-btn">⬇ Baixar Backup Completo (JSON)</button>
+              <label class="btn btn-ghost-sm" style="cursor:pointer;">
+                ⇧ Restaurar de Arquivo JSON
+                <input type="file" id="restore-backup-input" accept="application/json,.json" style="display:none;" />
+              </label>
+            </div>
+            <div id="admin-system-diag" class="admin-diag-box"></div>
+          </div>
+        </div>
+
+        <!-- Log de Auditoria -->
+        <div class="admin-subcard admin-form-stack">
+          <div class="admin-card-head">
+            <div>
+              <span class="mono-step">[ RASTREABILIDADE ]</span>
+              <h3>Log de Auditoria da Redação</h3>
+            </div>
+            <input type="search" id="audit-search" class="admin-inline-filter" placeholder="Filtrar ações..." />
+          </div>
+          <div id="admin-audit-list" class="admin-audit-table"></div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <!-- MODAL IMPORTAÇÃO EM LOTE DE APROVADOS -->
+  <div id="import-students-modal" class="crop-modal hidden" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="crop-modal-card import-modal-card">
+      <div class="crop-modal-head">
+        <div>
+          <span class="pixel-tag tag-gold-small">ATUALIZAÇÃO DE CHAMADA / LISTA</span>
+          <h3 id="import-modal-title">Importar Aprovados em Lote</h3>
+        </div>
+        <button type="button" id="import-close-btn" class="btn btn-ghost-sm" aria-label="Fechar modal">✕</button>
+      </div>
+      <p class="muted-small">
+        Cole um <strong>JSON</strong> (como o <code>aprovados-touros-2027.json</code>) ou linhas <strong>CSV / TSV / ponto e vírgula</strong> no formato:<br />
+        <code>nome;cota;colocacao;escore;curso;inscricao</code> (apenas <code>nome</code> é obrigatório; a inscrição vira hash SHA-256 imediatamente!).
+      </p>
+      <div class="form-row-2">
+        <div class="field-group">
+          <label for="import-default-course">Curso padrão (quando não vier na linha)</label>
+          <select id="import-default-course">
+            <option value="informatica">Informática para Internet</option>
+            <option value="gastronomia">Gastronomia</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="import-mode">Modo de importação</label>
+          <select id="import-mode">
+            <option value="append">Adicionar à lista atual</option>
+            <option value="replace_course">Substituir somente o curso padrão acima</option>
+            <option value="replace_all">Substituir TODA a lista (cuidado!)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="import-raw">Dados para importar</label>
+        <textarea id="import-raw" rows="8" placeholder="Ex.:&#10;MARIA CLARA DA SILVA;AC;1º;86.50;informatica;123456-7&#10;JOAO PEDRO SOUZA;LI_EP;2º;81.20;gastronomia"></textarea>
+      </div>
+      <div id="import-preview-box" class="admin-diag-box hidden"></div>
+      <div class="crop-actions">
+        <button type="button" id="import-preview-btn" class="btn btn-ghost-sm">Pré-visualizar</button>
+        <button type="button" id="import-cancel-btn" class="btn btn-ghost-sm">Cancelar</button>
+        <button type="button" id="import-apply-btn" class="btn btn-primary" disabled>IMPORTAR AGORA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO -->
+  <div id="confirm-modal" class="crop-modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="crop-modal-card confirm-modal-card">
+      <span class="pixel-tag tag-magenta">CONFIRMAÇÃO</span>
+      <h3 id="confirm-title">Confirmar ação</h3>
+      <p id="confirm-message" class="muted-small"></p>
+      <div class="crop-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-ghost-sm">Cancelar</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL AJUSTAR FOTO NA MOLDURA (PRESERVADO) -->
   <div id="photo-crop-modal" class="crop-modal hidden" role="dialog" aria-modal="true" aria-labelledby="crop-modal-title">
@@ -346,18 +1194,15 @@
         </div>
         <button type="button" id="crop-close-btn" class="btn btn-ghost-sm" aria-label="Fechar modal">✕</button>
       </div>
-
       <p class="muted-small" style="margin:0;">
         Arraste a foto para centralizar na moldura e use o controle abaixo para aplicar zoom ou encaixar sem corte.
       </p>
-
       <div class="crop-stage-wrap">
         <div class="crop-stage" id="crop-stage">
           <canvas id="crop-canvas" width="400" height="400"></canvas>
           <div class="crop-guides" aria-hidden="true"></div>
         </div>
       </div>
-
       <div class="crop-controls">
         <div class="crop-zoom-row">
           <button type="button" id="crop-zoom-out" class="btn btn-ghost-sm" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
@@ -368,14 +1213,12 @@
           <input type="range" id="crop-zoom-range" min="0.4" max="3" step="0.02" value="1" />
           <button type="button" id="crop-zoom-in" class="btn btn-ghost-sm" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
         </div>
-
         <div class="crop-quick-btns">
           <button type="button" id="crop-fit-cover" class="btn btn-ghost-sm">Preencher Moldura</button>
           <button type="button" id="crop-fit-contain" class="btn btn-ghost-sm">Sem Zoom (Inteira)</button>
           <button type="button" id="crop-center-btn" class="btn btn-ghost-sm">Centralizar</button>
         </div>
       </div>
-
       <div class="crop-actions">
         <button type="button" id="crop-cancel-btn" class="btn btn-ghost-sm">Cancelar</button>
         <button type="button" id="crop-save-btn" class="btn btn-primary">SALVAR FOTO AJUSTADA</button>
@@ -383,6 +1226,9 @@
     </div>
   </div>
 
-  <script src="/admin.js?v=202721"></script>
+  <!-- TOASTS -->
+  <div id="toast-container" class="admin-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/admin.js?v=202730"></script>
 </body>
 </html>

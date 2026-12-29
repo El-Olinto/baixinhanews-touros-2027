@@ -24,13 +24,13 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=202721" />
+  <link rel="stylesheet" href="/styles.css?v=202730" />
 </head>
 <body data-page="quiz" data-course="informatica" class="theme-quiz theme-info">
   <!-- Faixa editorial de plantão Baixinha News -->
   <div class="bn-breaking-bar" role="region" aria-label="Plantão Quiz dos Oráculos 2027.1">
     <div class="bn-breaking-inner">
-      <span class="breaking-pill">
+      <span class="breaking-pill" id="breaking-pill-label">
         <span class="breaking-dot" aria-hidden="true"></span>
         EXAME DOS ORÁCULOS • 2027.1
       </span>
@@ -77,6 +77,7 @@
   </header>
 
   <main id="conteudo-principal" class="page-wrap quiz-page-wrap">
+    <div id="site-notices-mount" class="site-notices-strip hidden" aria-label="Avisos oficiais"></div>
     <section class="card-section quiz-shell" aria-labelledby="quiz-heading">
       <!-- Seletor Multi-Curso do Quiz -->
       <div class="quiz-course-switcher" role="group" aria-label="Selecionar curso e oráculo do quiz">
@@ -278,8 +279,8 @@
           loading="lazy"
         />
         <div>
-          <strong>BAIXINHA NEWS • QUIZ DOS ORÁCULOS • IFRN TOUROS 2027.1</strong>
-          <span class="footer-sub">Informática para Internet (Pythos) &amp; Gastronomia (Chef Brasa)</span>
+          <strong id="footer-brand">BAIXINHA NEWS • QUIZ DOS ORÁCULOS • IFRN TOUROS 2027.1</strong>
+          <span class="footer-sub" id="footer-sub">Informática para Internet (Pythos) &amp; Gastronomia (Chef Brasa)</span>
         </div>
       </div>
 
@@ -287,6 +288,7 @@
         <a id="link-ifrn" href="https://portal.ifrn.edu.br" target="_blank" rel="noopener noreferrer">Portal IFRN</a>
         <a id="link-funcern" href="https://inscricoes.funcern.org" target="_blank" rel="noopener noreferrer">FUNCERN</a>
         <a id="link-insta" href="https://instagram.com/baixinhanews" target="_blank" rel="noopener noreferrer">@baixinhanews</a>
+        <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="hidden">WhatsApp Calouros</a>
         <a id="link-campus-email" href="mailto:gabin.tou@ifrn.edu.br">gabin.tou@ifrn.edu.br</a>
         <a href="/admin">Painel Admin</a>
       </div>
@@ -295,6 +297,6 @@
 
   <script src="/pythos.js?v=202721"></script>
   <script src="/characters.js?v=202721"></script>
-  <script src="/app.js?v=202721"></script>
+  <script src="/app.js?v=202730"></script>
 </body>
 </html>

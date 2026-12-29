@@ -24,13 +24,13 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=202724" />
+  <link rel="stylesheet" href="/styles.css?v=202730" />
 </head>
 <body data-page="hub" data-course="all" class="theme-hub">
   <!-- Faixa editorial de plantão Baixinha News -->
   <div class="bn-breaking-bar" role="region" aria-label="Plantão de avisos 2027.1">
     <div class="bn-breaking-inner">
-      <span class="breaking-pill">
+      <span class="breaking-pill" id="breaking-pill-label">
         <span class="breaking-dot" aria-hidden="true"></span>
         PLANTÃO TOUROS 2027.1
       </span>
@@ -78,6 +78,7 @@
 
   <main id="conteudo-principal" class="page-wrap">
     <!-- TELA INICIAL CENTRALIZADA (HUB DESAFOGADO — PADRÃO INFOJC) -->
+    <div id="site-notices-mount" class="site-notices-strip hidden" aria-label="Avisos oficiais da redação"></div>
     <div id="hub-home" class="hub-home">
       <!-- BLOCO 1: HERO EDITORIAL BAIXINHA NEWS + CARD DA EDIÇÃO -->
       <section class="hero-editorial" aria-labelledby="hero-title">
@@ -114,8 +115,8 @@
               height="52"
             />
             <div>
-              <span class="mono-step">EDIÇÃO ESPECIAL • PORTARIA MEC Nº 267/2026</span>
-              <h2>1ª Geração Campus Touros</h2>
+              <span class="mono-step" id="edition-kicker">EDIÇÃO ESPECIAL • PORTARIA MEC Nº 267/2026</span>
+              <h2 id="edition-title">1ª Geração Campus Touros</h2>
             </div>
           </div>
 
@@ -135,9 +136,9 @@
           </div>
 
           <div class="edition-calendar">
-            <span class="pixel-tag tag-outline">PRÉ-MATRÍCULA ONLINE</span>
-            <strong class="edition-dates">07 a 12/01/2027 • Gov.br</strong>
-            <p class="edition-note">
+            <span class="pixel-tag tag-outline" id="edition-dates-label">PRÉ-MATRÍCULA ONLINE</span>
+            <strong class="edition-dates" id="edition-dates-value">07 a 12/01/2027 • Gov.br</strong>
+            <p class="edition-note" id="edition-note">
               Correção de pendências: <strong>13/01/2027</strong> • Lista de espera a partir de <strong>14/01/2027</strong>.
             </p>
             <p class="edition-address" id="campus-address-note">
@@ -161,9 +162,9 @@
       <!-- CENTRAL DE NAVEGAÇÃO DO PORTAL (SELECIONE A PARTE QUE DESEJA VER) -->
       <section class="hub-menu-section" aria-label="Acessar seções do portal">
         <div class="hub-menu-head">
-          <span class="pixel-tag tag-magenta">CENTRAL DO CALOURO • ACESSO RÁPIDO</span>
-          <h2>O QUE VOCÊ QUER ACESSAR AGORA?</h2>
-          <p>Escolha uma área abaixo para abrir separadamente, sem poluição visual na tela inicial.</p>
+          <span class="pixel-tag tag-magenta" id="hub-menu-badge">CENTRAL DO CALOURO • ACESSO RÁPIDO</span>
+          <h2 id="hub-menu-title">O QUE VOCÊ QUER ACESSAR AGORA?</h2>
+          <p id="hub-menu-subtitle">Escolha uma área abaixo para abrir separadamente, sem poluição visual na tela inicial.</p>
         </div>
 
         <div class="hub-grid">
@@ -214,8 +215,8 @@
           <div class="hub-video-strip-left">
             <span class="hub-video-play" aria-hidden="true">▶</span>
             <div>
-              <strong>Vídeo Oficial de Boas-Vindas (9:16 • 73s)</strong>
-              <span>Manifesto audiovisual da 1ª turma fundadora com X Falante, Pythos e Chef Brasa.</span>
+              <strong id="video-strip-title">Vídeo Oficial de Boas-Vindas (9:16 • 73s)</strong>
+              <span id="video-strip-sub">Manifesto audiovisual da 1ª turma fundadora com X Falante, Pythos e Chef Brasa.</span>
             </div>
           </div>
           <span class="hub-video-strip-cta">Assistir agora →</span>
@@ -240,6 +241,7 @@
       <div class="welcome-video-card">
         <div class="welcome-video-frame">
           <video
+            id="welcome-video-player"
             controls
             playsinline
             preload="metadata"
@@ -250,27 +252,27 @@
         </div>
 
         <div class="welcome-video-copy">
-          <span class="pixel-tag tag-magenta">VÍDEO OFICIAL • 9:16 • 73s</span>
+          <span class="pixel-tag tag-magenta" id="video-badge">VÍDEO OFICIAL • 9:16 • 73s</span>
           <h2 id="boas-vindas-title">BOAS-VINDAS À 1ª TURMA FUNDADORA</h2>
-          <p class="welcome-video-lead">
+          <p class="welcome-video-lead" id="video-lead">
             Assista ao manifesto audiovisual do <strong>Baixinha News</strong> para os
             <strong>53 aprovados pioneiros</strong> do <strong>IFRN Campus Touros 2027.1</strong>.
           </p>
-          <p class="welcome-video-text">
+          <p class="welcome-video-text" id="video-text">
             Em 73 segundos ao som da <strong>9ª Sinfonia de Beethoven</strong>, você conhece a
             história da geração fundadora, as grades oficiais de <strong>Informática para Internet</strong>
             e <strong>Gastronomia</strong>, o alerta da pré-matrícula Gov.br e os nossos três guias:
             <strong>X Falante</strong>, <strong>Pythos</strong> e <strong>Chef Brasa</strong>.
           </p>
 
-          <ul class="welcome-video-highlights" aria-label="Destaques do vídeo oficial">
+          <ul class="welcome-video-highlights" id="video-highlights-list" aria-label="Destaques do vídeo oficial">
             <li><strong>53 pioneiros</strong> — 30 Informática • 23 Gastronomia</li>
             <li><strong>Matrizes completas</strong> — 1º ao 4º ano do Ensino Técnico Integrado</li>
             <li><strong>Pronto para Stories/Reels</strong> — Full HD vertical 1080×1920</li>
           </ul>
 
           <div class="welcome-video-actions">
-            <a href="/assets/boas-vindas-touros-2027.mp4" download class="btn btn-magenta">
+            <a id="video-download-link" href="/assets/boas-vindas-touros-2027.mp4" download class="btn btn-magenta">
               Baixar Vídeo (MP4)
             </a>
             <a href="#cursos" data-hub-link="cursos" class="btn btn-ghost">Ver Cursos</a>
@@ -309,12 +311,12 @@
               height="72"
             />
             <div class="course-card-meta">
-              <span class="course-pill course-pill-info">30 APROVADOS • MATUTINO</span>
-              <h3>Informática para Internet</h3>
+              <span class="course-pill course-pill-info" id="hub-info-pill">30 APROVADOS • MATUTINO</span>
+              <h3 id="hub-info-title">Informática para Internet</h3>
             </div>
           </div>
 
-          <p class="course-card-desc">
+          <p class="course-card-desc" id="hub-info-desc">
             Da lógica de programação ao desenvolvimento full-stack: sites modernos, UX/UI, JavaScript,
             bancos de dados, APIs, segurança web e apps construídos do zero no Litoral Norte.
           </p>
@@ -352,12 +354,12 @@
               height="72"
             />
             <div class="course-card-meta">
-              <span class="course-pill course-pill-gastro">23 APROVADOS • MATUTINO</span>
-              <h3>Gastronomia</h3>
+              <span class="course-pill course-pill-gastro" id="hub-gastro-pill">23 APROVADOS • MATUTINO</span>
+              <h3 id="hub-gastro-title">Gastronomia</h3>
             </div>
           </div>
 
-          <p class="course-card-desc">
+          <p class="course-card-desc" id="hub-gastro-desc">
             Técnica, ciência dos alimentos e orgulho potiguar: bases de cozinha, panificação artesanal,
             confeitaria, cozinha regional e internacional, eventos e empreendedorismo na Esquina do Brasil.
           </p>
@@ -504,9 +506,9 @@
       aria-labelledby="matricula-heading"
     >
       <div class="section-head">
-        <span class="pixel-tag tag-magenta">GUIA OFICIAL • EDITAL Nº 42/2026-PROEN/IFRN</span>
+        <span class="pixel-tag tag-magenta" id="matricula-badge">GUIA OFICIAL • EDITAL Nº 42/2026-PROEN/IFRN</span>
         <h2 id="matricula-heading">PRÉ-MATRÍCULA ONLINE &amp; CHECKLIST 2027.1</h2>
-        <p>
+        <p id="matricula-subtitle">
           A pré-matrícula é 100% digital via conta <strong>Gov.br</strong> em nome do próprio estudante aprovado,
           de <strong>07 a 12/01/2027 (até 23h59)</strong>. Acompanhe o cronograma e marque cada documento já separado.
         </p>
@@ -517,8 +519,8 @@
       <div class="dark-card">
         <div class="checklist-head">
           <div>
-            <span class="pixel-tag tag-gold-small">CHECKLIST DO CALOURO • ARQUIVOS ATÉ 5 MB</span>
-            <h3>Organize sua Pré-Matrícula no Gov.br</h3>
+            <span class="pixel-tag tag-gold-small" id="checklist-badge">CHECKLIST DO CALOURO • ARQUIVOS ATÉ 5 MB</span>
+            <h3 id="checklist-title">Organize sua Pré-Matrícula no Gov.br</h3>
           </div>
           <span class="mono-mini" id="checklist-progress">0/7</span>
         </div>
@@ -548,9 +550,9 @@
     >
       <div class="commission-head">
         <div class="section-head">
-          <span class="pixel-tag tag-magenta">1ª TURMA PIONEIRA • SEM VETERANOS NO CAMPUS</span>
+          <span class="pixel-tag tag-magenta" id="apoio-badge">1ª TURMA PIONEIRA • SEM VETERANOS NO CAMPUS</span>
           <h2 id="apoio-heading">REDE DE APOIO &amp; APADRINHAMENTO</h2>
-          <p>
+          <p id="apoio-desc">
             O <strong>IFRN Campus Touros</strong> está sendo inaugurado com vocês — por isso ainda não há veteranos
             estudando no campus! Para ninguém chegar sozinho, o <strong>Baixinha News</strong>, a
             <strong>Diretoria de Implantação (DIMP/TOU)</strong> e <strong>Padrinhos de Tecnologia</strong> da rede IFRN
@@ -574,9 +576,9 @@
       aria-labelledby="mural-turma-heading"
     >
       <div class="section-head">
-        <span class="pixel-tag tag-magenta">COMUNIDADE PIONEIRA 2027.1</span>
+        <span class="pixel-tag tag-magenta" id="mural-turma-badge">COMUNIDADE PIONEIRA 2027.1</span>
         <h2 id="mural-turma-heading">MURAL DA 1ª TURMA PIONEIRA</h2>
-        <p>
+        <p id="mural-turma-desc">
           Veja os calouros de <strong>Informática para Internet</strong> e <strong>Gastronomia</strong> que já
           revelaram seu arquétipo com o Pythos e o Chef Brasa e deixaram um recado para os futuros colegas.
         </p>
@@ -606,8 +608,8 @@
           loading="lazy"
         />
         <div>
-          <strong>BAIXINHA NEWS • IFRN CAMPUS TOUROS 2027.1</strong>
-          <span class="footer-sub">Sede Provisória: Av. 27 de Março — Touros/RN • CEP 59584-000</span>
+          <strong id="footer-brand">BAIXINHA NEWS • IFRN CAMPUS TOUROS 2027.1</strong>
+          <span class="footer-sub" id="footer-sub">Sede Provisória: Av. 27 de Março — Touros/RN • CEP 59584-000</span>
         </div>
       </div>
 
@@ -615,6 +617,7 @@
         <a id="link-ifrn" href="https://portal.ifrn.edu.br" target="_blank" rel="noopener noreferrer">Portal IFRN</a>
         <a id="link-funcern" href="https://inscricoes.funcern.org" target="_blank" rel="noopener noreferrer">FUNCERN</a>
         <a id="link-insta" href="https://instagram.com/baixinhanews" target="_blank" rel="noopener noreferrer">@baixinhanews</a>
+        <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="hidden">WhatsApp Calouros</a>
         <a id="link-campus-email" href="mailto:gabin.tou@ifrn.edu.br">gabin.tou@ifrn.edu.br</a>
         <a href="/admin">Painel Admin</a>
       </div>
@@ -623,6 +626,6 @@
 
   <script src="/pythos.js?v=202721"></script>
   <script src="/characters.js?v=202721"></script>
-  <script src="/app.js?v=202722"></script>
+  <script src="/app.js?v=202730"></script>
 </body>
 </html>
