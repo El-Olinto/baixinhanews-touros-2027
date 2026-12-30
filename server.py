@@ -359,6 +359,8 @@ async def security_headers(request: Request, call_next):
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     if request.url.path.startswith("/admin") or request.url.path.startswith("/api/admin"):
         response.headers.setdefault("Cache-Control", "no-store")
+    elif request.url.path.startswith("/assets/"):
+        response.headers.setdefault("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400")
     return response
 
 

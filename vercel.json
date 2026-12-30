@@ -14,9 +14,20 @@
           "public/**"
         ]
       }
+    },
+    {
+      "src": "public/assets/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
+    {
+      "src": "^/assets/(.*)$",
+      "dest": "/public/assets/$1",
+      "headers": {
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400"
+      }
+    },
     { "src": "^/api/(.*)$", "dest": "api/index.py" },
     { "src": "^/(?:informatica|gastronomia|quiz|admin)/?$", "dest": "api/index.py" },
     { "src": "^/$", "dest": "api/index.py" },
