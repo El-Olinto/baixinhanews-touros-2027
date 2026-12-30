@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+data/
+__pycache__/
+*.pyc
+*.pyo
+video-boas-vindas/build/
+video-boas-vindas/keyframes/
+video-boas-vindas/output/*.mp4
+docs/logos-cursos/
+vendor/
+.DS_Store

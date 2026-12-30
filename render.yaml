@@ -11,7 +11,7 @@ services:
       - key: ADMIN_USER
         value: baixinhanews
       - key: ADMIN_PASS
-        value: touros2027
+        sync: false
       - key: SESSION_SECRET
         generateValue: true
       - key: DATABASE_URL

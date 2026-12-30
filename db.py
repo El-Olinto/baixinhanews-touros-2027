@@ -24,7 +24,7 @@ from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent
 DOCS_DIR = BASE_DIR / "docs"
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = Path("/tmp/baixinha_data") if os.getenv("VERCEL") else BASE_DIR / "data"
 SQLITE_PATH = DATA_DIR / "local.db"
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 FIRESTORE_DATABASE = os.getenv("FIRESTORE_DATABASE", "").strip()

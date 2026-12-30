@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": [
+          "server.py",
+          "db.py",
+          "firestore_db.py",
+          "aprovados-touros-2027.json",
+          "docs/*.json",
+          "public/**"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    { "src": "^/api/(.*)$", "dest": "api/index.py" },
+    { "src": "^/(?:informatica|gastronomia|quiz|admin)/?$", "dest": "api/index.py" },
+    { "src": "^/$", "dest": "api/index.py" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "api/index.py" }
+  ]
+}
